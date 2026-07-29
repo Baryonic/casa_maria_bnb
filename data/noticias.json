@@ -1,0 +1,22 @@
+{
+  "noticias": [
+    {
+        "titulo": "Concierto Gandhi en Río Segundo",
+        "resumen": "El famoso grupo costarricense ofrecera un concierto benéfico para concienciar sobre la pesca furtiva",
+        "fecha":"27/05/2026",
+        "contenido":"b"
+    },
+    {
+        "titulo": "Reapertura del Parque Nacional Volcán Poás ",
+        "resumen": "Tras unos meses en estado de reparación, el Parque Nacional Volcán Poás vuelve a abrir sus puertas al público",
+        "fecha":"08/07/2026",
+        "contenido":""
+    },
+    {
+        "titulo":"Comienza la temporada de Verano",
+        "resumen":"Casa María vuelve a abrir su piscina durante la temporada",
+        "fecha":"18/06/2026",
+        "contenido":""
+    }
+  ]
+}
