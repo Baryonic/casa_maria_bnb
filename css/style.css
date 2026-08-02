@@ -118,6 +118,216 @@ header.menu_desplazado {
     border-top: 1px solid var(--color_borde);
 }
 
+/*________________________________________________________________________________________________________*/
+
+p {
+    margin-left: 1em;
+}
+
+h1, h2, h3 {margin-left: 1em;}
+
+
+/*________________________________________________________________________________________________________*/
+
+/* ------------------------------------------------------------------
+   COMODIDADES y ALREDEDORES: cajitas cuadradas dentro de una caja grande
+   ------------------------------------------------------------------ */
+
+/* la caja grande: una rejilla que reparte las cajitas en las columnas que
+   quepan, cada una de 230px como minimo, y las que sobran bajan de fila */
+#comodidades,
+#alrededores {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 1rem;
+    background: #fff;
+    border: 1px solid var(--color_borde);
+    border-radius: 14px;
+    box-shadow: var(--sombra);
+}
+
+/* cada cajita, todas las de una misma fila acaban con la misma altura */
+.comodidades_div,
+.alrededores_div {
+    padding: 1rem 1.1rem;
+    background: var(--color_fondo);
+    border: 1px solid var(--color_borde);
+    border-radius: 10px;
+}
+
+/* lo destacado y la cabecera van de lado a lado, por encima de las cajitas */
+.comodidades_destacados,
+.alrededores_cabecera {
+    grid-column: 1 / -1;
+}
+
+/* la lista de lo destacado se reparte en columnas para llenar la caja ancha */
+.comodidades_destacados ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: .25rem 1rem;
+}
+
+/* dentro de las cajitas el texto no lleva la sangria general de la pagina */
+.comodidades_div h2,
+.comodidades_div h3,
+.comodidades_div p,
+.alrededores_div h2,
+.alrededores_div h3,
+.alrededores_div p {
+    margin-left: 0;
+}
+
+.comodidades_div h2,
+.alrededores_div h2 {
+    margin: 0 0 .75rem;
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+}
+
+.comodidades_div h3,
+.alrededores_div h3 {
+    margin: 1.25rem 0 .5rem;
+    font-size: 1rem;
+    letter-spacing: .02em;
+}
+
+/* el primer titulo de cada cajita no necesita separacion por arriba */
+.comodidades_div h3:first-child,
+.alrededores_div h3:first-child {
+    margin-top: 0;
+}
+
+.comodidades_div p,
+.alrededores_div p {
+    margin: 0 0 .5rem;
+}
+
+.comodidades_div ul,
+.alrededores_lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* cada servicio con su visto bueno delante, como en las fichas de booking */
+.comodidades_div li {
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.comodidades_div li::before {
+    content: "\2713";
+    position: absolute;
+    left: 0;
+    color: var(--color_acento);
+    font-weight: 700;
+}
+
+/* los servicios que no entran en el precio llevan su etiqueta */
+.pago {
+    display: inline-block;
+    margin-left: .35rem;
+    padding: 0 .45rem;
+    border-radius: 999px;
+    background: var(--color_borde);
+    color: var(--color_suave);
+    font-size: .75rem;
+    letter-spacing: .02em;
+}
+
+/* en los alrededores el lugar queda a la izquierda y la distancia a la derecha */
+.alrededores_lista li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .35rem;
+    padding: .35rem 0;
+    border-bottom: 1px solid var(--color_borde);
+}
+
+.alrededores_lista li:last-child {
+    border-bottom: 0;
+}
+
+.alrededores_lista .lugar {
+    flex: 1;
+    min-width: 0;
+}
+
+.alrededores_lista .distancia {
+    color: var(--color_suave);
+    font-size: .9rem;
+    white-space: nowrap;
+}
+
+/* el tipo de sitio (tren, autobus, cafeteria) va como etiqueta pequeña */
+.alrededores_lista .tipo {
+    flex: 0 0 100%;
+    color: var(--color_suave);
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+/* el enlace de reservar destaca sobre el resto de la cabecera */
+.alrededores_reserva a {
+    display: inline-block;
+    padding: .5rem 1.2rem;
+    border-radius: 999px;
+    background: var(--color_acento);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.alrededores_reserva a:hover {
+    background: #9c5e3b;
+}
+
+/* ------------------------------------------------------------------
+   Bloques centrados: mismo ancho que las cajas de comodidades y alrededores
+   ------------------------------------------------------------------ */
+
+#presentacion,
+#noticias,
+.titulo_pagina,
+#presupuesto_seccion {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+/* el bloque ya deja su propio margen, el texto no necesita la sangria general */
+#presentacion h1,
+#presentacion p,
+#noticias h2,
+#noticias p,
+.titulo_pagina h1,
+#presupuesto_seccion p {
+    margin-left: 0;
+}
+
+/* los titulos de portada van centrados sobre su bloque */
+#presentacion h1,
+.titulo_pagina h1 {
+    text-align: center;
+}
+
+/* la nota de las distancias va debajo de todas las cajitas */
+.alrededores_nota {
+    grid-column: 1 / -1;
+    margin: 0;
+    margin-left: 0;
+    color: var(--color_suave);
+    font-size: .85rem;
+}
+
+/*________________________________________________________________________________________________________*/
+
+
 .footer_container {
     max-width: 1100px;
     margin: 0 auto;
@@ -195,9 +405,10 @@ button:focus-visible,
     cursor: zoom-in;
 }
 
-/* botones de anterior / siguiente, compartidos por el hero y el visor */
+/* botones de anterior / siguiente, compartidos por el hero, el visor y las noticias */
 .hero_btn,
-.visor_btn {
+.visor_btn,
+.noticias_btn {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -215,12 +426,14 @@ button:focus-visible,
 }
 
 .hero_btn:hover,
-.visor_btn:hover {
+.visor_btn:hover,
+.noticias_btn:hover {
     background: #fff;
 }
 
 .hero_btn:disabled,
-.visor_btn:disabled {
+.visor_btn:disabled,
+.noticias_btn:disabled {
     opacity: .3;
     cursor: default;
 }
@@ -460,6 +673,99 @@ button:focus-visible,
 
 
 /* ------------------------------------------------------------------
+   NOTICIAS: una noticia por pantalla, se pasa con las flechas
+   ------------------------------------------------------------------ */
+
+/* el ancho y el centrado los pone ya la seccion #noticias */
+.noticias_visor {
+    margin: 0 auto;
+}
+
+.noticias_ayuda {
+    color: var(--color_suave);
+}
+
+/* las flechas se colocan sobre los lados de la noticia */
+.noticias_marco {
+    position: relative;
+}
+
+/* misma idea que el hero: una pista horizontal con anclaje por lamina */
+.noticias_pista {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.noticias_pista::-webkit-scrollbar {
+    display: none;
+}
+
+/* todas las noticias miden lo mismo, asi la caja no da saltos al pasarlas */
+.noticia {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    padding: 1.75rem 4rem;
+    background: #fff;
+    border: 1px solid var(--color_borde);
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+}
+
+/* dentro de la tarjeta el texto no lleva la sangria general de la pagina */
+.noticia h3,
+.noticia p {
+    margin-left: 0;
+}
+
+.noticia_titulo {
+    margin: 0;
+    font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+}
+
+.noticia_fecha {
+    margin: .15rem 0 1rem;
+    color: var(--color_suave);
+    font-size: .9rem;
+}
+
+.noticia_resumen {
+    margin: 0;
+    font-weight: 600;
+}
+
+.noticia_contenido {
+    margin: .75rem 0 0;
+}
+
+/* el fondo de la tarjeta tambien es blanco, un borde marca donde esta el boton */
+.noticias_btn {
+    border: 1px solid var(--color_borde);
+    box-shadow: var(--sombra);
+}
+
+.noticias_btn_prev {
+    left: .5rem;
+}
+
+.noticias_btn_next {
+    right: .5rem;
+}
+
+.noticias_contador {
+    margin: .75rem 0 0;
+    text-align: center;
+    color: var(--color_suave);
+    font-size: .9rem;
+}
+
+
+/* ------------------------------------------------------------------
    Pantallas pequeñas
    ------------------------------------------------------------------ */
 
@@ -470,9 +776,44 @@ button:focus-visible,
     }
 
     .hero_btn,
-    .visor_btn {
+    .visor_btn,
+    .noticias_btn {
         width: 38px;
         height: 38px;
+    }
+
+    /* la noticia deja sitio a las flechas sin que tapen el texto */
+    .noticia {
+        padding: 1.25rem 3rem;
+    }
+
+    /* en el movil la caja grande y sus cajitas aprietan los margenes */
+    #comodidades,
+    #alrededores {
+        margin: 1.5rem .75rem;
+        padding: 1rem;
+        gap: .75rem;
+    }
+
+    .comodidades_div,
+    .alrededores_div {
+        padding: .85rem .9rem;
+    }
+
+    #presentacion,
+    #noticias,
+    .titulo_pagina,
+    #presupuesto_seccion {
+        margin: 1.5rem auto;
+        padding: 0 .75rem;
+    }
+
+    .noticias_btn_prev {
+        left: .15rem;
+    }
+
+    .noticias_btn_next {
+        right: .15rem;
     }
 
     .hero_btn_prev,
@@ -510,6 +851,7 @@ button:focus-visible,
     .hero_punto,
     .hero_btn,
     .visor_btn,
+    .noticias_btn,
     .menu_nav_class {
         transition: none;
     }

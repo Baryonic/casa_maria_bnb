@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <!--codificacion de los caracteres-->
     <meta charset="UTF-8">
@@ -8,7 +9,8 @@
     <!--descripcion de la pagina web-->
     <meta name="description" content="Hostal en Alajuela, Costa Rica">
     <!--palabras clave para el buscador-->
-    <meta name="keywords" content="Hostal, Hotel, B&B, Alajuela, Costa Rica, Hospedaje, Alojamiento, Casa Mar&iacute;a, Bed and Breakfast, Hostel">
+    <meta name="keywords"
+        content="Hostal, Hotel, B&B, Alajuela, Costa Rica, Hospedaje, Alojamiento, Casa Mar&iacute;a, Bed and Breakfast, Hostel">
     <!--autor de la pagina-->
     <meta name="author" content="Francesc Miquel">
     <!--permite a los motores indexar la pagina-->
@@ -24,6 +26,7 @@
     <!--script comun que mantiene el menu fijo en la parte de arriba-->
     <script src="js/comun.js" defer></script>
 </head>
+
 <body class="home">
     <header>
         <!-- Menu de navegacion principal nav y lista desordenada -->
@@ -57,202 +60,242 @@
         </nav>
     </header>
 
-    <section>   
+    <!--seccion de presentacion del alojamiento-->
+    <section id="presentacion">
         <h1>Casa Mar&iacute;a B&B</h1>
-        <p>La Casa María Airport B&B está situada en Alajuela, a 3 km del aeropuerto, y alberga una terraza. Además, hay WiFi. El establecimiento ofrece servicio de enlace con el aeropuerto.</p>
+        <p>La Casa María Airport B&B está situada en Alajuela, a 3 km del aeropuerto, y alberga una terraza. Además, hay
+            WiFi. El establecimiento ofrece servicio de enlace con el aeropuerto.</p>
 
-        <p>Todas las habitaciones de este bed and breakfast tienen aire acondicionado. Algunas habitaciones tienen zona de estar. Las habitaciones disponen de baño privado. Las habitaciones están situadas en una urbanización cerrada.</p>
+        <p>Todas las habitaciones de este bed and breakfast tienen aire acondicionado. Algunas habitaciones tienen zona
+            de estar. Las habitaciones disponen de baño privado. Las habitaciones están situadas en una urbanización
+            cerrada.</p>
 
-        <p>El establecimiento cuenta con aparcamiento privado y terraza. Además, se sirven desayunos bajo petición y por un suplemento.</p>
+        <p>El establecimiento cuenta con aparcamiento privado y terraza. Además, se sirven desayunos bajo petición y por
+            un suplemento.</p>
 
-        <p>La Casa María Airport B&B está a 11 km de Escazú y a 8 km de Heredia. El aeropuerto internacional Juan Santamaría se encuentra a 2 km.</p>
+        <p>La Casa María Airport B&B está a 11 km de Escazú y a 8 km de Heredia. El aeropuerto internacional Juan
+            Santamaría se encuentra a 2 km.</p>
 
         <p>A las parejas les encanta la ubicación — Le han puesto un 8,7 para viajes de dos personas.</p>
-
-
-
-
-
-
     </section>
 
     <!--seccion con las comodidades e instalaciones del alojamiento-->
     <section id="comodidades">
-        <h2>Ideal para tu estancia</h2>
-        <ul>
-            <li>Baño privado</li>
-            <li>Parking</li>
-            <li>Parking gratis</li>
-            <li>Aire acondicionado</li>
-            <li>WiFi gratis</li>
-            <li>Habitaciones sin humo</li>
-            <li>Traslado aeropuerto</li>
-            <li>Ducha</li>
-            <li>Parking privado</li>
-            <li>Parking en un garaje</li>
-        </ul>
+        <!--la caja de lo mas destacado ocupa toda la fila, como en booking-->
+        <div class="comodidades_div comodidades_destacados">
+            <h2>Ideal para tu estancia</h2>
+            <ul>
+                <li>Baño privado</li>
+                <li>Parking</li>
+                <li>Parking gratis</li>
+                <li>Aire acondicionado</li>
+                <li>WiFi gratis</li>
+                <li>Habitaciones sin humo</li>
+                <li>Traslado aeropuerto</li>
+                <li>Ducha</li>
+                <li>Parking privado</li>
+                <li>Parking en un garaje</li>
+            </ul>
+        </div>
 
-        <h3>Baño</h3>
-        <ul>
-            <li>Papel higiénico</li>
-            <li>Toallas</li>
-            <li>Toallas / sábanas (por un suplemento)</li>
-            <li>Bañera o ducha</li>
-            <li>Baño privado</li>
-            <li>Aseo</li>
-            <li>Artículos de aseo gratis</li>
-            <li>Secador de pelo</li>
-            <li>Ducha</li>
-        </ul>
+        <div class="comodidades_div">
+            <h3>Baño</h3>
+            <ul>
+                <li>Papel higiénico</li>
+                <li>Toallas</li>
+                <li>Bañera o ducha</li>
+                <li>Baño privado</li>
+                <li>Aseo</li>
+                <li>Artículos de aseo</li>
+                <li>Secador de pelo</li>
+                <li>Ducha</li>
+            </ul>
+        </div>
 
-        <h3>Habitación</h3>
-        <ul>
-            <li>Ropa de cama</li>
-        </ul>
 
-        <h3>Vistas</h3>
-        <ul>
-            <li>Vistas a un patio interior</li>
-        </ul>
+        <div class="comodidades_div">
+            <h3>Habitación</h3>
+            <ul>
+                <li>Ropa de cama</li>
+            </ul>
 
-        <h3>Exteriores</h3>
-        <ul>
-            <li>Zona de comedor exterior</li>
-            <li>Terraza</li>
-            <li>Jardín</li>
-        </ul>
+            <h3>Vistas</h3>
+            <ul>
+                <li>Vistas a un patio interior</li>
+            </ul>
 
-        <h3>Cocina</h3>
-        <ul>
-            <li>Cocina compartida</li>
-            <li>Mesa de comedor</li>
-            <li>Cafetera</li>
-            <li>Productos de limpieza</li>
-            <li>Horno</li>
-            <li>Hervidor eléctrico</li>
-            <li>Microondas</li>
-            <li>Nevera</li>
-        </ul>
+            <h3>Exteriores</h3>
+            <ul>
+                <li>Zona de comedor exterior</li>
+                <li>Terraza</li>
+                <li>Jardín</li>
+            </ul>
+        </div>
 
-        <h3>Instalaciones de la habitación</h3>
-        <ul>
-            <li>Enchufe cerca de la cama</li>
-            <li>Perchero</li>
-        </ul>
+        <div class="comodidades_div">
+            <h3>Cocina</h3>
+            <ul>
+                <li>Cocina compartida</li>
+                <li>Mesa de comedor</li>
+                <li>Cafetera</li>
+                <li>Productos de limpieza</li>
+                <li>Horno</li>
+                <li>Hervidor eléctrico</li>
+                <li>Microondas</li>
+                <li>Nevera</li>
+            </ul>
+            <h3>Instalaciones de la habitación</h3>
+            <ul>
+                <li>Enchufe cerca de la cama</li>
+                <li>Perchero</li>
+            </ul>
 
-        <h3>Zona de estar</h3>
-        <ul>
-            <li>Zona de comedor</li>
-        </ul>
+            <h3>Zona de estar</h3>
+            <ul>
+                <li>Zona de comedor</li>
+            </ul>
 
-        <h3>Comida y bebida</h3>
-        <ul>
-            <li>Tetera/cafetera</li>
-        </ul>
+            <h3>Comida y bebida</h3>
+            <ul>
+                <li>Tetera/cafetera</li>
+            </ul>
+        </div>
 
-        <h3>Internet</h3>
-        <p>Hay conexión a internet Wi-Fi disponible en las habitaciones. Gratis.</p>
 
-        <h3>Aparcamiento</h3>
-        <p>Hay parking gratis privado en el establecimiento. No es necesario reservar.</p>
-        <ul>
-            <li>Parking en un garaje</li>
-            <li>Parking adaptado para personas de movilidad reducida</li>
-        </ul>
 
-        <h3>Servicios</h3>
-        <ul>
-            <li>Servicio de traslado <span class="pago">De pago</span></li>
-            <li>Servicio de entrega de comestibles <span class="pago">De pago</span></li>
-            <li>Servicio de limpieza diario</li>
-            <li>Registro de entrada / salida privado</li>
-            <li>Guardaequipaje</li>
-            <li>Alquiler de coches</li>
-            <li>Registro de entrada y salida exprés</li>
-            <li>Traslado aeropuerto <span class="pago">De pago</span></li>
-        </ul>
+        <div class="comodidades_div">
+            <h3>Internet</h3>
+            <p>Hay conexión a internet Wi-Fi disponible en las habitaciones. Gratis.</p>
 
-        <h3>Servicios de recepción</h3>
-        <ul>
-            <li>Proporciona factura</li>
-        </ul>
+            <h3>Aparcamiento</h3>
+            <p>Hay parking privado en el establecimiento. No es necesario reservar.</p>
+            <ul>
+                <li>Parking en un garaje</li>
+                <li>Parking adaptado para personas de movilidad reducida</li>
+            </ul>
+        </div>
 
-        <h3>Ideal para familias</h3>
-        <ul>
-            <li>Sala de juegos</li>
-        </ul>
+        <div class="comodidades_div">
+            <h3>Servicios</h3>
+            <ul>
+                <li>Servicio de traslado <span class="pago">De pago</span></li>
+                <li>Servicio de entrega de comestibles <span class="pago">De pago</span></li>
+                <li>Servicio de limpieza diario</li>
+                <li>Registro de entrada / salida privado</li>
+                <li>Guardaequipaje</li>
+                <li>Alquiler de coches</li>
+                <li>Registro de entrada y salida exprés</li>
+                <li>Traslado aeropuerto <span class="pago">De pago</span></li>
+            </ul>
 
-        <h3>Seguridad</h3>
-        <ul>
-            <li>Extintores</li>
-            <li>Caja de seguridad</li>
-        </ul>
+            <h3>Servicios de recepción</h3>
+            <ul>
+                <li>Proporciona factura</li>
+            </ul>
 
-        <h3>General</h3>
-        <ul>
-            <li>Zona de fumadores</li>
-            <li>Aire acondicionado</li>
-            <li>Prohibido fumar en todo el alojamiento</li>
-            <li>Suelo de baldosa / mármol</li>
-            <li>Ventilador</li>
-            <li>Habitaciones sin humo</li>
-        </ul>
+            <h3>Ideal para familias</h3>
+            <ul>
+                <li>Sala de juegos</li>
+            </ul>
+        </div>
 
-        <h3>Accesibilidad</h3>
-        <ul>
-            <li>Toda la unidad en la planta baja</li>
-        </ul>
+        <div class="comodidades_div">
+            <h3>Seguridad</h3>
+            <ul>
+                <li>Extintores</li>
+                <li>Caja de seguridad</li>
+            </ul>
 
-        <h3>Idiomas que se hablan</h3>
-        <ul>
-            <li>Inglés</li>
-            <li>Español</li>
-        </ul>
+            <h3>General</h3>
+            <ul>
+                <li>Zona de fumadores</li>
+                <li>Aire acondicionado</li>
+                <li>Suelo de baldosa / mármol</li>
+                <li>Ventilador</li>
+                <li>Habitaciones sin humo</li>
+            </ul>
+        </div>
+
+        <div class="comodidades_div">
+            <h3>Accesibilidad</h3>
+            <ul>
+                <li>Toda la unidad en la planta baja</li>
+            </ul>
+
+            <h3>Idiomas que se hablan</h3>
+            <ul>
+                <li>Inglés</li>
+                <li>Español</li>
+            </ul>
+        </div>
+
     </section>
 
     <!--seccion con los puntos de interes cercanos al alojamiento-->
     <section id="alrededores">
-        <h2>Alrededores del hotel</h2>
+        <!--cabecera de la caja, ocupa toda la fila por encima de las cajitas-->
+        <div class="alrededores_div alrededores_cabecera">
+            <h2>Alrededores del hotel</h2>
 
-        <p class="alrededores_reserva">
-            <a href="https://www.booking.com/hotel/cr/casa-maria-aeropuerto.es.html" target="_blank">Ver disponibilidad</a>
-        </p>
+            <p class="alrededores_reserva">
+                <a href="https://www.booking.com/hotel/cr/casa-maria-aeropuerto.es.html" target="_blank">Ver
+                    disponibilidad</a>
+            </p>
 
-        <p>¡A los clientes les encantó pasear por el barrio!</p>
-        <p>Muy buena ubicación - <a href="views/contacto.html">Ver mapa</a></p>
+            <p>¡A los clientes les encantó pasear por el barrio!</p>
+            <p>Muy buena ubicación - <a href="views/contacto.html">Ver mapa</a></p>
+        </div>
 
-        <h3>Atracciones turísticas destacadas</h3>
-        <ul class="alrededores_lista">
-            <li><span class="lugar">Zoo Ave</span> <span class="distancia">11 km</span></li>
-            <li><span class="lugar">Museo de Arte Costarricense</span> <span class="distancia">14 km</span></li>
-            <li><span class="lugar">Parque Metropolitano La Sabana</span> <span class="distancia">14 km</span></li>
-            <li><span class="lugar">Museo del Oro Precolombino</span> <span class="distancia">17 km</span></li>
-            <li><span class="lugar">Museo de los Niños de Costa Rica</span> <span class="distancia">17 km</span></li>
-            <li><span class="lugar">Museo de Jade</span> <span class="distancia">17 km</span></li>
-            <li><span class="lugar">Museo Nacional de Costa Rica</span> <span class="distancia">17 km</span></li>
-            <li><span class="lugar">Parque de la Paz</span> <span class="distancia">19 km</span></li>
-        </ul>
+        <div class="alrededores_div">
+            <h3>Atracciones turísticas destacadas</h3>
+            <ul class="alrededores_lista">
+                <li><span class="lugar">Zoo Ave</span> <span class="distancia">11 km</span></li>
+                <li><span class="lugar">Museo de Arte Costarricense</span> <span class="distancia">14 km</span></li>
+                <li><span class="lugar">Parque Metropolitano La Sabana</span> <span class="distancia">14 km</span></li>
+                <li><span class="lugar">Museo del Oro Precolombino</span> <span class="distancia">17 km</span></li>
+                <li><span class="lugar">Museo de los Niños de Costa Rica</span> <span class="distancia">17 km</span>
+                </li>
+                <li><span class="lugar">Museo de Jade</span> <span class="distancia">17 km</span></li>
+                <li><span class="lugar">Museo Nacional de Costa Rica</span> <span class="distancia">17 km</span></li>
+                <li><span class="lugar">Parque de la Paz</span> <span class="distancia">19 km</span></li>
+            </ul>
+        </div>
 
-        <h3>Restaurantes y cafeterías</h3>
-        <ul class="alrededores_lista">
-            <li><span class="tipo">Cafetería/bar</span> <span class="lugar">Cafetería Don Mayo</span> <span class="distancia">650 m</span></li>
-            <li><span class="tipo">Cafetería/bar</span> <span class="lugar">Fiesta Casino</span> <span class="distancia">1,4 km</span></li>
-            <li><span class="tipo">Cafetería/bar</span> <span class="lugar">Cafe Fusion</span> <span class="distancia">4,9 km</span></li>
-        </ul>
+        <div class="alrededores_div">
+            <h3>Restaurantes y cafeterías</h3>
+            <ul class="alrededores_lista">
+                <li><span class="tipo">Cafetería/bar</span> <span class="lugar">Cafetería Don Mayo</span> <span
+                        class="distancia">650 m</span></li>
+                <li><span class="tipo">Cafetería/bar</span> <span class="lugar">Fiesta Casino</span> <span
+                        class="distancia">1,4 km</span></li>
+                <li><span class="tipo">Cafetería/bar</span> <span class="lugar">Cafe Fusion</span> <span
+                        class="distancia">4,9 km</span></li>
+            </ul>
+        </div>
 
-        <h3>Transporte público</h3>
-        <ul class="alrededores_lista">
-            <li><span class="tipo">Tren</span> <span class="lugar">Río Segundo</span> <span class="distancia">700 m</span></li>
-            <li><span class="tipo">Tren</span> <span class="lugar">Bulevar Aeropuerto</span> <span class="distancia">1,3 km</span></li>
-            <li><span class="tipo">Autobús</span> <span class="lugar">Terminal de buses Tracopa</span> <span class="distancia">17 km</span></li>
-        </ul>
+        <div class="alrededores_div">
+            <h3>Transporte público</h3>
+            <ul class="alrededores_lista">
+                <li><span class="tipo">Tren</span> <span class="lugar">Río Segundo</span> <span class="distancia">700
+                        m</span></li>
+                <li><span class="tipo">Tren</span> <span class="lugar">Bulevar Aeropuerto</span> <span
+                        class="distancia">1,3 km</span></li>
+                <li><span class="tipo">Autobús</span> <span class="lugar">Terminal de buses Tracopa</span> <span
+                        class="distancia">17 km</span></li>
+            </ul>
+        </div>
 
-        <h3>Aeropuertos más cercanos</h3>
-        <ul class="alrededores_lista">
-            <li><span class="lugar">Aeropuerto internacional Juan Santamaría</span> <span class="distancia">1,8 km</span></li>
-            <li><span class="lugar">Aeropuerto internacional Tobías Bolaños</span> <span class="distancia">17 km</span></li>
-            <li><span class="lugar">Aeropuerto de Tortuguero</span> <span class="distancia">96 km*</span></li>
-        </ul>
+        <div class="alrededores_div">
+            <h3>Aeropuertos más cercanos</h3>
+            <ul class="alrededores_lista">
+                <li><span class="lugar">Aeropuerto internacional Juan Santamaría</span> <span class="distancia">1,8
+                        km</span></li>
+                <li><span class="lugar">Aeropuerto internacional Tobías Bolaños</span> <span class="distancia">17
+                        km</span>
+                </li>
+                <li><span class="lugar">Aeropuerto de Tortuguero</span> <span class="distancia">96 km*</span></li>
+            </ul>
+        </div>
 
         <p class="alrededores_nota">
             * Todas las distancias se calculan en línea recta. Las distancias reales pueden variar.
@@ -262,24 +305,41 @@
     <!--seccion de noticias que se rellena desde /data/noticias.json-->
     <section id="noticias">
         <h2>Noticias</h2>
-        <p>Pulse sobre un titular para leer la noticia completa.</p>
-        <!--contenedor que rellena el script js/noticias.js-->
-        <div id="noticias_lista">
-            <p>Cargando noticias&hellip;</p>
+        <p class="noticias_ayuda">Se muestra una noticia cada vez, use las flechas para ver la anterior o la siguiente.
+        </p>
+
+        <!--visor que muestra una sola noticia, el script js/noticias.js rellena la pista-->
+        <div class="noticias_visor">
+            <div class="noticias_marco">
+                <button type="button" class="noticias_btn noticias_btn_prev" id="noticias_prev"
+                    aria-label="Noticia anterior">&#10094;</button>
+                <!--pista con una noticia por pantalla, se desplaza en horizontal-->
+                <div class="noticias_pista" id="noticias_pista" tabindex="0" aria-label="Noticias">
+                    <article class="noticia">
+                        <p class="noticia_resumen">Cargando noticias&hellip;</p>
+                    </article>
+                </div>
+                <button type="button" class="noticias_btn noticias_btn_next" id="noticias_next"
+                    aria-label="Noticia siguiente">&#10095;</button>
+            </div>
+            <p class="noticias_contador" id="noticias_contador" aria-live="polite"></p>
         </div>
     </section>
 
-     <!--seccion footer-->
+    <!--seccion footer-->
     <footer id="footer_id">
         <!--contenedor principal del footer-->
         <div class="footer_container">
             <!--contenedor de las 2 imagenes de redes sociales-->
             <div class="sociales">
                 <a href="https://www.facebook.com/Casamariabb/">
-                    <img class="social_img_class_00" src="images/facebooklogo.webp"alt="facebook logo not loaded" width="256" height="256">
+                    <img class="social_img_class_00" src="images/facebooklogo.webp" alt="facebook logo not loaded"
+                        width="256" height="256">
                 </a>
-                <a href="https://www.booking.com/hotel/cr/casa-maria-aeropuerto.es.html?aid=818286&label=affnetcj-15734352_pub-2470763_site-9042334_pname-Sovrn+Inc_clkid-ms52d50te603mefq01ydx_cjevent-a17a2cfa8abc11f1829600b70a18b8fc&utm_source=affnetcj&utm_medium=bannerindex&utm_campaign=es&utm_term=index-15734352">
-                    <img class="social_img_class_00" src="images/bookinglogo.png"alt="booking logo not loaded" width="256" height="256">
+                <a
+                    href="https://www.booking.com/hotel/cr/casa-maria-aeropuerto.es.html?aid=818286&label=affnetcj-15734352_pub-2470763_site-9042334_pname-Sovrn+Inc_clkid-ms52d50te603mefq01ydx_cjevent-a17a2cfa8abc11f1829600b70a18b8fc&utm_source=affnetcj&utm_medium=bannerindex&utm_campaign=es&utm_term=index-15734352">
+                    <img class="social_img_class_00" src="images/bookinglogo.png" alt="booking logo not loaded"
+                        width="256" height="256">
                 </a>
             </div>
             <!--contenedor de la direccion de la empresa-->
@@ -295,6 +355,7 @@
                 </p>
             </div>
         </div>
-    </footer> 
+    </footer>
 </body>
+
 </html>
