@@ -1,0 +1,521 @@
+/* ==================================================================
+   Casa María B&B - hoja de estilo
+   ================================================================== */
+
+/* ------------------------------------------------------------------
+   Base comun a todas las paginas
+   ------------------------------------------------------------------ */
+
+:root {
+    --color_fondo: #faf7f2;
+    --color_texto: #2e2a26;
+    --color_suave: #6f665e;
+    --color_acento: #b5714a;
+    --color_borde: #e7ded3;
+    --sombra: 0 2px 12px rgba(46, 42, 38, .10);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* js/comun.js mide el menu y guarda su altura aqui, asi los saltos a un
+   enlace interno (#seccion) no dejan el titulo escondido debajo del menu */
+html {
+    scroll-padding-top: var(--alto_menu, 0px);
+}
+
+body {
+    margin: 0;
+    background: var(--color_fondo);
+    color: var(--color_texto);
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* impide que la pagina se mueva por detras mientras el visor esta abierto */
+body.sin_scroll {
+    overflow: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* El menu se queda siempre arriba de la pantalla. Se fija la cabecera y no el
+   nav: sticky solo se pega dentro de su elemento padre, y un nav pegado dentro
+   de una cabecera de su misma altura no tiene sitio donde quedarse. */
+header {
+    position: sticky;
+    top: 0;
+    /* por encima del mapa de Leaflet, por debajo del visor de la galeria */
+    z-index: 500;
+    transition: box-shadow .2s;
+}
+
+/* plan b que aplica js/comun.js si sticky no esta disponible */
+header.menu_fija {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+}
+
+/* el separador ocupa el hueco que deja la cabecera al fijarse, js le pone la altura */
+.menu_espaciador {
+    flex: none;
+}
+
+/* la sombra solo aparece cuando hay pagina por encima del menu */
+header.menu_desplazado {
+    box-shadow: var(--sombra);
+}
+
+.menu_nav_class {
+    background: #fff;
+    border-bottom: 1px solid var(--color_borde);
+}
+
+/* el mapa se queda dentro de su caja y no tapa el menu al bajar la pagina */
+.leaflet-container {
+    position: relative;
+    z-index: 0;
+}
+
+.menu_ul_class {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem 1.5rem;
+    margin: 0;
+    padding: .75rem 1rem;
+    list-style: none;
+}
+
+.menu_a {
+    color: var(--color_texto);
+    text-decoration: none;
+}
+
+.menu_a:hover .menu_p,
+.menu_a:focus-visible .menu_p {
+    color: var(--color_acento);
+}
+
+.menu_p {
+    margin: 0;
+    font-weight: 600;
+    letter-spacing: .02em;
+}
+
+/* pie de pagina */
+#footer_id {
+    margin-top: 3rem;
+    padding: 2rem 1rem;
+    background: #efe8de;
+    border-top: 1px solid var(--color_borde);
+}
+
+.footer_container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.sociales {
+    display: flex;
+    gap: 1rem;
+}
+
+.social_img_class_00 {
+    width: 40px;
+    height: 40px;
+}
+
+.direccion,
+.aviso_legal {
+    color: var(--color_suave);
+    font-size: .9rem;
+}
+
+/* el foco siempre visible para quien navega con teclado */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+    outline: 3px solid var(--color_acento);
+    outline-offset: 2px;
+}
+
+
+/* ------------------------------------------------------------------
+   SECCION 1: hero, pista de fotos que se recorre en horizontal
+   ------------------------------------------------------------------ */
+
+.galeria .hero {
+    position: relative;
+    height: min(78vh, 620px);
+    overflow: hidden;
+    background: #ded4c8;
+}
+
+/* la pista se desplaza en horizontal y ancla cada foto al soltarla */
+.hero_pista {
+    display: flex;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.hero_pista::-webkit-scrollbar {
+    display: none;
+}
+
+.hero_slide {
+    flex: 0 0 100%;
+    height: 100%;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+}
+
+.hero_slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: zoom-in;
+}
+
+/* botones de anterior / siguiente, compartidos por el hero y el visor */
+.hero_btn,
+.visor_btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 46px;
+    height: 46px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .85);
+    color: var(--color_texto);
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .2s, opacity .2s;
+}
+
+.hero_btn:hover,
+.visor_btn:hover {
+    background: #fff;
+}
+
+.hero_btn:disabled,
+.visor_btn:disabled {
+    opacity: .3;
+    cursor: default;
+}
+
+.hero_btn_prev {
+    left: 1rem;
+}
+
+.hero_btn_next {
+    right: 1rem;
+}
+
+/* puntos indicadores */
+.hero_puntos {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1rem;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    gap: .5rem;
+}
+
+.hero_punto {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .55);
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.hero_punto.activo {
+    background: #fff;
+    transform: scale(1.4);
+}
+
+/* texto sobre la foto, no debe estorbar al desplazar ni al pulsar la imagen */
+.hero_overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    padding: 5rem 1.5rem 3.5rem;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(to top, rgba(20, 16, 12, .75), rgba(20, 16, 12, 0));
+    pointer-events: none;
+}
+
+.hero_overlay h1 {
+    margin: 0 0 .25rem;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .5);
+}
+
+.hero_overlay p {
+    margin: 0 0 1rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .5);
+}
+
+/* el boton si debe poder pulsarse, el resto del overlay no */
+.hero_overlay .cta {
+    pointer-events: auto;
+    display: inline-block;
+    padding: .6rem 1.4rem;
+    border-radius: 999px;
+    background: var(--color_acento);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.hero_overlay .cta:hover {
+    background: #9c5e3b;
+}
+
+
+/* ------------------------------------------------------------------
+   SECCION 2: mosaico de fotos (columnas css)
+   ------------------------------------------------------------------ */
+
+.mosaico_seccion {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 2.5rem 1rem 0;
+    /* un respiro extra sobre el hueco que ya reserva scroll-padding-top */
+    scroll-margin-top: 1rem;
+}
+
+.mosaico_seccion h2 {
+    margin: 0;
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+}
+
+.mosaico_ayuda {
+    margin: .25rem 0 1.5rem;
+    color: var(--color_suave);
+}
+
+/* el mosaico reparte las piezas en columnas y ninguna se parte por la mitad */
+.mosaico {
+    columns: 4 260px;
+    column-gap: .75rem;
+}
+
+.mosaico_pieza {
+    display: block;
+    width: 100%;
+    margin: 0 0 .75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--color_borde);
+    cursor: zoom-in;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    /* hueco 3:2 mientras la foto no ha llegado, luego js pone su proporcion real */
+    aspect-ratio: 3 / 2;
+}
+
+.mosaico_pieza img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .4s ease, transform .3s ease;
+}
+
+.mosaico_pieza.cargada img {
+    opacity: 1;
+}
+
+.mosaico_pieza:hover img,
+.mosaico_pieza:focus-visible img {
+    transform: scale(1.04);
+}
+
+
+/* ------------------------------------------------------------------
+   VISOR a pantalla completa (lightbox)
+   ------------------------------------------------------------------ */
+
+.visor {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    background: rgba(18, 15, 12, .95);
+}
+
+.visor[hidden] {
+    display: none;
+}
+
+/* misma idea que el hero: una pista horizontal con anclaje por foto */
+.visor_pista {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.visor_pista::-webkit-scrollbar {
+    display: none;
+}
+
+.visor_slide {
+    flex: 0 0 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3.5rem 4.5rem;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+}
+
+.visor_slide img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .5);
+}
+
+.visor_btn_prev {
+    left: 1rem;
+}
+
+.visor_btn_next {
+    right: 1rem;
+}
+
+.visor_cerrar {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 3;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .85);
+    color: var(--color_texto);
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.visor_cerrar:hover {
+    background: #fff;
+}
+
+.visor_contador {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1rem;
+    margin: 0;
+    text-align: center;
+    color: rgba(255, 255, 255, .8);
+    font-size: .9rem;
+    letter-spacing: .05em;
+}
+
+
+/* ------------------------------------------------------------------
+   Pantallas pequeñas
+   ------------------------------------------------------------------ */
+
+@media (max-width: 700px) {
+
+    .galeria .hero {
+        height: min(65vh, 460px);
+    }
+
+    .hero_btn,
+    .visor_btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .hero_btn_prev,
+    .visor_btn_prev {
+        left: .4rem;
+    }
+
+    .hero_btn_next,
+    .visor_btn_next {
+        right: .4rem;
+    }
+
+    .mosaico {
+        columns: 2 140px;
+        column-gap: .5rem;
+    }
+
+    .mosaico_pieza {
+        margin-bottom: .5rem;
+    }
+
+    .visor_slide {
+        padding: 3.5rem .75rem;
+    }
+}
+
+
+/* ------------------------------------------------------------------
+   Preferencia del sistema de reducir animaciones
+   ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mosaico_pieza img,
+    .hero_punto,
+    .hero_btn,
+    .visor_btn,
+    .menu_nav_class {
+        transition: none;
+    }
+
+    .mosaico_pieza:hover img,
+    .mosaico_pieza:focus-visible img {
+        transform: none;
+    }
+}

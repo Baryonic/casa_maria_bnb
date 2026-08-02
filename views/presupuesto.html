@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <!--codificacion de los caracteres-->
@@ -16,14 +16,18 @@
     <!--permite a los motores indexar la pagina-->
     <meta name="robots" content="index, follow">
     <!--enlace al archivo de estilo en la carpeta /css -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="../css/style.css">
     <!--enlace al icono de la ventana del navegador-->
-    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="icon" type="image/png" href="../favicon.png">
     <!--titulo de la pagina-->
-    <title>Casa Mar&iacute;a B&B</title>
+    <title>Presupuesto - Casa Mar&iacute;a B&B</title>
+    <!--script propio que valida el formulario y calcula el presupuesto-->
+    <script src="../js/formulario.js" defer></script>
+    <!--script comun que mantiene el menu fijo en la parte de arriba-->
+    <script src="../js/comun.js" defer></script>
 </head>
 
-<body class="galeria">
+<body class="presupuesto">
     <header>
         <!-- Menu de navegacion principal nav y lista desordenada -->
         <nav class="menu_nav_class">
@@ -56,6 +60,124 @@
         </nav>
     </header>
 
+    <div>
+        <h1>Solicite su presupuesto</h1>
+    </div>
+
+    <!--seccion con el formulario de presupuesto-->
+    <section id="presupuesto_seccion">
+        <!--novalidate porque toda la validacion la hace js/formulario.js-->
+        <form id="formulario_presupuesto" action="#" method="post" novalidate>
+
+            <!--primera parte del formulario: los datos de contacto del usuario-->
+            <fieldset id="datos_contacto">
+                <legend>Datos de contacto</legend>
+
+                <!--solo letras y espacios, maximo 15 caracteres-->
+                <p>
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" maxlength="15" required
+                        data-error="El nombre solo puede contener letras (máximo 15 caracteres).">
+                    <span class="error" id="error_nombre"></span>
+                </p>
+
+                <!--solo letras y espacios, maximo 40 caracteres-->
+                <p>
+                    <label for="apellidos">Apellidos</label>
+                    <input type="text" id="apellidos" name="apellidos" maxlength="40" required
+                        data-error="Los apellidos solo pueden contener letras (máximo 40 caracteres).">
+                    <span class="error" id="error_apellidos"></span>
+                </p>
+
+                <!--solo numeros, maximo 9 digitos-->
+                <p>
+                    <label for="telefono">Teléfono de contacto</label>
+                    <input type="tel" id="telefono" name="telefono" maxlength="9" required
+                        data-error="El teléfono solo puede contener números (máximo 9 dígitos).">
+                    <span class="error" id="error_telefono"></span>
+                </p>
+
+                <!--formato estandar de correo electronico-->
+                <p>
+                    <label for="correo">Correo electrónico</label>
+                    <input type="email" id="correo" name="correo" required
+                        data-error="Introduzca un correo electrónico válido. Ejemplo: nombre_apellido@servidor.com">
+                    <span class="error" id="error_correo"></span>
+                </p>
+            </fieldset>
+
+            <!--segunda parte del formulario: las opciones que calculan el presupuesto-->
+            <fieldset id="datos_presupuesto">
+                <legend>Presupuesto</legend>
+
+                <!--el valor de cada opcion es su precio por noche en colones-->
+                <p>
+                    <label for="producto">Producto</label>
+                    <select id="producto" name="producto" required>
+                        <option value="45000">Habitación estándar - 45.000 ₡ / noche</option>
+                        <option value="60000">Habitación doble superior - 60.000 ₡ / noche</option>
+                        <option value="75000">Habitación familiar - 75.000 ₡ / noche</option>
+                        <option value="95000">Apartamento con terraza - 95.000 ₡ / noche</option>
+                    </select>
+                </p>
+
+                <!--plazo de la estancia, aplica descuento a partir de 7 noches-->
+                <p>
+                    <label for="noches">Plazo (noches)</label>
+                    <input type="number" id="noches" name="noches" min="1" max="60" value="1" required>
+                    <span class="ayuda">A partir de 7 noches 10 % de descuento, a partir de 14 noches 15 %.</span>
+                    <span class="error" id="error_noches"></span>
+                </p>
+
+                <!--cada extra marcado suma su importe al presupuesto final-->
+                <fieldset id="extras">
+                    <legend>Extras</legend>
+                    <p>
+                        <input type="checkbox" id="extra_desayuno" name="extras" value="6000">
+                        <label for="extra_desayuno">Desayuno (+6.000 ₡)</label>
+                    </p>
+                    <p>
+                        <input type="checkbox" id="extra_traslado" name="extras" value="9000">
+                        <label for="extra_traslado">Traslado al aeropuerto (+9.000 ₡)</label>
+                    </p>
+                    <p>
+                        <input type="checkbox" id="extra_limpieza" name="extras" value="4000">
+                        <label for="extra_limpieza">Limpieza diaria (+4.000 ₡)</label>
+                    </p>
+                    <p>
+                        <input type="checkbox" id="extra_parking" name="extras" value="3000">
+                        <label for="extra_parking">Parking en garaje (+3.000 ₡)</label>
+                    </p>
+                </fieldset>
+
+                <!--el presupuesto se recalcula solo con cada cambio-->
+                <p>
+                    <label for="total">Presupuesto final</label>
+                    <output id="total" name="total" for="producto noches extras">0 ₡</output>
+                </p>
+            </fieldset>
+
+            <!--condiciones de privacidad y botones de envio y reseteo-->
+            <fieldset id="condiciones">
+                <legend>Condiciones y envío</legend>
+                <p>
+                    <input type="checkbox" id="privacidad" name="privacidad" required>
+                    <label for="privacidad">
+                        Acepto las condiciones de privacidad recogidas en el
+                        <a href="./aviso_legal.html" target="_blank">Aviso Legal</a>
+                    </label>
+                    <span class="error" id="error_privacidad"></span>
+                </p>
+                <p>
+                    <button type="submit">Enviar presupuesto</button>
+                    <button type="reset">Borrar formulario</button>
+                </p>
+                <!--resultado del envio del formulario-->
+                <p id="mensaje_envio"></p>
+            </fieldset>
+        </form>
+    </section>
+
     <!--seccion footer-->
     <footer id="footer_id">
         <!--contenedor principal del footer-->
@@ -81,7 +203,7 @@
             <!--contenedor del aviso legal-->
             <div class="aviso_legal">
                 <p>
-                    Lea nuestro <a href="views/aviso_legal.html" target="_blank">Aviso Legal</a>
+                    Lea nuestro <a href="./aviso_legal.html" target="_blank">Aviso Legal</a>
                 </p>
             </div>
         </div>

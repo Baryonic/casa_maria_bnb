@@ -16,17 +16,23 @@
     <!--permite a los motores indexar la pagina-->
     <meta name="robots" content="index, follow">
     <!--enlace al archivo de estilo en la carpeta /css -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="../css/style.css">
     <!--enlace al icono de la ventana del navegador-->
-    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="icon" type="image/png" href="../favicon.png">
     <!--titulo de la pagina-->
     <title>Casa Mar&iacute;a B&B</title>
-    <!-- Preload de las imágenes de la seccion hero para tenerlas cargadas-->
+    <!-- Preload de las 7 imágenes de la seccion hero para tenerlas cargadas-->
     <link rel="preload" as="image" href="../images/foto01.jpg">
     <link rel="preload" as="image" href="../images/foto02.jpg">
     <link rel="preload" as="image" href="../images/foto03.jpg">
     <link rel="preload" as="image" href="../images/foto04.jpg">
     <link rel="preload" as="image" href="../images/foto05.jpg">
+    <link rel="preload" as="image" href="../images/foto06.jpg">
+    <link rel="preload" as="image" href="../images/foto07.jpg">
+    <!--script propio que monta el mosaico y el visor de imagenes-->
+    <script src="../js/galeria.js" defer></script>
+    <!--script comun que mantiene el menu fijo en la parte de arriba-->
+    <script src="../js/comun.js" defer></script>
 </head>
 
 <body class="galeria">
@@ -62,25 +68,77 @@
         </nav>
     </header>
 
-
+    <!--SECCION 1: hero con las 7 fotos precargadas, se recorre en horizontal-->
     <section class="hero">
-        <div class="hero-slider">
-            <img src="../images/foto01.jpg" class="active">
-            <img src="../images/foto02.jpg">
-            <img src="../images/foto03.jpg">
-            <img src="../images/foto04.jpg">
-            <img src="../images/foto05.jpg">
+        <!--la pista es un contenedor con scroll horizontal y anclaje (scroll-snap)-->
+        <div class="hero_pista" id="hero_pista" tabindex="0" role="region" aria-label="Fotos destacadas">
+            <div class="hero_slide">
+                <img src="../images/foto01.jpg" alt="Casa Mar&iacute;a B&B, fotograf&iacute;a 1" width="1024"
+                    height="683">
+            </div>
+            <div class="hero_slide">
+                <img src="../images/foto02.jpg" alt="Casa Mar&iacute;a B&B, fotograf&iacute;a 2" width="1024"
+                    height="683">
+            </div>
+            <div class="hero_slide">
+                <img src="../images/foto03.jpg" alt="Casa Mar&iacute;a B&B, fotograf&iacute;a 3" width="1024"
+                    height="683">
+            </div>
+            <div class="hero_slide">
+                <img src="../images/foto04.jpg" alt="Casa Mar&iacute;a B&B, fotograf&iacute;a 4" width="512"
+                    height="768">
+            </div>
+            <div class="hero_slide">
+                <img src="../images/foto05.jpg" alt="Casa Mar&iacute;a B&B, fotograf&iacute;a 5" width="512"
+                    height="768">
+            </div>
+            <div class="hero_slide">
+                <img src="../images/foto06.jpg" alt="Casa Mar&iacute;a B&B, fotograf&iacute;a 6" width="1024"
+                    height="683">
+            </div>
+            <div class="hero_slide">
+                <img src="../images/foto07.jpg" alt="Casa Mar&iacute;a B&B, fotograf&iacute;a 7" width="1024"
+                    height="683">
+            </div>
         </div>
 
-        <button class="hero-btn prev">&#10094;</button>
-        <button class="hero-btn next">&#10095;</button>
+        <!--botones para pasar las fotos del hero-->
+        <button class="hero_btn hero_btn_prev" id="hero_prev" type="button" aria-label="Foto anterior">&#10094;</button>
+        <button class="hero_btn hero_btn_next" id="hero_next" type="button" aria-label="Foto siguiente">&#10095;</button>
 
-        <div class="hero-overlay">
-            <h1>Bienvenidos a Nuestro B&B</h1>
+        <!--puntos indicadores, los rellena js/galeria.js-->
+        <div class="hero_puntos" id="hero_puntos" role="tablist" aria-label="Ir a la foto"></div>
+
+        <!--texto sobre la imagen-->
+        <div class="hero_overlay">
+            <h1>Bienvenidos a Nuestro B&amp;B</h1>
             <p>Descubre un lugar acogedor en plena naturaleza</p>
-            <a href="#gallery" class="cta">Ver Galería</a>
+            <a href="#mosaico" class="cta">Ver Galer&iacute;a</a>
         </div>
     </section>
+
+    <!--SECCION 2: mosaico con el resto de fotos, se cargan segun se van necesitando-->
+    <section class="mosaico_seccion">
+        <h2>Nuestra galer&iacute;a</h2>
+        <p class="mosaico_ayuda">Pulse sobre una fotograf&iacute;a para verla a pantalla completa.</p>
+        <!--contenedor que rellena el script js/galeria.js-->
+        <div class="mosaico" id="mosaico"></div>
+        <noscript>
+            <p>Active JavaScript para ver la galer&iacute;a completa.</p>
+        </noscript>
+    </section>
+
+    <!--visor de imagenes a pantalla completa, tambien se recorre en horizontal-->
+    <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Visor de im&aacute;genes" hidden>
+        <div class="visor_pista" id="visor_pista"></div>
+        <button class="visor_cerrar" id="visor_cerrar" type="button" aria-label="Cerrar visor">&times;</button>
+        <button class="visor_btn visor_btn_prev" id="visor_prev" type="button"
+            aria-label="Imagen anterior">&#10094;</button>
+        <button class="visor_btn visor_btn_next" id="visor_next" type="button"
+            aria-label="Imagen siguiente">&#10095;</button>
+        <p class="visor_contador" id="visor_contador" aria-live="polite"></p>
+    </div>
+
     <!--seccion footer-->
     <footer id="footer_id">
         <!--contenedor principal del footer-->
@@ -106,7 +164,7 @@
             <!--contenedor del aviso legal-->
             <div class="aviso_legal">
                 <p>
-                    Lea nuestro <a href="views/aviso_legal.html" target="_blank">Aviso Legal</a>
+                    Lea nuestro <a href="./aviso_legal.html" target="_blank">Aviso Legal</a>
                 </p>
             </div>
         </div>
