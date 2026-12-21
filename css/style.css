@@ -8,7 +8,9 @@
 
 /* tema verde suave (salvia / eucalipto). Contrastes WCAG comprobados:
    texto/fondo 12.4:1, suave/fondo 6.2:1, suave/borde 4.9:1, acento/fondo 6.0:1,
-   blanco sobre acento 6.4:1, blanco sobre acento oscuro 9.0:1 */
+   blanco sobre acento 6.4:1, blanco sobre acento oscuro 9.0:1,
+   blanco sobre whatsapp 5.36:1, blanco sobre whatsapp oscuro 7.30:1,
+   texto/cebra 11.89:1, acento/cebra 5.72:1 */
 :root {
     --color_fondo: #f6f8f3;
     --color_texto: #24332b;
@@ -21,6 +23,11 @@
     --color_pie: #e8efe9;
     --color_beta_fondo: #eef5e4;
     --color_beta_borde: #9cbf7e;
+    /* verde del boton de WhatsApp: mas vivo que el acento, con texto blanco legible */
+    --color_whatsapp: #187a4a;
+    --color_whatsapp_oscuro: #13633c;
+    /* filas alternas de la tabla de precios */
+    --color_cebra: #eef4ef;
     --sombra: 0 2px 12px rgba(36, 51, 43, .10);
 }
 
@@ -34,10 +41,16 @@
    enlace interno (#seccion) no dejan el titulo escondido debajo del menu */
 html {
     scroll-padding-top: var(--alto_menu, 0px);
+    /* letra base de 18 px (si el navegador usa 16 px), pensada para leer sin gafas;
+       en porcentaje para respetar el tamaño que cada persona tenga elegido */
+    font-size: 112.5%;
 }
 
+/* los enlaces dentro del texto siempre subrayados: se reconocen sin dudar */
 a {
     color: var(--color_acento);
+    text-decoration: underline;
+    text-underline-offset: .18em;
 }
 
 a:hover {
@@ -111,11 +124,11 @@ header.menu_desplazado {
     list-style: none;
 }
 
-/* cada enlace del menu mide al menos 44px de alto para pulsarlo con el dedo */
+/* cada enlace del menu mide al menos 48px de alto para pulsarlo con el dedo */
 .menu_a {
     display: flex;
     align-items: center;
-    min-height: 44px;
+    min-height: 48px;
     padding: 0 .6rem;
     color: var(--color_texto);
     text-decoration: none;
@@ -141,7 +154,8 @@ header.menu_desplazado {
 /* pie de pagina */
 #footer_id {
     margin-top: 3rem;
-    padding: 2rem 1rem;
+    /* abajo queda hueco para el boton flotante de WhatsApp: no tapa ningun enlace del pie */
+    padding: 2rem 1rem calc(2rem + 84px);
     background: var(--color_pie);
     border-top: 1px solid var(--color_borde);
 }
@@ -265,7 +279,7 @@ h1, h2, h3 {margin-left: 1em;}
     border-radius: 999px;
     background: var(--color_borde);
     color: var(--color_suave);
-    font-size: .75rem;
+    font-size: .9rem;
     letter-spacing: .02em;
 }
 
@@ -290,7 +304,7 @@ h1, h2, h3 {margin-left: 1em;}
 
 .alrededores_lista .distancia {
     color: var(--color_suave);
-    font-size: .9rem;
+    font-size: .95rem;
     white-space: nowrap;
 }
 
@@ -298,7 +312,7 @@ h1, h2, h3 {margin-left: 1em;}
 .alrededores_lista .tipo {
     flex: 0 0 100%;
     color: var(--color_suave);
-    font-size: .75rem;
+    font-size: .85rem;
     text-transform: uppercase;
     letter-spacing: .04em;
 }
@@ -306,7 +320,7 @@ h1, h2, h3 {margin-left: 1em;}
 /* el enlace de reservar destaca sobre el resto de la cabecera */
 .alrededores_reserva a {
     display: inline-block;
-    padding: .5rem 1.2rem;
+    padding: .5rem 1.4rem;
     border-radius: 999px;
     background: var(--color_acento);
     color: #fff;
@@ -323,7 +337,7 @@ h1, h2, h3 {margin-left: 1em;}
    ------------------------------------------------------------------ */
 
 .titulo_pagina,
-#presupuesto_seccion {
+.pagina {
     max-width: 1100px;
     margin: 2rem auto;
     padding: 0 1.5rem;
@@ -331,7 +345,11 @@ h1, h2, h3 {margin-left: 1em;}
 
 /* el bloque ya deja su propio margen, el texto no necesita la sangria general */
 .titulo_pagina h1,
-#presupuesto_seccion p {
+.titulo_pagina p,
+.pagina h1,
+.pagina h2,
+.pagina h3,
+.pagina p {
     margin-left: 0;
 }
 
@@ -346,7 +364,7 @@ h1, h2, h3 {margin-left: 1em;}
     margin: 0;
     margin-left: 0;
     color: var(--color_suave);
-    font-size: .85rem;
+    font-size: .9rem;
 }
 
 /*________________________________________________________________________________________________________*/
@@ -369,14 +387,14 @@ h1, h2, h3 {margin-left: 1em;}
 
 .social_img_class_00 {
     display: block;
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
 }
 
 .direccion,
 .aviso_legal {
     color: var(--color_suave);
-    font-size: .9rem;
+    font-size: .95rem;
 }
 
 /* el foco siempre visible para quien navega con teclado */
@@ -437,8 +455,8 @@ button:focus-visible,
     top: 50%;
     transform: translateY(-50%);
     z-index: 3;
-    width: 46px;
-    height: 46px;
+    width: 48px;
+    height: 48px;
     border: 0;
     border-radius: 50%;
     background: rgba(255, 255, 255, .85);
@@ -473,25 +491,37 @@ button:focus-visible,
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 1rem;
+    bottom: .25rem;
     z-index: 3;
     display: flex;
     justify-content: center;
-    gap: .5rem;
+    gap: 0;
 }
 
+/* cada punto es un boton de 48px para el dedo; el punto que se ve se dibuja en ::before */
 .hero_punto {
-    width: 10px;
-    height: 10px;
+    position: relative;
+    width: 48px;
+    height: 48px;
     padding: 0;
     border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.hero_punto::before {
+    content: "";
+    position: absolute;
+    top: 19px;
+    left: 19px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
     background: rgba(255, 255, 255, .55);
-    cursor: pointer;
     transition: background .2s, transform .2s;
 }
 
-.hero_punto.activo {
+.hero_punto.activo::before {
     background: #fff;
     transform: scale(1.4);
 }
@@ -524,8 +554,10 @@ button:focus-visible,
 /* el boton si debe poder pulsarse, el resto del overlay no */
 .hero_overlay .cta {
     pointer-events: auto;
-    display: inline-block;
-    padding: .6rem 1.4rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: .6rem 1.6rem;
     border-radius: 999px;
     background: var(--color_acento);
     color: #fff;
@@ -666,8 +698,8 @@ button:focus-visible,
     top: 1rem;
     right: 1rem;
     z-index: 3;
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
     border: 0;
     border-radius: 50%;
     background: rgba(255, 255, 255, .85);
@@ -688,8 +720,8 @@ button:focus-visible,
     bottom: 1rem;
     margin: 0;
     text-align: center;
-    color: rgba(255, 255, 255, .8);
-    font-size: .9rem;
+    color: rgba(255, 255, 255, .85);
+    font-size: 1rem;
     letter-spacing: .05em;
 }
 
@@ -704,11 +736,10 @@ button:focus-visible,
         height: min(65vh, 460px);
     }
 
-    /* 44px: el minimo comodo para pulsar con el dedo */
-    .hero_btn,
-    .visor_btn {
-        width: 44px;
-        height: 44px;
+    /* el texto del hero deja libres los lados, donde estan las flechas */
+    .hero_overlay {
+        padding-left: 3.75rem;
+        padding-right: 3.75rem;
     }
 
     /* en el movil la caja grande y sus cajitas aprietan los margenes */
@@ -724,9 +755,9 @@ button:focus-visible,
     }
 
     .titulo_pagina,
-    #presupuesto_seccion {
+    .pagina {
         margin: 1.5rem auto;
-        padding: 0 .75rem;
+        padding: 0 1rem;
     }
 
     .hero_btn_prev,
@@ -761,7 +792,7 @@ button:focus-visible,
 @media (prefers-reduced-motion: reduce) {
 
     .mosaico_pieza img,
-    .hero_punto,
+    .hero_punto::before,
     .hero_btn,
     .visor_btn,
     .menu_nav_class {
@@ -774,7 +805,7 @@ button:focus-visible,
     }
 }
 
-/* aviso de version beta en la pagina de presupuesto */
+/* aviso de version beta (portada y pagina de precios) */
 .aviso_beta {
     margin: 1rem 0 0;
     padding: .75rem 1rem;
@@ -809,12 +840,13 @@ button:focus-visible,
     stroke-linejoin: round;
 }
 
-/* botones grandes de la portada (minimo 48px de alto para el dedo) */
+/* botones grandes (minimo 52px de alto para el dedo, letra de 19px) */
 .boton {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 48px;
+    gap: .55rem;
+    min-height: 52px;
     padding: .7rem 1.6rem;
     border: 2px solid transparent;
     border-radius: 999px;
@@ -848,6 +880,24 @@ button:focus-visible,
     background: var(--color_acento_oscuro);
     border-color: var(--color_acento_oscuro);
     color: #fff;
+}
+
+.boton_whatsapp {
+    background: var(--color_whatsapp);
+    border-color: var(--color_whatsapp);
+    color: #fff;
+}
+
+.boton_whatsapp:hover {
+    background: var(--color_whatsapp_oscuro);
+    border-color: var(--color_whatsapp_oscuro);
+    color: #fff;
+}
+
+/* icono dentro de un boton, del color del texto */
+.boton .icono {
+    width: 26px;
+    height: 26px;
 }
 
 /* --- 1. hero ----------------------------------------------------- */
@@ -913,7 +963,7 @@ button:focus-visible,
     text-shadow: 0 1px 8px rgba(0, 0, 0, .5);
 }
 
-/* los dos botones miden lo mismo: en el movil se apilan a todo lo ancho */
+/* los tres botones miden lo mismo: en el movil se apilan a todo lo ancho */
 .inicio_hero_botones {
     display: flex;
     flex-wrap: wrap;
@@ -925,8 +975,9 @@ button:focus-visible,
     flex: 0 1 15rem;
 }
 
-/* sobre la foto el boton verde lleva borde blanco para que se distinga del velo */
-.inicio_hero .boton_verde {
+/* sobre la foto los botones verdes llevan borde blanco para que se distingan del velo */
+.inicio_hero .boton_verde,
+.inicio_hero .boton_whatsapp {
     border-color: #fff;
 }
 
@@ -995,7 +1046,7 @@ button:focus-visible,
 .inicio_enlace_mas a {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    min-height: 48px;
     padding: 0 .5rem;
     font-weight: 600;
 }
@@ -1261,12 +1312,14 @@ button:focus-visible,
 .alrededores_reserva a {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    min-height: 52px;
 }
 
 .alrededores_tarjetas {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    /* dos tarjetas por fila en el ordenador: con la letra grande, cuatro columnas
+       estrechas partian casi cada nombre en dos o tres lineas */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
     gap: 1rem;
 }
 
@@ -1326,7 +1379,7 @@ button:focus-visible,
 .ubicacion_linea a {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    min-height: 48px;
     font-weight: 600;
 }
 
@@ -1429,4 +1482,389 @@ button:focus-visible,
     .tira_fotos a:focus-visible img {
         transform: none;
     }
+}
+
+
+/* ==================================================================
+   IDIOMA, WHATSAPP Y PAGINAS INTERIORES (precios, contacto, aviso legal)
+   ================================================================== */
+
+/* --- selector de idioma "ES | EN" en el menu ---------------------- */
+
+.menu_idioma {
+    display: flex;
+    align-items: center;
+    gap: .15rem;
+    font-weight: 700;
+}
+
+/* el idioma en el que se esta leyendo, en verde y sin enlace */
+.menu_idioma_actual {
+    padding: 0 .4rem;
+    color: var(--color_acento);
+}
+
+.menu_idioma_barra {
+    color: var(--color_suave);
+}
+
+.menu_idioma .menu_a {
+    justify-content: center;
+    min-width: 48px;
+    padding: 0 .6rem;
+    text-decoration: underline;
+    text-underline-offset: .18em;
+}
+
+/* --- icono de WhatsApp (bocadillo con telefono, dibujado a mano) --- */
+
+.icono_whatsapp {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+}
+
+/* --- boton flotante de WhatsApp, en todas las paginas -------------- */
+
+.whatsapp_flotante {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    /* por encima del menu (500), por debajo del visor de la galeria (1000) */
+    z-index: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: var(--color_whatsapp);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(16, 32, 24, .35);
+    transition: background .2s;
+}
+
+.whatsapp_flotante:hover,
+.whatsapp_flotante:focus-visible {
+    background: var(--color_whatsapp_oscuro);
+    color: #fff;
+}
+
+.whatsapp_flotante .icono_whatsapp {
+    width: 32px;
+    height: 32px;
+}
+
+/* --- paginas interiores: titulo y bloques centrados ------------------ */
+
+.titulo_pagina h1 {
+    margin: 0 0 .5rem;
+    font-size: clamp(1.8rem, 4.5vw, 2.4rem);
+    line-height: 1.2;
+}
+
+.titulo_pagina .titulo_pagina_lema {
+    max-width: 46rem;
+    margin: 0 auto;
+    color: var(--color_suave);
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+/* columna de texto de lectura comoda (unas 70 letras por linea) */
+.pagina_texto {
+    max-width: 48rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.pagina h2 {
+    margin: 2rem 0 .75rem;
+    font-size: clamp(1.35rem, 3vw, 1.7rem);
+    line-height: 1.25;
+}
+
+.pagina ul {
+    padding-left: 1.4rem;
+}
+
+.pagina li {
+    margin-bottom: .4rem;
+}
+
+.aviso_legal_fecha {
+    margin-top: 2rem;
+    color: var(--color_suave);
+}
+
+/* --- tabla de precios ------------------------------------------------ */
+
+.tabla_precios {
+    width: 100%;
+    max-width: 52rem;
+    margin: 0 auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+    border: 2px solid var(--color_borde);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    font-size: 1.1rem;
+}
+
+.tabla_precios caption {
+    padding: 0 0 .75rem;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-align: left;
+}
+
+.tabla_precios th,
+.tabla_precios td {
+    padding: 1.1rem 1.25rem;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--color_borde);
+}
+
+.tabla_precios thead th {
+    background: var(--color_acento);
+    color: #fff;
+    font-size: 1.05rem;
+    letter-spacing: .02em;
+}
+
+.tabla_precios tbody tr:nth-child(even) {
+    background: var(--color_cebra);
+}
+
+.tabla_precios tbody tr:last-child th,
+.tabla_precios tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.tabla_precios tbody th {
+    font-weight: 700;
+}
+
+/* la aclaracion de cada fila, en una segunda linea */
+.tabla_precios .precio_detalle {
+    display: block;
+    font-weight: 400;
+    color: var(--color_suave);
+}
+
+.tabla_precios td {
+    width: 38%;
+    font-weight: 700;
+}
+
+/* lo gratis va en verde para encontrarlo de un vistazo */
+.tabla_precios .precio_gratis {
+    color: var(--color_acento);
+}
+
+/* .pagina p quita el margen izquierdo: aqui hace falta mas peso para centrarlo */
+.pagina .precios_beta {
+    max-width: 52rem;
+    margin: 1.5rem auto 0;
+}
+
+/* --- bloque de contacto grande (precios y contacto) ------------------ */
+
+.contacto_bloque {
+    max-width: 52rem;
+    margin: 2.5rem auto 0;
+    padding: 1.5rem;
+    background: #fff;
+    border: 1px solid var(--color_borde);
+    border-radius: 16px;
+    box-shadow: var(--sombra);
+}
+
+.contacto_bloque h2 {
+    margin-top: 0;
+}
+
+.contacto_botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1rem;
+    margin: 0 0 1.25rem;
+}
+
+.contacto_botones .boton {
+    flex: 1 1 14rem;
+}
+
+.contacto_lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.contacto_lista li {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    padding: .7rem 0;
+    border-top: 1px solid var(--color_borde);
+}
+
+.contacto_lista .icono,
+.contacto_lista .icono_whatsapp {
+    margin-top: .2rem;
+    color: var(--color_acento);
+}
+
+.contacto_lista strong {
+    display: block;
+}
+
+.contacto_lista a {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* --- pagina de contacto: mapa a la izquierda, datos a la derecha ----- */
+
+.contacto_rejilla {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.contacto_rejilla .contacto_bloque {
+    margin: 0;
+}
+
+/* en el html los datos van antes que el mapa (asi salen primero en el movil);
+   en el ordenador se colocan a la derecha y el mapa a la izquierda */
+.contacto_rejilla .contacto_mapa_col {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.contacto_rejilla > .contacto_bloque {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.contacto_mapa {
+    height: 420px;
+    overflow: hidden;
+    border: 1px solid var(--color_borde);
+    border-radius: 14px;
+    background: var(--color_salvia_claro);
+}
+
+.contacto_ruta {
+    margin: .75rem 0 0;
+    color: var(--color_suave);
+}
+
+/* --- aviso de pagina movida (presupuesto -> precios) ----------------- */
+
+.pagina_movida {
+    max-width: 36rem;
+    margin: 4rem auto;
+    padding: 0 1.5rem;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .contacto_rejilla {
+        grid-template-columns: 1fr;
+    }
+
+    .contacto_rejilla .contacto_mapa_col,
+    .contacto_rejilla > .contacto_bloque {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .contacto_mapa {
+        height: 320px;
+    }
+}
+
+/* en el movil la tabla pasa a tarjetas: cada fila es una caja con el
+   servicio arriba y el precio debajo, sin desplazamiento lateral */
+@media (max-width: 560px) {
+    .tabla_precios,
+    .tabla_precios caption,
+    .tabla_precios tbody,
+    .tabla_precios tr,
+    .tabla_precios th,
+    .tabla_precios td {
+        display: block;
+        width: 100%;
+    }
+
+    .tabla_precios thead {
+        display: none;
+    }
+
+    /* sin la tabla, el titulo queda dentro de la caja, como cabecera verde */
+    .tabla_precios caption {
+        padding: .9rem 1.25rem;
+        background: var(--color_acento);
+        color: #fff;
+    }
+
+    .tabla_precios tbody th {
+        padding-bottom: .25rem;
+        border-bottom: 0;
+    }
+
+    .tabla_precios td {
+        padding-top: 0;
+    }
+
+    /* la palabra "Precio:" que en la tabla daba la cabecera */
+    .tabla_precios td::before {
+        content: attr(data-etiqueta) ": ";
+        font-weight: 400;
+        color: var(--color_suave);
+    }
+
+    .contacto_bloque {
+        padding: 1.1rem;
+    }
+
+    .contacto_botones .boton {
+        flex-basis: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .whatsapp_flotante {
+        transition: none;
+    }
+}
+
+/* aviso beta de las opiniones, centrado bajo su titulo
+   (.inicio_bloque p quita el margen: hace falta mas peso para centrarlo) */
+.inicio_bloque .opiniones_beta {
+    max-width: 40rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.ubicacion_linea .icono_whatsapp {
+    color: var(--color_acento);
+}
+
+/* las fotos del hero y del mosaico van dentro de <picture> (WebP con JPG de reserva) */
+.hero_slide picture,
+.mosaico_pieza picture {
+    display: block;
+    height: 100%;
 }
