@@ -1891,3 +1891,386 @@ button:focus-visible,
     font-size: .95rem;
     margin: 1rem 0 0;
 }
+
+
+/* ==================================================================
+   LOGO, HABITACIONES Y DATOS DE LA ESTANCIA (datos de la propietaria)
+   ================================================================== */
+
+/* --- logo en la barra del menu: a la izquierda, los enlaces a la derecha --- */
+
+.menu_nav_class {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 1rem;
+    padding: 0 1rem;
+}
+
+.menu_logo {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: .5rem 0;
+}
+
+.menu_logo picture {
+    display: block;
+}
+
+/* la imagen mide 413x96: se muestra a 48 px de alto (nitida en pantallas dobles) */
+.menu_logo img {
+    display: block;
+    width: auto;
+    height: 48px;
+}
+
+.menu_nav_class .menu_ul_class {
+    margin-left: auto;
+}
+
+/* --- logo en el pie, sobre una cajita blanca como su fondo ------------ */
+
+.pie_logo {
+    display: inline-flex;
+    padding: .5rem .9rem;
+    background: #fff;
+    border: 1px solid var(--color_borde);
+    border-radius: 12px;
+}
+
+.pie_logo picture {
+    display: block;
+}
+
+.pie_logo img {
+    display: block;
+    width: auto;
+    height: 64px;
+}
+
+/* --- tarjetas de habitaciones (pagina de precios) --------------------- */
+
+.pagina .habitaciones_titulo {
+    margin-top: 0;
+    text-align: center;
+}
+
+.pagina .habitaciones_nota {
+    margin: 0 0 1.25rem;
+    text-align: center;
+    color: var(--color_suave);
+    font-size: 1.05rem;
+}
+
+.pagina .habitaciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 1.25rem;
+    margin: 0 0 2rem;
+    padding: 0;
+    list-style: none;
+}
+
+.pagina .habitaciones > li {
+    margin: 0;
+}
+
+.habitacion {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--color_borde);
+    border-radius: 16px;
+    box-shadow: var(--sombra);
+}
+
+.habitacion picture {
+    display: block;
+}
+
+.habitacion img,
+.habitacion_sin_foto {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+/* la habitacion sin foto lleva un dibujo neutro, nunca la foto de otra */
+.habitacion_sin_foto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    margin: 0;
+    background: var(--color_salvia_claro);
+    border-bottom: 2px dashed var(--color_salvia);
+    color: var(--color_suave);
+    font-weight: 600;
+    text-align: center;
+}
+
+.habitacion_sin_foto .icono {
+    width: 64px;
+    height: 64px;
+    stroke-width: 1.4;
+    color: var(--color_acento);
+}
+
+.habitacion_texto {
+    padding: 1.1rem 1.25rem 1.25rem;
+}
+
+.pagina .habitacion h3 {
+    margin: 0 0 .25rem;
+    font-size: 1.35rem;
+    line-height: 1.25;
+}
+
+.pagina .habitacion_camas {
+    margin: 0 0 .75rem;
+    color: var(--color_suave);
+    font-size: 1.1rem;
+}
+
+/* la lista de precios: personas a la izquierda, precio grande a la derecha */
+.pagina .habitacion_precios {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pagina .habitacion_precios li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .15rem 1rem;
+    margin: 0;
+    padding: .55rem 0;
+    border-top: 1px solid var(--color_borde);
+    font-size: 1.15rem;
+}
+
+.habitacion_precio {
+    color: var(--color_acento_oscuro);
+    font-weight: 700;
+    font-size: 1.35rem;
+    white-space: nowrap;
+}
+
+/* "por noche" mas pequeño que la cifra: la linea cabe entera en la tarjeta */
+.habitacion_precio small {
+    font-size: .75em;
+    font-weight: 600;
+}
+
+/* --- datos de la estancia (horario de entrada, desayuno) -------------- */
+
+.datos_estancia {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .75rem 2rem;
+    max-width: 52rem;
+    margin: 0 auto 2rem;
+    padding: 1rem 1.25rem;
+    list-style: none;
+    background: var(--color_salvia_claro);
+    border: 1px solid var(--color_borde);
+    border-left: 6px solid var(--color_acento);
+    border-radius: 12px;
+    font-size: 1.15rem;
+}
+
+.pagina .datos_estancia {
+    padding-left: 1.25rem;
+}
+
+.datos_estancia li {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin: 0;
+}
+
+.datos_estancia .icono {
+    width: 32px;
+    height: 32px;
+    color: var(--color_acento);
+}
+
+/* en la portada la caja va debajo de las tarjetas */
+.inicio_bloque .datos_estancia {
+    margin: 1.5rem auto 0;
+}
+
+/* --- portada: tira de tres habitaciones con su precio "desde" --------- */
+
+.habitaciones_tira {
+    display: grid;
+    /* minmax(0, ...): una palabra larga no ensancha la tarjeta mas que la pantalla */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.habitaciones_tira a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--color_borde);
+    border-radius: 14px;
+    box-shadow: var(--sombra);
+    color: var(--color_texto);
+    text-decoration: none;
+}
+
+.habitaciones_tira a:hover,
+.habitaciones_tira a:focus-visible {
+    border-color: var(--color_acento);
+}
+
+.habitaciones_tira a:hover h3,
+.habitaciones_tira a:focus-visible h3 {
+    text-decoration: underline;
+}
+
+.habitaciones_tira_foto {
+    display: block;
+}
+
+.habitaciones_tira img,
+.habitaciones_tira .habitacion_sin_foto {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+/* el dibujo de la habitacion sin foto, centrado (la regla de arriba le ponia display: block) */
+.habitaciones_tira .habitacion_sin_foto {
+    display: flex;
+}
+
+.habitaciones_tira .habitacion_sin_foto .icono {
+    width: 52px;
+    height: 52px;
+}
+
+.habitaciones_tira_texto {
+    padding: .9rem 1rem 1rem;
+}
+
+.inicio_bloque .habitaciones_tira h3 {
+    margin: 0 0 .25rem;
+    font-size: 1.15rem;
+    line-height: 1.3;
+}
+
+.inicio_bloque .habitaciones_desde {
+    display: block;
+    margin: 0;
+    color: var(--color_acento_oscuro);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+@media (max-width: 700px) {
+
+    /* en el movil el logo va encima de los enlaces, centrado, y al bajar la
+       pagina se esconde por arriba: solo los enlaces se quedan pegados */
+    header {
+        top: -56px;
+    }
+
+    header.menu_fija {
+        top: 0;
+    }
+
+    .menu_nav_class {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0;
+    }
+
+    .menu_logo {
+        justify-content: center;
+        height: 56px;
+        padding: 6px 0;
+        border-bottom: 1px solid var(--color_borde);
+    }
+
+    .menu_logo img {
+        height: 42px;
+    }
+
+    .menu_nav_class .menu_ul_class {
+        margin-left: 0;
+    }
+
+    .pie_logo img {
+        height: 56px;
+    }
+
+    /* las tres habitaciones una debajo de otra, con la foto a la izquierda */
+    .habitaciones_tira {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .75rem;
+    }
+
+    .habitaciones_tira a {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    /* la foto (o el dibujo) ocupa el 42% del ancho y toda la altura de la tarjeta;
+       sin aspect-ratio, que aqui la ensancharia al crecer el texto */
+    .habitaciones_tira_foto,
+    .habitaciones_tira .habitacion_sin_foto {
+        flex: 0 0 42%;
+        min-width: 0;
+    }
+
+    .habitaciones_tira img,
+    .habitaciones_tira .habitacion_sin_foto {
+        height: 100%;
+        min-height: 110px;
+        aspect-ratio: auto;
+    }
+
+    .habitaciones_tira .habitacion_sin_foto {
+        border-bottom: 0;
+        border-right: 2px dashed var(--color_salvia);
+        font-size: .95rem;
+    }
+
+    .habitaciones_tira .habitacion_sin_foto .icono {
+        width: 40px;
+        height: 40px;
+    }
+
+    .habitaciones_tira_texto {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .datos_estancia {
+        flex-direction: column;
+        align-items: flex-start;
+        font-size: 1.1rem;
+    }
+}

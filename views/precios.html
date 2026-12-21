@@ -45,11 +45,27 @@
             <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
             <circle cx="12" cy="9.5" r="2.5" />
         </symbol>
+        <!--cama (habitacion sin foto) y reloj (horario de entrada)-->
+        <symbol id="i_cama" viewBox="0 0 24 24">
+            <path d="M3 6v13M3 15h18v4M21 15v-2.5A2.5 2.5 0 0 0 18.5 10H11v5" />
+            <circle cx="7" cy="12" r="1.8" />
+        </symbol>
+        <symbol id="i_reloj" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3.5 2" />
+        </symbol>
     </svg>
 
     <header>
         <!-- Menu de navegacion principal nav y lista desordenada -->
         <nav class="menu_nav_class" aria-label="Men&uacute; principal">
+            <!--logo de Casa Maria (enviado por la propietaria): lleva a la portada de este idioma-->
+            <a class="menu_logo" href="../index.html">
+                <picture>
+                    <source type="image/webp" srcset="../images/logo_casamaria-96.webp">
+                    <img src="../images/logo_casamaria-96.png" width="413" height="96" alt="Casa Mar&iacute;a Airport B&amp;B">
+                </picture>
+            </a>
             <ul class="menu_ul_class">
                 <!-- Enlace al inicio -->
                 <li class="menu_inicio">
@@ -90,19 +106,102 @@
         <!--titulo de la pagina, centrado-->
         <div class="titulo_pagina">
             <h1>Precios y contacto</h1>
-            <p class="titulo_pagina_lema">Todo lo que incluye su estancia y c&oacute;mo hablar con nosotros.</p>
+            <p class="titulo_pagina_lema">Nuestras habitaciones, los precios de cada servicio y c&oacute;mo hablar con nosotros.</p>
         </div>
 
         <section class="pagina">
-            <!--TABLA DE PRECIOS
+            <!--HABITACIONES: datos de la propietaria (documento "fotos y tarifas", 2026-12-21).
+                Cada habitacion es un <li> con su foto, su nombre, sus camas y su lista de precios.
+                - Para cambiar un precio: cambiar el texto dentro de <span class="habitacion_precio">.
+                - Para añadir un precio por ocupacion: copiar una linea <li> de la lista habitacion_precios.
+                - Precios en dolares (USD) por noche. No se sabe si llevan impuestos incluidos: no decir ni que si ni que no.
+                - Los mismos datos van en la portada (index.html, "Nuestras habitaciones") y en la version en ingles
+                  (en/views/precios.html): mantener todo igual.
+                No inventar precios ni habitaciones: solo datos confirmados por la propietaria.-->
+            <h2 class="habitaciones_titulo" id="habitaciones">Nuestras habitaciones</h2>
+            <p class="habitaciones_nota">Precio por noche, en d&oacute;lares (USD), seg&uacute;n cu&aacute;ntas personas se alojen en la habitaci&oacute;n.</p>
+            <ul class="habitaciones">
+                <li>
+                    <article class="habitacion" aria-labelledby="hab_doble">
+                        <!--foto asignada por Fear, pendiente de confirmar-->
+                        <picture>
+                            <source type="image/webp"
+                                srcset="../images/habitacion_doble_terraza-640.webp 640w, ../images/habitacion_doble_terraza.webp 1430w"
+                                sizes="(min-width: 1100px) 340px, (min-width: 700px) 45vw, 100vw">
+                            <img src="../images/habitacion_doble_terraza.jpg" width="1430" height="953" loading="lazy"
+                                decoding="async"
+                                alt="Habitaci&oacute;n doble con terraza: dos camas grandes, televisor, ventilador de techo y puerta abierta al patio">
+                        </picture>
+                        <div class="habitacion_texto">
+                            <h3 id="hab_doble">Habitaci&oacute;n doble con terraza</h3>
+                            <p class="habitacion_camas">2 camas queen &middot; ba&ntilde;o privado</p>
+                            <ul class="habitacion_precios">
+                                <li><span>1&ndash;2 personas</span> <span class="habitacion_precio">$75 <small>por noche</small></span></li>
+                                <li><span>3 personas</span> <span class="habitacion_precio">$80 <small>por noche</small></span></li>
+                                <li><span>4 personas</span> <span class="habitacion_precio">$85 <small>por noche</small></span></li>
+                            </ul>
+                        </div>
+                    </article>
+                </li>
+                <li>
+                    <article class="habitacion" aria-labelledby="hab_triple">
+                        <!--foto asignada por Fear, pendiente de confirmar-->
+                        <picture>
+                            <source type="image/webp"
+                                srcset="../images/habitacion_triple_confort-640.webp 640w, ../images/habitacion_triple_confort.webp 1430w"
+                                sizes="(min-width: 1100px) 340px, (min-width: 700px) 45vw, 100vw">
+                            <img src="../images/habitacion_triple_confort.jpg" width="1430" height="953" loading="lazy"
+                                decoding="async"
+                                alt="Habitaci&oacute;n triple confort: dos camas con colchas verdes, aire acondicionado y un cuadro">
+                        </picture>
+                        <div class="habitacion_texto">
+                            <h3 id="hab_triple">Habitaci&oacute;n triple confort</h3>
+                            <!--el documento de la propietaria dice "Una cama queen": se copia tal cual-->
+                            <p class="habitacion_camas">1 cama queen &middot; ba&ntilde;o privado</p>
+                            <ul class="habitacion_precios">
+                                <li><span>1&ndash;2 personas</span> <span class="habitacion_precio">$75 <small>por noche</small></span></li>
+                                <li><span>3 personas</span> <span class="habitacion_precio">$80 <small>por noche</small></span></li>
+                            </ul>
+                        </div>
+                    </article>
+                </li>
+                <li>
+                    <article class="habitacion" aria-labelledby="hab_pequena">
+                        <!--sin foto todavia: dibujo neutro. Cuando llegue la foto, poner un <picture> como en las otras dos.-->
+                        <div class="habitacion_sin_foto">
+                            <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_cama" /></svg>
+                            <span>Foto pr&oacute;ximamente</span>
+                        </div>
+                        <div class="habitacion_texto">
+                            <h3 id="hab_pequena">Habitaci&oacute;n peque&ntilde;a</h3>
+                            <p class="habitacion_camas">1 cama queen &middot; ba&ntilde;o privado</p>
+                            <ul class="habitacion_precios">
+                                <li><span>1&ndash;2 personas</span> <span class="habitacion_precio">$70 <small>por noche</small></span></li>
+                            </ul>
+                        </div>
+                    </article>
+                </li>
+            </ul>
+
+            <!--horario de entrada (dato de la propietaria)-->
+            <ul class="datos_estancia" aria-label="Horario de entrada">
+                <li>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_reloj" /></svg>
+                    <span><strong>Horario de entrada (check-in):</strong> de 3&nbsp;pm a 10&nbsp;pm</span>
+                </li>
+            </ul>
+
+            <!--TABLA DE OTROS SERVICIOS
                 Cada fila es un <tr>: el servicio en <th scope="row"> y el precio en <td>.
-                - Para poner un precio real: cambiar el texto del <td> (por ejemplo "A consultar" por "45 USD por noche").
-                - Para añadir un tipo de habitacion u otro servicio: copiar una fila <tr> entera y cambiar sus textos.
+                - Para cambiar un precio: cambiar el texto del <td>.
+                - La aclaracion de cada fila va en <span class="precio_detalle"> (sale en una segunda linea).
+                - Para añadir otro servicio: copiar una fila <tr> entera y cambiar sus textos.
                 - El data-etiqueta="Precio" del <td> es la palabra que se ve delante del precio en el movil; no tocarlo.
                 - Lo gratis lleva class="precio_gratis" (sale en verde).
-                No inventar precios ni habitaciones: solo datos confirmados por la propietaria.-->
+                - Llevada al aeropuerto: solo ida al aeropuerto. La propietaria NO ofrece recogida: no escribir nunca lo contrario.
+                No inventar precios: solo datos confirmados por la propietaria.-->
             <table class="tabla_precios">
-                <caption>Precios por servicio</caption>
+                <caption>Otros servicios</caption>
                 <thead>
                     <tr>
                         <th scope="col">Servicio</th>
@@ -111,20 +210,16 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <th scope="row">Habitaci&oacute;n
-                            <span class="precio_detalle">(todas con aire acondicionado y ba&ntilde;o privado)</span>
-                        </th>
-                        <td data-etiqueta="Precio">A consultar</td>
-                    </tr>
-                    <tr>
                         <th scope="row">Desayuno
-                            <span class="precio_detalle">(a pedido)</span>
+                            <span class="precio_detalle">De 7 a 9&nbsp;am &middot; no incluido en el precio de la habitaci&oacute;n</span>
                         </th>
-                        <td data-etiqueta="Precio">Con costo &mdash; a consultar</td>
+                        <td data-etiqueta="Precio">$11 por persona</td>
                     </tr>
                     <tr>
-                        <th scope="row">Traslado al aeropuerto</th>
-                        <td data-etiqueta="Precio">Con costo &mdash; a consultar</td>
+                        <th scope="row">Llevada al aeropuerto
+                            <span class="precio_detalle">No ofrecemos recogida en el aeropuerto.</span>
+                        </th>
+                        <td data-etiqueta="Precio">$12 por viaje (no por persona)</td>
                     </tr>
                     <tr>
                         <th scope="row">Parqueo privado en garaje</th>
@@ -142,10 +237,6 @@
                     </tr>
                 </tbody>
             </table>
-
-            <!--quitar este aviso cuando la tabla tenga los precios reales-->
-            <p class="aviso_beta precios_beta"><strong>Versi&oacute;n beta:</strong> los precios se publicar&aacute;n
-                pronto. Cons&uacute;ltenos por WhatsApp o correo.</p>
 
             <!--bloque de contacto grande: los dos botones y los datos uno debajo de otro-->
             <div class="contacto_bloque">
@@ -183,6 +274,14 @@
     <footer id="footer_id">
         <!--contenedor principal del footer-->
         <div class="footer_container">
+            <!--logo de Casa Maria, tambien lleva a la portada-->
+            <a class="pie_logo" href="../index.html">
+                <picture>
+                    <source type="image/webp" srcset="../images/logo_casamaria-128.webp">
+                    <img src="../images/logo_casamaria-128.png" width="551" height="128" loading="lazy"
+                        alt="Casa Mar&iacute;a Airport B&amp;B">
+                </picture>
+            </a>
             <!--contenedor de las 2 imagenes de redes sociales-->
             <div class="sociales">
                 <a href="https://www.facebook.com/Casamariabb/">
