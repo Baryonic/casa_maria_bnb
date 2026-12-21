@@ -580,10 +580,11 @@
         <!--7. ANFITRIONA: hueco para la foto y unas palabras de Dora (beta, aun sin contenido)-->
         <section class="inicio_bloque" id="anfitriona" aria-labelledby="anfitriona_titulo">
             <div class="anfitriona_caja">
-                <!--marcador neutro: aqui ira la foto cuando la haya-->
-                <div class="anfitriona_foto" aria-hidden="true">
-                    <svg class="icono" focusable="false"><use href="#i_casa" /></svg>
-                </div>
+                <!--foto de Dora, elegida por ella (WhatsApp 2026-12-21)-->
+                <picture class="anfitriona_foto anfitriona_foto_real">
+                    <source type="image/webp" srcset="../images/anfitriona_dora-240.webp 240w, ../images/anfitriona_dora.webp 480w" sizes="140px">
+                    <img src="../images/anfitriona_dora.jpg" width="480" height="480" loading="lazy" decoding="async" alt="Dora, the host of Casa María">
+                </picture>
                 <div class="anfitriona_texto">
                     <h2 id="anfitriona_titulo" class="inicio_titulo">Your host</h2>
                     <p class="anfitriona_cita">We cultivate the art of hosting not just as a service, but as an invitation to share our Common House. In our Bed &amp; Breakfast and Coliving space, we believe true hospitality is born from genuine care, living together, and the meeting of people from different paths. More than offering you a room, we open our doors and our table to create a warm, mindful community, where every traveler stops being a stranger and becomes part of a larger home: a common home.</p>
