@@ -1868,3 +1868,18 @@ button:focus-visible,
     display: block;
     height: 100%;
 }
+
+/* COLIVING: banda destacada en la portada */
+.inicio_coliving {
+    text-align: center;
+    background: #fff;
+    border: 1px solid var(--color_borde);
+    border-left: 6px solid var(--color_acento);
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+    padding: 1.75rem 1.5rem;
+}
+.inicio_coliving p {
+    font-size: 1.2rem;
+    margin-left: 0;
+}
