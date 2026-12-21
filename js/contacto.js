@@ -1,19 +1,11 @@
 // Mapa de OpenStreetMap con la ruta mas corta entre el usuario y el alojamiento
+// (el mapa base, las coordenadas y el marcador vienen de js/mapa.js)
 
 // coordenadas del alojamiento segun OpenStreetMap
-const CASA_MARIA = [10.0053894, -84.1876470];
+const CASA_MARIA = CasaMariaMapa.COORDENADAS;
 
 // se crea el mapa centrado en el alojamiento
-const mapa = L.map('map').setView(CASA_MARIA, 15);
-
-// capa de teselas de OpenStreetMap
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-}).addTo(mapa);
-
-// marcador del alojamiento
-L.marker(CASA_MARIA).addTo(mapa).bindPopup('Casa María Airport B&amp;B').openPopup();
+const mapa = CasaMariaMapa.crear('map');
 
 // parrafo donde se muestra la distancia y el tiempo de la ruta
 const info = document.getElementById('ruta_info');
