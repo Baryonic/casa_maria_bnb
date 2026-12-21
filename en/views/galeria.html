@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!--codificacion de los caracteres-->
+    <meta charset="UTF-8">
+    <!--meta viewport para que el navegador cargue la web desde diferentes dispositivos-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Photo gallery of Casa Mar&iacute;a Airport B&amp;B in Alajuela, Costa Rica">
+    <meta name="keywords"
+        content="Bed and Breakfast, B&B, Guesthouse, Hotel, Alajuela, Costa Rica, SJO airport, Casa Mar&iacute;a, Lodging">
+    <meta name="author" content="Francesc Miquel">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#2e6a4f">
+    <!--hoja de estilo y favicon, comunes a todas las paginas-->
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <!--la misma pagina en el otro idioma (espanol / ingles)-->
+    <link rel="alternate" hreflang="es" href="../../views/galeria.html">
+    <link rel="alternate" hreflang="en" href="galeria.html">
+    <title>Gallery - Casa Mar&iacute;a Airport B&amp;B</title>
+    <!--the first hero photo is requested right away; the rest load as they come near the screen-->
+    <link rel="preload" as="image" type="image/webp" href="../../images/foto01.webp"
+        imagesrcset="../../images/foto01-480.webp 480w, ../../images/foto01.webp 1024w" imagesizes="100vw" fetchpriority="high">
+    <!--builds the photo mosaic and the full-screen viewer-->
+    <script src="../../js/galeria.js" defer></script>
+    <!--keeps the menu fixed at the top of the screen-->
+    <script src="../../js/comun.js" defer></script>
+</head>
+
+<body class="galeria">
+    <!--iconos dibujados a mano, se reutilizan con <use href="#..."> en la pagina-->
+    <svg class="iconos_sprite" aria-hidden="true" focusable="false">
+        <!--WhatsApp: bocadillo con un telefono dentro-->
+        <symbol id="i_whatsapp" viewBox="0 0 24 24">
+            <path d="M3.2 20.8l1.44-4.55A8.5 8.5 0 1 1 9.09 19.99z" />
+            <path fill="currentColor" stroke="none"
+                d="M9.2 8.2c.3-.3.8-.3 1 .1l.8 1.4c.2.3.1.7-.1.9l-.5.5c.5 1.1 1.4 2 2.5 2.5l.5-.5c.3-.3.6-.3.9-.1l1.4.8c.4.2.4.7.1 1l-.7.7c-.6.6-1.6.8-2.4.4-1.9-.9-3.4-2.4-4.3-4.3-.4-.8-.3-2.3.8-3.4z" />
+        </symbol>
+        <symbol id="i_correo" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="M3.5 6l8.5 7 8.5-7" />
+        </symbol>
+        <symbol id="i_lugar" viewBox="0 0 24 24">
+            <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+            <circle cx="12" cy="9.5" r="2.5" />
+        </symbol>
+    </svg>
+
+    <header>
+        <!-- Menu de navegacion principal nav y lista desordenada -->
+        <nav class="menu_nav_class" aria-label="Main menu">
+            <ul class="menu_ul_class">
+                <!-- Link to the home page -->
+                <li class="menu_inicio">
+                    <a href="../index.html" class="menu_a">
+                        <p class="menu_p">Home</p>
+                    </a>
+                </li>
+                <!-- Link to the gallery -->
+                <li class="menu_galeria">
+                    <a href="galeria.html" class="menu_a" aria-current="page">
+                        <p class="menu_p">Gallery</p>
+                    </a>
+                </li>
+                <!-- Link to the prices page -->
+                <li class="menu_precios">
+                    <a href="precios.html" class="menu_a">
+                        <p class="menu_p">Prices</p>
+                    </a>
+                </li>
+                <!-- Link to the contact page -->
+                <li class="menu_contacto">
+                    <a href="contacto.html" class="menu_a">
+                        <p class="menu_p">Contact</p>
+                    </a>
+                </li>
+                <!-- Language switch: same page in Spanish -->
+                <li class="menu_idioma">
+                    <a href="../../views/galeria.html" class="menu_a" hreflang="es" lang="es"
+                        aria-label="Versi&oacute;n en espa&ntilde;ol">ES</a>
+                    <span class="menu_idioma_barra" aria-hidden="true">|</span>
+                    <span class="menu_idioma_actual">EN</span>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!--SECTION 1: hero with 7 photos (WebP with a JPG fallback), swipe sideways-->
+        <section class="hero">
+            <!--la pista es un contenedor con scroll horizontal y anclaje (scroll-snap)-->
+            <div class="hero_pista" id="hero_pista" tabindex="0" role="region" aria-label="Featured photos">
+            <div class="hero_slide">
+                <picture>
+                    <source type="image/webp" srcset="../../images/foto01-480.webp 480w, ../../images/foto01.webp 1024w"
+                        sizes="100vw">
+                    <img src="../../images/foto01.jpg" alt="Casa Mar&iacute;a Airport B&amp;B, photo 1" width="1024" height="683" fetchpriority="high">
+                </picture>
+            </div>
+            <div class="hero_slide">
+                <picture>
+                    <source type="image/webp" srcset="../../images/foto02-480.webp 480w, ../../images/foto02.webp 1024w"
+                        sizes="100vw">
+                    <img src="../../images/foto02.jpg" alt="Casa Mar&iacute;a Airport B&amp;B, photo 2" width="1024" height="683" loading="lazy" decoding="async">
+                </picture>
+            </div>
+            <div class="hero_slide">
+                <picture>
+                    <source type="image/webp" srcset="../../images/foto03-480.webp 480w, ../../images/foto03.webp 1024w"
+                        sizes="100vw">
+                    <img src="../../images/foto03.jpg" alt="Casa Mar&iacute;a Airport B&amp;B, photo 3" width="1024" height="683" loading="lazy" decoding="async">
+                </picture>
+            </div>
+            <div class="hero_slide">
+                <picture>
+                    <source type="image/webp" srcset="../../images/foto04-480.webp 480w, ../../images/foto04.webp 512w"
+                        sizes="100vw">
+                    <img src="../../images/foto04.jpg" alt="Casa Mar&iacute;a Airport B&amp;B, photo 4" width="512" height="768" loading="lazy" decoding="async">
+                </picture>
+            </div>
+            <div class="hero_slide">
+                <picture>
+                    <source type="image/webp" srcset="../../images/foto05-480.webp 480w, ../../images/foto05.webp 512w"
+                        sizes="100vw">
+                    <img src="../../images/foto05.jpg" alt="Casa Mar&iacute;a Airport B&amp;B, photo 5" width="512" height="768" loading="lazy" decoding="async">
+                </picture>
+            </div>
+            <div class="hero_slide">
+                <picture>
+                    <source type="image/webp" srcset="../../images/foto06-480.webp 480w, ../../images/foto06.webp 1024w"
+                        sizes="100vw">
+                    <img src="../../images/foto06.jpg" alt="Casa Mar&iacute;a Airport B&amp;B, photo 6" width="1024" height="683" loading="lazy" decoding="async">
+                </picture>
+            </div>
+            <div class="hero_slide">
+                <picture>
+                    <source type="image/webp" srcset="../../images/foto07-480.webp 480w, ../../images/foto07.webp 1024w"
+                        sizes="100vw">
+                    <img src="../../images/foto07.jpg" alt="Casa Mar&iacute;a Airport B&amp;B, photo 7" width="1024" height="683" loading="lazy" decoding="async">
+                </picture>
+            </div>
+            </div>
+
+            <!--botones para pasar las fotos del hero-->
+            <button class="hero_btn hero_btn_prev" id="hero_prev" type="button" aria-label="Previous photo">&#10094;</button>
+            <button class="hero_btn hero_btn_next" id="hero_next" type="button" aria-label="Next photo">&#10095;</button>
+
+            <!--puntos indicadores, los rellena js/galeria.js-->
+            <div class="hero_puntos" id="hero_puntos" role="tablist" aria-label="Go to photo"></div>
+
+            <!--texto sobre la imagen-->
+            <div class="hero_overlay">
+                <h1>Welcome to Our B&amp;B</h1>
+                <p>Discover a cozy place surrounded by nature</p>
+                <a href="#mosaico" class="cta">See the Gallery</a>
+            </div>
+        </section>
+
+        <!--SECTION 2: mosaic with the rest of the photos, loaded as they are needed-->
+        <section class="mosaico_seccion">
+            <h2>Our gallery</h2>
+            <p class="mosaico_ayuda">Tap or click any photo to see it full screen.</p>
+            <!--contenedor que rellena js/galeria.js; data-ruta = carpeta de las fotos vista desde esta pagina-->
+            <div class="mosaico" id="mosaico" data-ruta="../../images/"></div>
+            <noscript>
+                <p>Please turn on JavaScript to see the full gallery.</p>
+            </noscript>
+        </section>
+    </main>
+
+    <!--visor de imagenes a pantalla completa, tambien se recorre en horizontal-->
+    <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+        <div class="visor_pista" id="visor_pista"></div>
+        <button class="visor_cerrar" id="visor_cerrar" type="button" aria-label="Close viewer">&times;</button>
+        <button class="visor_btn visor_btn_prev" id="visor_prev" type="button"
+            aria-label="Previous photo">&#10094;</button>
+        <button class="visor_btn visor_btn_next" id="visor_next" type="button"
+            aria-label="Next photo">&#10095;</button>
+        <p class="visor_contador" id="visor_contador" aria-live="polite"></p>
+    </div>
+
+    <!--seccion footer-->
+    <footer id="footer_id">
+        <!--contenedor principal del footer-->
+        <div class="footer_container">
+            <!--contenedor de las 2 imagenes de redes sociales-->
+            <div class="sociales">
+                <a href="https://www.facebook.com/Casamariabb/">
+                    <img class="social_img_class_00" src="../../images/facebooklogo.webp" alt="Casa Mar&iacute;a on Facebook"
+                        width="256" height="256" loading="lazy">
+                </a>
+                <a
+                    href="https://www.booking.com/hotel/cr/casa-maria-aeropuerto.html">
+                    <img class="social_img_class_00" src="../../images/bookinglogo.png" alt="Casa Mar&iacute;a on Booking.com"
+                        width="96" height="96" loading="lazy">
+                </a>
+            </div>
+            <!--contenedor de la direccion de la empresa-->
+            <div class="direccion">
+                <p>
+                    Calle La Empacadora, 300 m north of Super Santiago, Río Segundo, 20109 Alajuela, Costa Rica
+                </p>
+            </div>
+            <!--contenedor del aviso legal-->
+            <div class="aviso_legal">
+                <p>
+                    Read our <a href="aviso_legal.html" target="_blank">Legal Notice</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!--boton flotante de WhatsApp, siempre a mano abajo a la derecha-->
+    <a class="whatsapp_flotante" href="https://wa.me/50687039005?text=Hello%2C%20I%27d%20like%20information%20about%20Casa%20Mar%C3%ADa%20Airport%20B%26B." target="_blank" rel="noopener"
+        aria-label="Message us on WhatsApp at +506 8703 9005" title="WhatsApp">
+        <svg class="icono_whatsapp" aria-hidden="true" focusable="false"><use href="#i_whatsapp" /></svg>
+    </a>
+</body>
+
+</html>

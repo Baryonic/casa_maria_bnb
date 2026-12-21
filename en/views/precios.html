@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!--codificacion de los caracteres-->
+    <meta charset="UTF-8">
+    <!--meta viewport para que el navegador cargue la web desde diferentes dispositivos-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Prices and contact details for Casa Mar&iacute;a Airport B&amp;B in Alajuela, Costa Rica">
+    <meta name="keywords"
+        content="Bed and Breakfast, B&B, Guesthouse, Hotel, Alajuela, Costa Rica, SJO airport, Casa Mar&iacute;a, Prices">
+    <meta name="author" content="Francesc Miquel">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#2e6a4f">
+    <!--hoja de estilo y favicon, comunes a todas las paginas-->
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <!--la misma pagina en el otro idioma (espanol / ingles)-->
+    <link rel="alternate" hreflang="es" href="../../views/precios.html">
+    <link rel="alternate" hreflang="en" href="precios.html">
+    <title>Prices &amp; Contact - Casa Mar&iacute;a Airport B&amp;B</title>
+    <!--keeps the menu fixed at the top of the screen-->
+    <script src="../../js/comun.js" defer></script>
+</head>
+
+<body class="precios">
+    <!--iconos dibujados a mano, se reutilizan con <use href="#..."> en la pagina-->
+    <svg class="iconos_sprite" aria-hidden="true" focusable="false">
+        <!--WhatsApp: bocadillo con un telefono dentro-->
+        <symbol id="i_whatsapp" viewBox="0 0 24 24">
+            <path d="M3.2 20.8l1.44-4.55A8.5 8.5 0 1 1 9.09 19.99z" />
+            <path fill="currentColor" stroke="none"
+                d="M9.2 8.2c.3-.3.8-.3 1 .1l.8 1.4c.2.3.1.7-.1.9l-.5.5c.5 1.1 1.4 2 2.5 2.5l.5-.5c.3-.3.6-.3.9-.1l1.4.8c.4.2.4.7.1 1l-.7.7c-.6.6-1.6.8-2.4.4-1.9-.9-3.4-2.4-4.3-4.3-.4-.8-.3-2.3.8-3.4z" />
+        </symbol>
+        <symbol id="i_correo" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="M3.5 6l8.5 7 8.5-7" />
+        </symbol>
+        <symbol id="i_lugar" viewBox="0 0 24 24">
+            <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+            <circle cx="12" cy="9.5" r="2.5" />
+        </symbol>
+    </svg>
+
+    <header>
+        <!-- Menu de navegacion principal nav y lista desordenada -->
+        <nav class="menu_nav_class" aria-label="Main menu">
+            <ul class="menu_ul_class">
+                <!-- Link to the home page -->
+                <li class="menu_inicio">
+                    <a href="../index.html" class="menu_a">
+                        <p class="menu_p">Home</p>
+                    </a>
+                </li>
+                <!-- Link to the gallery -->
+                <li class="menu_galeria">
+                    <a href="galeria.html" class="menu_a">
+                        <p class="menu_p">Gallery</p>
+                    </a>
+                </li>
+                <!-- Link to the prices page -->
+                <li class="menu_precios">
+                    <a href="precios.html" class="menu_a" aria-current="page">
+                        <p class="menu_p">Prices</p>
+                    </a>
+                </li>
+                <!-- Link to the contact page -->
+                <li class="menu_contacto">
+                    <a href="contacto.html" class="menu_a">
+                        <p class="menu_p">Contact</p>
+                    </a>
+                </li>
+                <!-- Language switch: same page in Spanish -->
+                <li class="menu_idioma">
+                    <a href="../../views/precios.html" class="menu_a" hreflang="es" lang="es"
+                        aria-label="Versi&oacute;n en espa&ntilde;ol">ES</a>
+                    <span class="menu_idioma_barra" aria-hidden="true">|</span>
+                    <span class="menu_idioma_actual">EN</span>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="titulo_pagina">
+            <h1>Prices &amp; Contact</h1>
+            <p class="titulo_pagina_lema">What your stay includes, and how to reach us.</p>
+        </div>
+
+        <section class="pagina">
+            <!--PRICE TABLE (mirror of views/precios.html: keep both in step)
+                Each row is a <tr>: the service in <th scope="row">, the price in <td>.
+                - To add a real price: change the <td> text (for example "On request" to "45 USD per night").
+                - To add a room type or another service: copy a whole <tr> row and change its texts.
+                - data-etiqueta="Price" is the word shown before the price on phones; leave it.
+                - Free items carry class="precio_gratis" (shown in green).
+                Never invent prices or rooms: only figures the owner has confirmed.-->
+            <table class="tabla_precios">
+                <caption>Prices by service</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Service</th>
+                        <th scope="col">Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Room
+                            <span class="precio_detalle">(all with air conditioning and a private bathroom)</span>
+                        </th>
+                        <td data-etiqueta="Price">On request</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Breakfast
+                            <span class="precio_detalle">(on request)</span>
+                        </th>
+                        <td data-etiqueta="Price">Extra charge &mdash; please ask</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Airport shuttle</th>
+                        <td data-etiqueta="Price">Extra charge &mdash; please ask</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Private garage parking</th>
+                        <td data-etiqueta="Price" class="precio_gratis">Free</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Wi-Fi</th>
+                        <td data-etiqueta="Price" class="precio_gratis">Free</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!--remove this notice once the table has the real prices-->
+            <p class="aviso_beta precios_beta"><strong>Beta version:</strong> prices will be posted soon. Please ask
+                us on WhatsApp or by email.</p>
+
+            <div class="contacto_bloque">
+                <h2>Ask us</h2>
+                <div class="contacto_botones">
+                    <a class="boton boton_whatsapp" href="https://wa.me/50687039005?text=Hello%2C%20I%27d%20like%20information%20about%20Casa%20Mar%C3%ADa%20Airport%20B%26B." target="_blank" rel="noopener">
+                        <svg class="icono_whatsapp" aria-hidden="true" focusable="false"><use href="#i_whatsapp" /></svg>
+                        Message us on WhatsApp</a>
+                    <a class="boton boton_verde" href="https://www.booking.com/hotel/cr/casa-maria-aeropuerto.html"
+                        target="_blank" rel="noopener">Book on Booking.com</a>
+                </div>
+                <ul class="contacto_lista">
+                    <li>
+                        <svg class="icono_whatsapp" aria-hidden="true" focusable="false"><use href="#i_whatsapp" /></svg>
+                        <span><strong>WhatsApp</strong>
+                            <a href="https://wa.me/50687039005?text=Hello%2C%20I%27d%20like%20information%20about%20Casa%20Mar%C3%ADa%20Airport%20B%26B." target="_blank" rel="noopener">+506 8703 9005</a></span>
+                    </li>
+                    <li>
+                        <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_correo" /></svg>
+                        <span><strong>Email</strong>
+                            <a href="mailto:azulaire@gmail.com">azulaire@gmail.com</a></span>
+                    </li>
+                    <li>
+                        <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_lugar" /></svg>
+                        <span><strong>Address</strong>
+                            Calle La Empacadora, 300 m north of Super Santiago, R&iacute;o Segundo, 20109 Alajuela,
+                            Costa Rica.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!--seccion footer-->
+    <footer id="footer_id">
+        <!--contenedor principal del footer-->
+        <div class="footer_container">
+            <!--contenedor de las 2 imagenes de redes sociales-->
+            <div class="sociales">
+                <a href="https://www.facebook.com/Casamariabb/">
+                    <img class="social_img_class_00" src="../../images/facebooklogo.webp" alt="Casa Mar&iacute;a on Facebook"
+                        width="256" height="256" loading="lazy">
+                </a>
+                <a
+                    href="https://www.booking.com/hotel/cr/casa-maria-aeropuerto.html">
+                    <img class="social_img_class_00" src="../../images/bookinglogo.png" alt="Casa Mar&iacute;a on Booking.com"
+                        width="96" height="96" loading="lazy">
+                </a>
+            </div>
+            <!--contenedor de la direccion de la empresa-->
+            <div class="direccion">
+                <p>
+                    Calle La Empacadora, 300 m north of Super Santiago, Río Segundo, 20109 Alajuela, Costa Rica
+                </p>
+            </div>
+            <!--contenedor del aviso legal-->
+            <div class="aviso_legal">
+                <p>
+                    Read our <a href="aviso_legal.html" target="_blank">Legal Notice</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!--boton flotante de WhatsApp, siempre a mano abajo a la derecha-->
+    <a class="whatsapp_flotante" href="https://wa.me/50687039005?text=Hello%2C%20I%27d%20like%20information%20about%20Casa%20Mar%C3%ADa%20Airport%20B%26B." target="_blank" rel="noopener"
+        aria-label="Message us on WhatsApp at +506 8703 9005" title="WhatsApp">
+        <svg class="icono_whatsapp" aria-hidden="true" focusable="false"><use href="#i_whatsapp" /></svg>
+    </a>
+</body>
+
+</html>

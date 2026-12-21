@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!--codificacion de los caracteres-->
+    <meta charset="UTF-8">
+    <!--meta viewport para que el navegador cargue la web desde diferentes dispositivos-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--descripcion de la pagina web-->
+    <meta name="description" content="Bed and breakfast in Alajuela, Costa Rica, less than 2 km from Juan Santamar&iacute;a International Airport">
+    <!--palabras clave para el buscador-->
+    <meta name="keywords"
+        content="Bed and Breakfast, B&B, Guesthouse, Hotel, Alajuela, Costa Rica, SJO airport, Casa Mar&iacute;a, Lodging">
+    <!--autor de la pagina-->
+    <meta name="author" content="Francesc Miquel">
+    <!--permite a los motores indexar la pagina-->
+    <meta name="robots" content="index, follow">
+    <!--color de la barra del navegador en el movil-->
+    <meta name="theme-color" content="#2e6a4f">
+    <!--hoja de estilo y favicon, comunes a todas las paginas-->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <!--la misma pagina en el otro idioma (espanol / ingles)-->
+    <link rel="alternate" hreflang="es" href="../index.html">
+    <link rel="alternate" hreflang="en" href="index.html">
+    <!--la foto del hero se pide cuanto antes, es lo primero que se ve-->
+    <link rel="preload" as="image" type="image/webp" href="../images/foto10.webp"
+        imagesrcset="../images/foto10-640.webp 640w, ../images/foto10.webp 1024w" imagesizes="100vw" fetchpriority="high">
+    <!--titulo de la pagina-->
+    <title>Casa Mar&iacute;a Airport B&B</title>
+    <!--script comun que mantiene el menu fijo en la parte de arriba-->
+    <script src="../js/comun.js" defer></script>
+    <!--datos del mapa compartidos con la pagina de contacto-->
+    <script src="../js/mapa.js" defer></script>
+    <!--script de la portada: carga el mapa solo cuando se acerca a la pantalla-->
+    <script src="../js/inicio.js" defer></script>
+</head>
+
+<body class="home">
+    <!--iconos dibujados a mano, se reutilizan con <use href="#..."> por toda la pagina-->
+    <svg class="iconos_sprite" aria-hidden="true" focusable="false">
+        <symbol id="i_avion" viewBox="0 0 24 24">
+            <path d="M21 15.5v-1.8l-7.5-4.6V4a1.5 1.5 0 0 0-3 0v5.1L3 13.7v1.8l7.5-2.3V18l-2 1.4V21l3.5-1 3.5 1v-1.6l-2-1.4v-4.8z" />
+        </symbol>
+        <symbol id="i_traslado" viewBox="0 0 24 24">
+            <path d="M4 16v-4l2-5h12l2 5v4z" />
+            <path d="M4 12h16" />
+            <circle cx="7.5" cy="17.5" r="1.8" />
+            <circle cx="16.5" cy="17.5" r="1.8" />
+        </symbol>
+        <symbol id="i_parqueo" viewBox="0 0 24 24">
+            <rect x="3.5" y="3.5" width="17" height="17" rx="3" />
+            <path d="M9.5 17V7h3.5a3 3 0 0 1 0 6H9.5" />
+        </symbol>
+        <symbol id="i_aire" viewBox="0 0 24 24">
+            <path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9" />
+            <path d="M9.5 4.5 12 6.5l2.5-2M9.5 19.5 12 17.5l2.5 2" />
+        </symbol>
+        <symbol id="i_wifi" viewBox="0 0 24 24">
+            <path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 15.8a5 5 0 0 1 6.8 0" />
+            <circle cx="12" cy="19" r="1.1" />
+        </symbol>
+        <symbol id="i_bano" viewBox="0 0 24 24">
+            <path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" />
+            <path d="M6 12V6a2 2 0 0 1 4 0" />
+            <path d="M7 19l-1 2M17 19l1 2" />
+        </symbol>
+        <symbol id="i_desayuno" viewBox="0 0 24 24">
+            <path d="M4 10h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" />
+            <path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H16" />
+            <path d="M8 3.5c0 1.5 1.5 1.5 1.5 3M12 3.5c0 1.5 1.5 1.5 1.5 3" />
+        </symbol>
+        <symbol id="i_jardin" viewBox="0 0 24 24">
+            <path d="M12 21v-9" />
+            <path d="M12 12C12 7 8 4 4 4c0 5 3 8 8 8z" />
+            <path d="M12 15c0-4 3-7 8-7 0 4-3 7-8 7z" />
+        </symbol>
+        <symbol id="i_cocina" viewBox="0 0 24 24">
+            <path d="M5 10h14v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" />
+            <path d="M2.5 10h19" />
+            <path d="M10 10V7.5a2 2 0 0 1 4 0V10" />
+        </symbol>
+        <symbol id="i_casa" viewBox="0 0 24 24">
+            <path d="M3 11.5 12 4l9 7.5" />
+            <path d="M5.5 10v10h13V10" />
+            <path d="M12 20v-4c0-2.5 2-4.5 4.5-4.5 0 2.5-2 4.5-4.5 4.5" />
+        </symbol>
+    </svg>
+    <!--iconos dibujados a mano, se reutilizan con <use href="#..."> en la pagina-->
+    <svg class="iconos_sprite" aria-hidden="true" focusable="false">
+        <!--WhatsApp: bocadillo con un telefono dentro-->
+        <symbol id="i_whatsapp" viewBox="0 0 24 24">
+            <path d="M3.2 20.8l1.44-4.55A8.5 8.5 0 1 1 9.09 19.99z" />
+            <path fill="currentColor" stroke="none"
+                d="M9.2 8.2c.3-.3.8-.3 1 .1l.8 1.4c.2.3.1.7-.1.9l-.5.5c.5 1.1 1.4 2 2.5 2.5l.5-.5c.3-.3.6-.3.9-.1l1.4.8c.4.2.4.7.1 1l-.7.7c-.6.6-1.6.8-2.4.4-1.9-.9-3.4-2.4-4.3-4.3-.4-.8-.3-2.3.8-3.4z" />
+        </symbol>
+        <symbol id="i_correo" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="M3.5 6l8.5 7 8.5-7" />
+        </symbol>
+        <symbol id="i_lugar" viewBox="0 0 24 24">
+            <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+            <circle cx="12" cy="9.5" r="2.5" />
+        </symbol>
+    </svg>
+
+    <header>
+        <!-- Menu de navegacion principal nav y lista desordenada -->
+        <nav class="menu_nav_class" aria-label="Main menu">
+            <ul class="menu_ul_class">
+                <!-- Link to the home page -->
+                <li class="menu_inicio">
+                    <a href="index.html" class="menu_a" aria-current="page">
+                        <p class="menu_p">Home</p>
+                    </a>
+                </li>
+                <!-- Link to the gallery -->
+                <li class="menu_galeria">
+                    <a href="views/galeria.html" class="menu_a">
+                        <p class="menu_p">Gallery</p>
+                    </a>
+                </li>
+                <!-- Link to the prices page -->
+                <li class="menu_precios">
+                    <a href="views/precios.html" class="menu_a">
+                        <p class="menu_p">Prices</p>
+                    </a>
+                </li>
+                <!-- Link to the contact page -->
+                <li class="menu_contacto">
+                    <a href="views/contacto.html" class="menu_a">
+                        <p class="menu_p">Contact</p>
+                    </a>
+                </li>
+                <!-- Language switch: same page in Spanish -->
+                <li class="menu_idioma">
+                    <a href="../index.html" class="menu_a" hreflang="es" lang="es"
+                        aria-label="Versi&oacute;n en espa&ntilde;ol">ES</a>
+                    <span class="menu_idioma_barra" aria-hidden="true">|</span>
+                    <span class="menu_idioma_actual">EN</span>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!--1. HERO: foto a todo lo ancho, titulo y los tres botones principales-->
+        <section class="inicio_hero" aria-labelledby="inicio_titulo">
+            <picture>
+                <source type="image/webp" srcset="../images/foto10-640.webp 640w, ../images/foto10.webp 1024w"
+                    sizes="100vw">
+                <img class="inicio_hero_img" src="../images/foto10.jpg" width="1024" height="683" fetchpriority="high"
+                    loading="eager"
+                    alt="Common area at Casa Mar&iacute;a with an indoor garden, armchairs and a dining area, all lit up">
+            </picture>
+            <div class="inicio_hero_texto">
+                <h1 id="inicio_titulo">Casa Mar&iacute;a Airport B&amp;B</h1>
+                <p class="inicio_hero_lema">Less than 2 km (1.2 miles) from Juan Santamar&iacute;a International Airport</p>
+                <div class="inicio_hero_botones">
+                    <a class="boton boton_claro" href="https://www.booking.com/hotel/cr/casa-maria-aeropuerto.html"
+                        target="_blank" rel="noopener">Check availability</a>
+                    <a class="boton boton_verde" href="mailto:azulaire@gmail.com">
+                        <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_correo" /></svg>
+                        Email us</a>
+                    <a class="boton boton_whatsapp" href="https://wa.me/50687039005?text=Hello%2C%20I%27d%20like%20information%20about%20Casa%20Mar%C3%ADa%20Airport%20B%26B." target="_blank" rel="noopener">
+                        <svg class="icono_whatsapp" aria-hidden="true" focusable="false"><use href="#i_whatsapp" /></svg>
+                        WhatsApp</a>
+                </div>
+            </div>
+        </section>
+
+        <!--2. FRANJA DEL AEROPUERTO: los tres motivos principales para alojarse aqui-->
+        <section class="inicio_aeropuerto" aria-label="Next to the airport">
+            <ul class="insignias">
+                <li class="insignia">
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_avion" /></svg>
+                    <span>Less than 2 km from the airport</span>
+                </li>
+                <li class="insignia">
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_traslado" /></svg>
+                    <span>Airport shuttle (extra charge)</span>
+                </li>
+                <li class="insignia">
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_parqueo" /></svg>
+                    <span>Free private parking</span>
+                </li>
+            </ul>
+        </section>
+
+        <!--3. SERVICIOS: seis iconos con lo esencial y, plegada, la lista completa-->
+        <section class="inicio_bloque" id="servicios" aria-labelledby="servicios_titulo">
+            <h2 id="servicios_titulo" class="inicio_titulo">The essentials of your stay</h2>
+            <ul class="servicios_iconos">
+                <li>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_aire" /></svg>
+                    <span>Air conditioning</span>
+                </li>
+                <li>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_wifi" /></svg>
+                    <span>Free Wi-Fi</span>
+                </li>
+                <li>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_bano" /></svg>
+                    <span>Private bathroom</span>
+                </li>
+                <li>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_desayuno" /></svg>
+                    <span>Breakfast on request</span>
+                </li>
+                <li>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_jardin" /></svg>
+                    <span>Terrace and garden</span>
+                </li>
+                <li>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_cocina" /></svg>
+                    <span>Shared kitchen</span>
+                </li>
+            </ul>
+
+            <!--la lista completa de comodidades, sin quitar nada, plegada para no alargar la portada-->
+            <details class="servicios_todos">
+                <summary>See all amenities</summary>
+
+                <!--seccion con las comodidades e instalaciones del alojamiento-->
+                <div id="comodidades">
+                    <!--la caja de lo mas destacado ocupa toda la fila, como en booking-->
+                    <div class="comodidades_div comodidades_destacados">
+                        <h3 class="comodidades_cabecera">Facilities and Services</h3>
+                        <ul>
+                            <li>Private bathroom</li>
+                            <li>Parking</li>
+                            <li>Free parking</li>
+                            <li>Air conditioning</li>
+                            <li>Free Wi-Fi</li>
+                            <li>Non-smoking rooms</li>
+                            <li>Airport shuttle</li>
+                            <li>Shower</li>
+                            <li>Private parking</li>
+                            <li>Garage parking</li>
+                        </ul>
+                    </div>
+
+                    <div class="comodidades_div">
+                        <h4>Bathroom</h4>
+                        <ul>
+                            <li>Toilet paper</li>
+                            <li>Towels</li>
+                            <li>Bathtub or shower</li>
+                            <li>Private bathroom</li>
+                            <li>Toilet</li>
+                            <li>Toiletries</li>
+                            <li>Hair dryer</li>
+                            <li>Shower</li>
+                        </ul>
+                        <h4>Bedroom</h4>
+                        <ul>
+                            <li>Bed linens</li>
+                        </ul>
+
+                        <h4>View</h4>
+                        <ul>
+                            <li>Inner courtyard view</li>
+                        </ul>
+
+                        <h4>Outdoors</h4>
+                        <ul>
+                            <li>Outdoor dining area</li>
+                            <li>Terrace</li>
+                            <li>Garden</li>
+                        </ul>
+                    </div>
+
+                    <div class="comodidades_div">
+                        <h4>Kitchen</h4>
+                        <ul>
+                            <li>Shared kitchen</li>
+                            <li>Dining table</li>
+                            <li>Coffee maker</li>
+                            <li>Cleaning products</li>
+                            <li>Oven</li>
+                            <li>Electric kettle</li>
+                            <li>Microwave</li>
+                            <li>Refrigerator</li>
+                        </ul>
+                        <h4>Room amenities</h4>
+                        <ul>
+                            <li>Outlet near the bed</li>
+                            <li>Clothes rack</li>
+                        </ul>
+
+                        <h4>Living area</h4>
+                        <ul>
+                            <li>Dining area</li>
+                        </ul>
+
+                        <h4>Food &amp; drink</h4>
+                        <ul>
+                            <li>Tea/coffee maker</li>
+                        </ul>
+                    </div>
+
+                    <div class="comodidades_div">
+                        <h4>Internet</h4>
+                        <ul>
+                            <li>Wi-Fi is available in the rooms, free of charge.</li>
+                        </ul>
+
+                        <h4>Parking</h4>
+                        <ul>
+                            <li>Garage parking</li>
+                            <li>Accessible parking for people with reduced mobility</li>
+                        </ul>
+                    </div>
+
+                    <div class="comodidades_div">
+                        <h4>Services</h4>
+                        <ul>
+                            <li>Shuttle service <span class="pago">Extra charge</span></li>
+                            <li>Grocery delivery <span class="pago">Extra charge</span></li>
+                            <li>Daily housekeeping</li>
+                            <li>Private check-in / check-out</li>
+                            <li>Luggage storage</li>
+                            <li>Car rental</li>
+                            <li>Express check-in / check-out</li>
+                            <li>Airport shuttle <span class="pago">Extra charge</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="comodidades_div">
+                        <h4>Safety &amp; security</h4>
+                        <ul>
+                            <li>Fire extinguishers</li>
+                            <li>Safe</li>
+                        </ul>
+
+                        <h4>General</h4>
+                        <ul>
+                            <li>Designated smoking area</li>
+                            <li>Air conditioning</li>
+                            <li>Tile / marble floor</li>
+                            <li>Fan</li>
+                            <li>Non-smoking rooms</li>
+                        </ul>
+                    </div>
+
+                    <div class="comodidades_div">
+                        <h4>Accessibility</h4>
+                        <ul>
+                            <li>Entire property on the ground floor</li>
+                        </ul>
+
+                        <h4>Languages spoken</h4>
+                        <ul>
+                            <li>English</li>
+                            <li>Spanish</li>
+                        </ul>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <!--4. TIRA DE FOTOS: un adelanto de la galeria, las fotos se cargan al acercarse-->
+        <section class="inicio_bloque" id="fotos" aria-labelledby="fotos_titulo">
+            <h2 id="fotos_titulo" class="inicio_titulo">A look around the house</h2>
+            <ul class="tira_fotos">
+                <li>
+                    <a href="views/galeria.html">
+                        <picture>
+                            <source type="image/webp"
+                                srcset="../images/foto21-480.webp 480w, ../images/foto21.webp 1024w"
+                                sizes="(min-width: 900px) 340px, (min-width: 560px) 45vw, 50vw">
+                            <img src="../images/foto21.jpg" width="1024" height="683" loading="lazy" decoding="async"
+                                alt="Walkway beside the garden with plants and chairs">
+                        </picture>
+                    </a>
+                </li>
+                <li>
+                    <a href="views/galeria.html">
+                        <picture>
+                            <source type="image/webp"
+                                srcset="../images/foto35-480.webp 480w, ../images/foto35.webp 1024w"
+                                sizes="(min-width: 900px) 340px, (min-width: 560px) 45vw, 50vw">
+                            <img src="../images/foto35.jpg" width="1024" height="683" loading="lazy" decoding="async"
+                                alt="Room with two beds and paintings of tropical flowers">
+                        </picture>
+                    </a>
+                </li>
+                <li>
+                    <a href="views/galeria.html">
+                        <picture>
+                            <source type="image/webp"
+                                srcset="../images/foto08-480.webp 480w, ../images/foto08.webp 1024w"
+                                sizes="(min-width: 900px) 340px, (min-width: 560px) 45vw, 50vw">
+                            <img src="../images/foto08.jpg" width="1024" height="683" loading="lazy" decoding="async"
+                                alt="Covered dining area with tables next to the plants">
+                        </picture>
+                    </a>
+                </li>
+                <li>
+                    <a href="views/galeria.html">
+                        <picture>
+                            <source type="image/webp"
+                                srcset="../images/foto16-480.webp 480w, ../images/foto16.webp 1024w"
+                                sizes="(min-width: 900px) 340px, (min-width: 560px) 45vw, 50vw">
+                            <img src="../images/foto16.jpg" width="1024" height="683" loading="lazy" decoding="async"
+                                alt="Casa Mar&iacute;a sign on the entrance wall at night">
+                        </picture>
+                    </a>
+                </li>
+                <li>
+                    <a href="views/galeria.html">
+                        <picture>
+                            <source type="image/webp"
+                                srcset="../images/foto44-480.webp 480w, ../images/foto44.webp 1024w"
+                                sizes="(min-width: 900px) 340px, (min-width: 560px) 45vw, 50vw">
+                            <img src="../images/foto44.jpg" width="1024" height="683" loading="lazy" decoding="async"
+                                alt="Living room with white sofas and colorful cushions">
+                        </picture>
+                    </a>
+                </li>
+                <li>
+                    <a href="views/galeria.html">
+                        <picture>
+                            <source type="image/webp"
+                                srcset="../images/foto22-480.webp 480w, ../images/foto22.webp 1024w"
+                                sizes="(min-width: 900px) 340px, (min-width: 560px) 45vw, 50vw">
+                            <img src="../images/foto22.jpg" width="1024" height="683" loading="lazy" decoding="async"
+                                alt="Room with two beds, an armchair and air conditioning">
+                        </picture>
+                    </a>
+                </li>
+            </ul>
+            <p class="inicio_enlace_mas"><a href="views/galeria.html">See the full gallery</a></p>
+        </section>
+
+        <!--5. BIENVENIDA: presentacion breve del alojamiento-->
+        <section class="inicio_bloque" id="presentacion" aria-labelledby="presentacion_titulo">
+            <h2 id="presentacion_titulo" class="inicio_titulo">Welcome</h2>
+            <p>Casa María Airport B&amp;B is a bed and breakfast in Río Segundo de Alajuela, Costa Rica, inside a
+                gated community, less than 2 km from Juan Santamaría International Airport.</p>
+
+            <p>Every room has air conditioning and a private bathroom, and the whole property is on the ground
+                floor. Outside you'll find a terrace and a garden, and we're happy to help you in English or
+                Spanish.</p>
+        </section>
+
+        <!--6. REVIEWS: for now only a beta notice and the link to Booking.com.
+            The score + 3-card layout is kept in the comment below: to publish it, take it out of the
+            comment, replace every [[...]] placeholder with the real Booking.com data and delete the
+            "Coming soon" paragraph (same as in the Spanish index.html).-->
+        <section class="inicio_bloque" id="opiniones" aria-labelledby="opiniones_titulo">
+            <div class="opiniones_cabecera">
+                <h2 id="opiniones_titulo" class="inicio_titulo">What our guests say</h2>
+            </div>
+            <p class="aviso_beta opiniones_beta">Coming soon: reviews from our guests.</p>
+            <!--REVIEWS LAYOUT (hidden until there are real quotes)
+            <p class="puntuacion">
+                <span class="puntuacion_nota">[[SCORE]]</span>
+                <span class="puntuacion_texto">[[NUMBER OF REVIEWS]] reviews on Booking.com</span>
+            </p>
+            <div class="opiniones_lista">
+                <figure class="opinion">
+                    <blockquote>
+                        <p>[[REVIEW 1 · pending]]</p>
+                    </blockquote>
+                    <figcaption>[[AUTHOR 1 · pending]]</figcaption>
+                </figure>
+                <figure class="opinion">
+                    <blockquote>
+                        <p>[[REVIEW 2 · pending]]</p>
+                    </blockquote>
+                    <figcaption>[[AUTHOR 2 · pending]]</figcaption>
+                </figure>
+                <figure class="opinion">
+                    <blockquote>
+                        <p>[[REVIEW 3 · pending]]</p>
+                    </blockquote>
+                    <figcaption>[[AUTHOR 3 · pending]]</figcaption>
+                </figure>
+            </div>
+            END OF REVIEWS LAYOUT-->
+            <p class="inicio_enlace_mas">
+                <a href="https://www.booking.com/hotel/cr/casa-maria-aeropuerto.html" target="_blank"
+                    rel="noopener">Read all reviews on Booking.com</a>
+            </p>
+        </section>
+
+        <!--7. ANFITRIONA: hueco para la foto y unas palabras de Dora (beta, aun sin contenido)-->
+        <section class="inicio_bloque" id="anfitriona" aria-labelledby="anfitriona_titulo">
+            <div class="anfitriona_caja">
+                <!--marcador neutro: aqui ira la foto cuando la haya-->
+                <div class="anfitriona_foto" aria-hidden="true">
+                    <svg class="icono" focusable="false"><use href="#i_casa" /></svg>
+                </div>
+                <div class="anfitriona_texto">
+                    <h2 id="anfitriona_titulo" class="inicio_titulo">Your host</h2>
+                    <p class="aviso_beta"><strong>Beta version:</strong> Coming soon: a few words from Dora, your
+                        host.</p>
+                </div>
+            </div>
+        </section>
+
+        <!--8. ALREDEDORES: los puntos de interes cercanos, en tarjetas-->
+        <section class="inicio_bloque" id="alrededores" aria-labelledby="alrededores_titulo">
+            <div class="alrededores_cabecera">
+                <h2 id="alrededores_titulo" class="inicio_titulo">What's nearby</h2>
+                <p>Guests loved walking around the neighborhood!</p>
+                <p>Great location - <a href="views/contacto.html">See the map</a></p>
+                <p class="alrededores_reserva">
+                    <a href="https://www.booking.com/hotel/cr/casa-maria-aeropuerto.html" target="_blank"
+                        rel="noopener">Check availability</a>
+                </p>
+            </div>
+
+            <div class="alrededores_tarjetas">
+                <div class="alrededores_div">
+                    <h3>Top attractions</h3>
+                    <ul class="alrededores_lista">
+                        <li><span class="lugar">Zoo Ave</span> <span class="distancia">11 km</span></li>
+                        <li><span class="lugar">Museo de Arte Costarricense</span> <span class="distancia">14 km</span>
+                        </li>
+                        <li><span class="lugar">Parque Metropolitano La Sabana</span> <span class="distancia">14
+                                km</span></li>
+                        <li><span class="lugar">Museo del Oro Precolombino</span> <span class="distancia">17 km</span>
+                        </li>
+                        <li><span class="lugar">Museo de los Niños de Costa Rica</span> <span class="distancia">17
+                                km</span></li>
+                        <li><span class="lugar">Museo de Jade</span> <span class="distancia">17 km</span></li>
+                        <li><span class="lugar">Museo Nacional de Costa Rica</span> <span class="distancia">17
+                                km</span></li>
+                        <li><span class="lugar">Parque de la Paz</span> <span class="distancia">19 km</span></li>
+                    </ul>
+                </div>
+
+                <div class="alrededores_div">
+                    <h3>Restaurants &amp; cafes</h3>
+                    <ul class="alrededores_lista">
+                        <li><span class="tipo">Cafe/bar</span> <span class="lugar">Cafetería Don Mayo</span> <span
+                                class="distancia">650 m</span></li>
+                        <li><span class="tipo">Cafe/bar</span> <span class="lugar">Fiesta Casino</span> <span
+                                class="distancia">1.4 km</span></li>
+                        <li><span class="tipo">Cafe/bar</span> <span class="lugar">Cafe Fusion</span> <span
+                                class="distancia">4.9 km</span></li>
+                    </ul>
+                </div>
+
+                <div class="alrededores_div">
+                    <h3>Public transportation</h3>
+                    <ul class="alrededores_lista">
+                        <li><span class="tipo">Train</span> <span class="lugar">Río Segundo</span> <span
+                                class="distancia">700 m</span></li>
+                        <li><span class="tipo">Train</span> <span class="lugar">Bulevar Aeropuerto</span> <span
+                                class="distancia">1.3 km</span></li>
+                        <li><span class="tipo">Bus</span> <span class="lugar">Terminal de buses Tracopa</span> <span
+                                class="distancia">17 km</span></li>
+                    </ul>
+                </div>
+
+                <div class="alrededores_div">
+                    <h3>Closest airports</h3>
+                    <ul class="alrededores_lista">
+                        <li><span class="lugar">Aeropuerto internacional Juan Santamaría</span> <span
+                                class="distancia">1.8 km</span></li>
+                        <li><span class="lugar">Aeropuerto internacional Tobías Bolaños</span> <span
+                                class="distancia">17 km</span></li>
+                        <li><span class="lugar">Aeropuerto de Tortuguero</span> <span class="distancia">96 km*</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <p class="alrededores_nota">
+                * All distances are measured in a straight line. Actual travel distances may vary.
+            </p>
+        </section>
+
+        <!--9. MAPA Y CONTACTO: mapa pequeño (se carga al acercarse) con la direccion, WhatsApp y correo-->
+        <section class="inicio_bloque" id="ubicacion" aria-labelledby="ubicacion_titulo">
+            <h2 id="ubicacion_titulo" class="inicio_titulo">How to find us</h2>
+            <div class="ubicacion_caja">
+                <div class="ubicacion_mapa" id="mapa_inicio" role="region"
+                    aria-label="Map showing where Casa Mar&iacute;a is"></div>
+                <div class="ubicacion_datos">
+                    <p class="ubicacion_linea">
+                        <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_lugar" /></svg>
+                        <span>Calle La Empacadora, 300 m north of Super Santiago, R&iacute;o Segundo, 20109 Alajuela,
+                            Costa Rica.</span>
+                    </p>
+                    <p class="ubicacion_linea">
+                        <svg class="icono_whatsapp" aria-hidden="true" focusable="false"><use href="#i_whatsapp" /></svg>
+                        <span>WhatsApp: <a href="https://wa.me/50687039005?text=Hello%2C%20I%27d%20like%20information%20about%20Casa%20Mar%C3%ADa%20Airport%20B%26B." target="_blank" rel="noopener">+506 8703 9005</a></span>
+                    </p>
+                    <p class="ubicacion_linea">
+                        <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_correo" /></svg>
+                        <a href="mailto:azulaire@gmail.com">azulaire@gmail.com</a>
+                    </p>
+                    <p><a class="boton boton_verde" href="views/contacto.html">Contact page</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!--seccion footer-->
+    <footer id="footer_id">
+        <!--contenedor principal del footer-->
+        <div class="footer_container">
+            <!--contenedor de las 2 imagenes de redes sociales-->
+            <div class="sociales">
+                <a href="https://www.facebook.com/Casamariabb/">
+                    <img class="social_img_class_00" src="../images/facebooklogo.webp" alt="Casa Mar&iacute;a on Facebook"
+                        width="256" height="256" loading="lazy">
+                </a>
+                <a
+                    href="https://www.booking.com/hotel/cr/casa-maria-aeropuerto.html">
+                    <img class="social_img_class_00" src="../images/bookinglogo.png" alt="Casa Mar&iacute;a on Booking.com"
+                        width="96" height="96" loading="lazy">
+                </a>
+            </div>
+            <!--contenedor de la direccion de la empresa-->
+            <div class="direccion">
+                <p>
+                    Calle La Empacadora, 300 m north of Super Santiago, Río Segundo, 20109 Alajuela, Costa Rica
+                </p>
+            </div>
+            <!--contenedor del aviso legal-->
+            <div class="aviso_legal">
+                <p>
+                    Read our <a href="views/aviso_legal.html" target="_blank">Legal Notice</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!--boton flotante de WhatsApp, siempre a mano abajo a la derecha-->
+    <a class="whatsapp_flotante" href="https://wa.me/50687039005?text=Hello%2C%20I%27d%20like%20information%20about%20Casa%20Mar%C3%ADa%20Airport%20B%26B." target="_blank" rel="noopener"
+        aria-label="Message us on WhatsApp at +506 8703 9005" title="WhatsApp">
+        <svg class="icono_whatsapp" aria-hidden="true" focusable="false"><use href="#i_whatsapp" /></svg>
+    </a>
+</body>
+
+</html>
