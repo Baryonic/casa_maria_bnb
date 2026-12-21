@@ -12,10 +12,16 @@
 
     let pedido = false;
 
+    // aviso en el idioma de la pagina (<html lang="...">)
+    const INGLES = (document.documentElement.lang || '').slice(0, 2).toLowerCase() === 'en';
+    const AVISO_ERROR = INGLES
+        ? 'The map could not be loaded. Our address is right next to it.'
+        : 'No se pudo cargar el mapa. La dirección está aquí al lado.';
+
     // si Leaflet no llega, se deja un aviso en el hueco del mapa
     function avisarError() {
         contenedor.classList.add('mapa_sin_cargar');
-        contenedor.textContent = 'No se pudo cargar el mapa. La dirección está aquí al lado.';
+        contenedor.textContent = AVISO_ERROR;
     }
 
     // añade la hoja de estilo y el script de Leaflet y avisa cuando esten listos
@@ -33,12 +39,17 @@
         const estilo = document.createElement('link');
         estilo.rel = 'stylesheet';
         estilo.href = CasaMariaMapa.LEAFLET_CSS;
+        // SRI: si el archivo del CDN no coincide con el hash, el navegador no lo usa
+        estilo.integrity = CasaMariaMapa.LEAFLET_CSS_SRI;
+        estilo.crossOrigin = 'anonymous';
         estilo.onload = unoMenos;
         estilo.onerror = avisarError;
         document.head.appendChild(estilo);
 
         const script = document.createElement('script');
         script.src = CasaMariaMapa.LEAFLET_JS;
+        script.integrity = CasaMariaMapa.LEAFLET_JS_SRI;
+        script.crossOrigin = 'anonymous';
         script.onload = unoMenos;
         script.onerror = avisarError;
         document.head.appendChild(script);

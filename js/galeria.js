@@ -3,17 +3,39 @@
 (function () {
     'use strict';
 
-    // ruta de las fotos vista desde /views y numeros de foto disponibles en /images
-    const RUTA = '../images/';
+    // ruta de las fotos vista desde la pagina: la pone el html en data-ruta del mosaico
+    // ("../images/" en /views, "../../images/" en /en/views)
+    const mosaicoDatos = document.getElementById('mosaico');
+    const RUTA = (mosaicoDatos && mosaicoDatos.dataset.ruta) || '../images/';
     const PRIMERA_MOSAICO = 8;   // foto01 - foto07 ya estan en el hero
     const ULTIMA_MOSAICO = 51;   // subir este numero al añadir fotos nuevas a /images
+    // (cada foto nueva necesita tambien fotoNN.webp y fotoNN-480.webp a su lado)
+
+    // textos que ve el usuario, en el idioma de la pagina (<html lang="...">)
+    const TEXTOS = {
+        es: {
+            foto: 'Casa María Airport B&B, fotografía ',
+            de: ' de ',
+            verFoto: 'Ver foto ',
+            ampliar: 'Ampliar fotografía '
+        },
+        en: {
+            foto: 'Casa María Airport B&B, photo ',
+            de: ' of ',
+            verFoto: 'Show photo ',
+            ampliar: 'Enlarge photo '
+        }
+    };
+    const IDIOMA = (document.documentElement.lang || 'es').slice(0, 2).toLowerCase();
+    const T = TEXTOS[IDIOMA] || TEXTOS.es;
 
     // el navegador respeta la preferencia del sistema de reducir animaciones
     const SIN_ANIMACION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // devuelve la ruta de una foto a partir de su numero: 8 -> ../images/foto08.jpg
-    function rutaFoto(numero) {
-        return RUTA + 'foto' + String(numero).padStart(2, '0') + '.jpg';
+    // (extension '.webp' o '-480.webp' para las versiones WebP)
+    function rutaFoto(numero, extension) {
+        return RUTA + 'foto' + String(numero).padStart(2, '0') + (extension || '.jpg');
     }
 
     // mueve una pista con scroll horizontal hasta la posicion indicada
@@ -94,7 +116,7 @@
 
             const imagen = document.createElement('img');
             imagen.dataset.src = ruta;
-            imagen.alt = 'Casa María Airport B&B, fotografía ' + (i + 1) + ' de ' + fotos.length;
+            imagen.alt = T.foto + (i + 1) + T.de + fotos.length;
             lamina.appendChild(imagen);
 
             visorPista.appendChild(lamina);
@@ -182,7 +204,7 @@
 
 
     /* ------------------------------------------------------------------
-       SECCION 1: hero con las 7 fotos precargadas
+       SECCION 1: hero con 7 fotos (solo la primera se pide al abrir)
        ------------------------------------------------------------------ */
 
     const heroPista = document.getElementById('hero_pista');
@@ -217,7 +239,7 @@
             const punto = document.createElement('button');
             punto.type = 'button';
             punto.className = 'hero_punto';
-            punto.setAttribute('aria-label', 'Ver foto ' + (i + 1));
+            punto.setAttribute('aria-label', T.verFoto + (i + 1));
             punto.addEventListener('click', function () { moverHero(i); });
             heroPuntos.appendChild(punto);
         });
@@ -268,19 +290,32 @@
 
     if (mosaico) {
         // cada pieza es un boton para que funcione con raton, teclado y lectores de pantalla
-        function crearPieza(ruta, numero) {
+        // dentro lleva <picture>: WebP pequeño (480 px) o grande segun la pantalla, y el JPG
+        // de reserva para los navegadores sin WebP. El visor usa el JPG grande.
+        function crearPieza(numero) {
+            const ruta = rutaFoto(numero);
             const pieza = document.createElement('button');
             pieza.type = 'button';
             pieza.className = 'mosaico_pieza';
             pieza.dataset.src = ruta;
-            pieza.setAttribute('aria-label', 'Ampliar fotografía ' + numero);
+            pieza.setAttribute('aria-label', T.ampliar + numero);
+
+            const marco = document.createElement('picture');
+            const fuente = document.createElement('source');
+            fuente.type = 'image/webp';
+            // el ancho real (1024 o 512) da igual aqui: el navegador solo compara
+            // 480w con lo que necesita y, si no le basta, pide la grande
+            fuente.srcset = rutaFoto(numero, '-480.webp') + ' 480w, ' + rutaFoto(numero, '.webp') + ' 1024w';
+            fuente.sizes = '(min-width: 1180px) 310px, (min-width: 880px) 33vw, 50vw';
+            marco.appendChild(fuente);
 
             const imagen = document.createElement('img');
-            imagen.src = ruta;
-            imagen.alt = 'Casa María Airport B&B, fotografía ' + numero;
+            imagen.alt = T.foto + numero;
             // carga diferida nativa: el navegador solo pide la foto al acercarse a la pantalla
+            // (loading va antes que src para que la foto no se pida de inmediato)
             imagen.loading = 'lazy';
             imagen.decoding = 'async';
+            imagen.src = ruta;
 
             // hasta que llega la foto la pieza reserva un hueco 3:2 para no dar saltos
             imagen.addEventListener('load', function () {
@@ -295,12 +330,13 @@
                 pieza.remove();
             });
 
-            pieza.appendChild(imagen);
+            marco.appendChild(imagen);
+            pieza.appendChild(marco);
             return pieza;
         }
 
         for (let numero = PRIMERA_MOSAICO; numero <= ULTIMA_MOSAICO; numero++) {
-            mosaico.appendChild(crearPieza(rutaFoto(numero), numero));
+            mosaico.appendChild(crearPieza(numero));
         }
 
         // la lista se lee del propio mosaico al pulsar, asi no cuentan las fotos que no existan
