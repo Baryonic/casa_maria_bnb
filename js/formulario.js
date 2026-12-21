@@ -57,7 +57,7 @@ formulario.addEventListener('submit', function (evento) {
     avisar('privacidad', aceptado ? '' : 'Debe aceptar las condiciones de privacidad.');
 
     mensaje.textContent = datosCorrectos && plazoCorrecto && aceptado
-        ? 'Gracias, hemos recibido su solicitud de presupuesto por ' + total.value + '.'
+        ? 'Versión beta: el formulario aún no envía solicitudes. Presupuesto orientativo: ' + total.value + '. Para reservar escriba a azulaire@gmail.com.'
         : 'Revise los campos marcados antes de enviar el formulario.';
 });
 

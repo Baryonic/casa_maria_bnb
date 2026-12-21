@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <!--codificacion de los caracteres-->
@@ -21,8 +21,6 @@
     <link rel="icon" type="image/png" href="favicon.png">
     <!--titulo de la pagina-->
     <title>Casa Mar&iacute;a B&B</title>
-    <!--script propio que carga las noticias-->
-    <script src="js/noticias.js" defer></script>
     <!--script comun que mantiene el menu fijo en la parte de arriba-->
     <script src="js/comun.js" defer></script>
 </head>
@@ -289,29 +287,6 @@
         </p>
     </section>
 
-    <!--seccion de noticias que se rellena desde /data/noticias.json-->
-    <section id="noticias">
-        <h2>Noticias</h2>
-        <p class="noticias_ayuda">Se muestra una noticia cada vez, use las flechas para ver la anterior o la siguiente.
-        </p>
-
-        <!--visor que muestra una sola noticia, el script js/noticias.js rellena la pista-->
-        <div class="noticias_visor">
-            <div class="noticias_marco">
-                <button type="button" class="noticias_btn noticias_btn_prev" id="noticias_prev"
-                    aria-label="Noticia anterior">&#10094;</button>
-                <!--pista con una noticia por pantalla, se desplaza en horizontal-->
-                <div class="noticias_pista" id="noticias_pista" tabindex="0" aria-label="Noticias">
-                    <article class="noticia">
-                        <p class="noticia_resumen">Cargando noticias&hellip;</p>
-                    </article>
-                </div>
-                <button type="button" class="noticias_btn noticias_btn_next" id="noticias_next"
-                    aria-label="Noticia siguiente">&#10095;</button>
-            </div>
-            <p class="noticias_contador" id="noticias_contador" aria-live="polite"></p>
-        </div>
-    </section>
 
     <!--seccion footer-->
     <footer id="footer_id">
