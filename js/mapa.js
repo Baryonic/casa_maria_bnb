@@ -1,5 +1,5 @@
 // Datos y montaje del mapa de OpenStreetMap, compartidos por la portada
-// (mapa pequeño) y la pagina de contacto (mapa con ruta).
+// (mapa pequeño) y la pagina de contacto.
 //
 // Necesita la libreria Leaflet (variable global L) cargada antes de llamar
 // a CasaMariaMapa.crear().
