@@ -7,7 +7,7 @@
     <!--meta viewport para que el navegador cargue la web desde diferentes dispositivos-->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!--descripcion de la pagina web-->
-    <meta name="description" content="Hostal en Alajuela, Costa Rica">
+    <meta name="description" content="Contacto y ubicaci&oacute;n de Casa Mar&iacute;a Airport B&amp;B, Alajuela, Costa Rica">
     <!--palabras clave para el buscador-->
     <meta name="keywords"
         content="Hostal, Hotel, B&B, Alajuela, Costa Rica, Hospedaje, Alojamiento, Casa Mar&iacute;a, Bed and Breakfast, Hostel">
@@ -15,126 +15,178 @@
     <meta name="author" content="Francesc Miquel">
     <!--permite a los motores indexar la pagina-->
     <meta name="robots" content="index, follow">
-    <!--enlace al archivo de estilo en la carpeta /css -->
+    <meta name="theme-color" content="#2e6a4f">
+    <!--hoja de estilo y favicon, comunes a todas las paginas-->
     <link rel="stylesheet" href="../css/style.css">
-    <!--enlace al icono de la ventana del navegador-->
     <link rel="icon" type="image/png" href="../favicon.png">
+    <!--la misma pagina en el otro idioma (espanol / ingles)-->
+    <link rel="alternate" hreflang="es" href="contacto.html">
+    <link rel="alternate" hreflang="en" href="../en/views/contacto.html">
     <!--titulo de la pagina-->
-    <title>Casa Mar&iacute;a Airport B&B</title>
+    <title>Contacto - Casa Mar&iacute;a Airport B&amp;B</title>
 
-
-    <!--libreria Leaflet para mostrar el mapa de OpenStreetMap-->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
-    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <!--libreria Leaflet 1.9.4 para mostrar el mapa de OpenStreetMap; los hash SRI son los mismos que en js/mapa.js-->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
     <!--datos y montaje del mapa, compartidos con la portada-->
     <script src="../js/mapa.js" defer></script>
     <!--script propio que dibuja el mapa y traza la ruta-->
     <script src="../js/contacto.js" defer></script>
-
-
-
-
-
     <!--script comun que mantiene el menu fijo en la parte de arriba-->
     <script src="../js/comun.js" defer></script>
 </head>
 
 <body class="contacto">
+    <!--iconos dibujados a mano, se reutilizan con <use href="#..."> en la pagina-->
+    <svg class="iconos_sprite" aria-hidden="true" focusable="false">
+        <!--WhatsApp: bocadillo con un telefono dentro-->
+        <symbol id="i_whatsapp" viewBox="0 0 24 24">
+            <path d="M3.2 20.8l1.44-4.55A8.5 8.5 0 1 1 9.09 19.99z" />
+            <path fill="currentColor" stroke="none"
+                d="M9.2 8.2c.3-.3.8-.3 1 .1l.8 1.4c.2.3.1.7-.1.9l-.5.5c.5 1.1 1.4 2 2.5 2.5l.5-.5c.3-.3.6-.3.9-.1l1.4.8c.4.2.4.7.1 1l-.7.7c-.6.6-1.6.8-2.4.4-1.9-.9-3.4-2.4-4.3-4.3-.4-.8-.3-2.3.8-3.4z" />
+        </symbol>
+        <symbol id="i_correo" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="M3.5 6l8.5 7 8.5-7" />
+        </symbol>
+        <symbol id="i_lugar" viewBox="0 0 24 24">
+            <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+            <circle cx="12" cy="9.5" r="2.5" />
+        </symbol>
+    </svg>
+
     <header>
         <!-- Menu de navegacion principal nav y lista desordenada -->
-        <nav class="menu_nav_class">
+        <nav class="menu_nav_class" aria-label="Men&uacute; principal">
             <ul class="menu_ul_class">
                 <!-- Enlace al inicio -->
-                <li class="menu_home">
+                <li class="menu_inicio">
                     <a href="../index.html" class="menu_a">
                         <p class="menu_p">Inicio</p>
                     </a>
                 </li>
                 <!-- Enlace a la pagina de galeria -->
                 <li class="menu_galeria">
-                    <a href="./galeria.html" class="menu_a">
+                    <a href="galeria.html" class="menu_a">
                         <p class="menu_p">Galer&iacute;a</p>
                     </a>
                 </li>
-                <!-- Enlace a la pagina de presupuestos -->
-                <li class="menu_presupuestos">
-                    <a href="./presupuesto.html" class="menu_a">
-                        <p class="menu_p">Presupuesto</p>
+                <!-- Enlace a la pagina de precios y contacto -->
+                <li class="menu_precios">
+                    <a href="precios.html" class="menu_a">
+                        <p class="menu_p">Precios</p>
                     </a>
                 </li>
                 <!-- Enlace a la pagina de contacto -->
                 <li class="menu_contacto">
-                    <a href="./contacto.html" class="menu_a">
+                    <a href="contacto.html" class="menu_a" aria-current="page">
                         <p class="menu_p">Contacto</p>
                     </a>
+                </li>
+                <!-- Cambio de idioma: lleva a esta misma pagina en ingles -->
+                <li class="menu_idioma">
+                    <span class="menu_idioma_actual">ES</span>
+                    <span class="menu_idioma_barra" aria-hidden="true">|</span>
+                    <a href="../en/views/contacto.html" class="menu_a" hreflang="en" lang="en"
+                        aria-label="English version">EN</a>
                 </li>
             </ul>
         </nav>
     </header>
 
-    <div>
-        <h1>Contacto</h1>
-    </div>
-    <!--seccion 1 que contiene una tabla-->
-    <section class="section1_class">
-        <!--titulo de la seccion-->
-        <h2>Informaci&oacute;n de contacto</h2>
-        <!--div contiene diferentes divs con la imagen del mapa y varios parrafos informativos-->
-        <div class="contacto_flex_container">
-            <!--la imagen se encuentra dentro de un enlace a bing maps que muestra la ubicacion de la empresa-->
-            <div class="contacto_img_col">
-                <!--contenedor del mapa de OpenStreetMap-->
-                <div id="map" style="height:400px;width:100%;"></div>
-                <!--texto con la distancia y el tiempo de la ruta-->
-                <p id="ruta_info">Calculando la ruta desde su ubicaci&oacute;n&hellip;</p>
+    <main>
+        <!--titulo de la pagina, centrado-->
+        <div class="titulo_pagina">
+            <h1>Contacto</h1>
+            <p class="titulo_pagina_lema">No dude en escribirnos para cualquier consulta o reserva.</p>
+        </div>
+
+        <!--datos de contacto y mapa con la ruta: en el ordenador el mapa va a la izquierda; en el movil los datos van primero-->
+        <section class="pagina">
+            <div class="contacto_rejilla">
+                <div class="contacto_bloque">
+                    <h2>Informaci&oacute;n de contacto</h2>
+                    <div class="contacto_botones">
+                        <a class="boton boton_whatsapp" href="https://wa.me/50687039005?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20Casa%20Mar%C3%ADa%20Airport%20B%26B." target="_blank" rel="noopener">
+                            <svg class="icono_whatsapp" aria-hidden="true" focusable="false"><use href="#i_whatsapp" /></svg>
+                            Escribir por WhatsApp</a>
+                        <a class="boton boton_verde" href="mailto:azulaire@gmail.com">
+                            <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_correo" /></svg>
+                            Enviar un correo</a>
+                    </div>
+                    <ul class="contacto_lista">
+                        <li>
+                            <svg class="icono_whatsapp" aria-hidden="true" focusable="false"><use href="#i_whatsapp" /></svg>
+                            <span><strong>WhatsApp</strong>
+                                <a href="https://wa.me/50687039005?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20Casa%20Mar%C3%ADa%20Airport%20B%26B." target="_blank" rel="noopener">+506 8703 9005</a></span>
+                        </li>
+                        <li>
+                            <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_correo" /></svg>
+                            <span><strong>Correo electr&oacute;nico</strong>
+                                <a href="mailto:azulaire@gmail.com">azulaire@gmail.com</a></span>
+                        </li>
+                        <li>
+                            <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_lugar" /></svg>
+                            <span><strong>Direcci&oacute;n</strong>
+                                Casa Mar&iacute;a Airport B&amp;B se encuentra en Calle La Empacadora, 300 m norte del
+                                Super Santiago, R&iacute;o Segundo, 20109 Alajuela, Costa Rica.</span>
+                        </li>
+                    </ul>
+                    <p class="inicio_enlace_mas">
+                        <a href="https://www.booking.com/hotel/cr/casa-maria-aeropuerto.es.html" target="_blank"
+                            rel="noopener">Ver disponibilidad en Booking</a>
+                    </p>
+                </div>
+                <div class="contacto_mapa_col">
+                    <!--contenedor del mapa de OpenStreetMap-->
+                    <div id="map" class="contacto_mapa" role="region"
+                        aria-label="Mapa con la ubicaci&oacute;n de Casa Mar&iacute;a"></div>
+                    <!--texto con la distancia y el tiempo de la ruta-->
+                    <p id="ruta_info" class="contacto_ruta">Calculando la ruta desde su ubicaci&oacute;n&hellip;</p>
+                </div>
+
             </div>
-            <!--div que contiene los parrafos informativos-->
-            <div class="contacto_info_col">
+        </section>
+    </main>
+
+    <!--seccion footer-->
+    <footer id="footer_id">
+        <!--contenedor principal del footer-->
+        <div class="footer_container">
+            <!--contenedor de las 2 imagenes de redes sociales-->
+            <div class="sociales">
+                <a href="https://www.facebook.com/Casamariabb/">
+                    <img class="social_img_class_00" src="../images/facebooklogo.webp" alt="facebook logo not loaded"
+                        width="256" height="256" loading="lazy">
+                </a>
+                <a
+                    href="https://www.booking.com/hotel/cr/casa-maria-aeropuerto.es.html?aid=818286&label=affnetcj-15734352_pub-2470763_site-9042334_pname-Sovrn+Inc_clkid-ms52d50te603mefq01ydx_cjevent-a17a2cfa8abc11f1829600b70a18b8fc&utm_source=affnetcj&utm_medium=bannerindex&utm_campaign=es&utm_term=index-15734352">
+                    <img class="social_img_class_00" src="../images/bookinglogo.png" alt="booking logo not loaded"
+                        width="96" height="96" loading="lazy">
+                </a>
+            </div>
+            <!--contenedor de la direccion de la empresa-->
+            <div class="direccion">
                 <p>
-                    Casa Mar&iacute;a Airport B&amp;B se encuentra en Calle La Empacadora, 300 m norte del Super Santiago,
-                    R&iacute;o Segundo, 20109 Alajuela, Costa Rica.
+                    Calle La Empacadora 300 norte del SuperSantiago, Río Segundo, 20109 Alajuela, Costa Rica
                 </p>
-                <!--este parrafo contiene un enlace mailto:-->
+            </div>
+            <!--contenedor del aviso legal-->
+            <div class="aviso_legal">
                 <p>
-                    <a href="mailto:azulaire@gmail.com">Env&iacute;enos un correo electr&oacute;nico</a>
-                    azulaire@gmail.com
-                </p>
-                <p>
-                    No dude en escribirnos para cualquier consulta o reserva.
+                    Lea nuestro <a href="aviso_legal.html" target="_blank">Aviso Legal</a>
                 </p>
             </div>
         </div>
-        <!--seccion footer-->
-        <footer id="footer_id">
-            <!--contenedor principal del footer-->
-            <div class="footer_container">
-                <!--contenedor de las 2 imagenes de redes sociales-->
-                <div class="sociales">
-                    <a href="https://www.facebook.com/Casamariabb/">
-                        <img class="social_img_class_00" src="../images/facebooklogo.webp"
-                            alt="facebook logo not loaded" width="256" height="256">
-                    </a>
-                    <a
-                        href="https://www.booking.com/hotel/cr/casa-maria-aeropuerto.es.html?aid=818286&label=affnetcj-15734352_pub-2470763_site-9042334_pname-Sovrn+Inc_clkid-ms52d50te603mefq01ydx_cjevent-a17a2cfa8abc11f1829600b70a18b8fc&utm_source=affnetcj&utm_medium=bannerindex&utm_campaign=es&utm_term=index-15734352">
-                        <img class="social_img_class_00" src="../images/bookinglogo.png" alt="booking logo not loaded"
-                            width="256" height="256">
-                    </a>
-                </div>
-                <!--contenedor de la direccion de la empresa-->
-                <div class="direccion">
-                    <p>
-                        Calle La Empacadora 300 norte del SuperSantiago, Río Segundo, 20109 Alajuela, Costa Rica
-                    </p>
-                </div>
-                <!--contenedor del aviso legal-->
-                <div class="aviso_legal">
-                    <p>
-                        Lea nuestro <a href="./aviso_legal.html" target="_blank">Aviso Legal</a>
-                    </p>
-                </div>
-            </div>
-        </footer>
-    </section>
+    </footer>
+
+    <!--boton flotante de WhatsApp, siempre a mano abajo a la derecha-->
+    <a class="whatsapp_flotante" href="https://wa.me/50687039005?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20Casa%20Mar%C3%ADa%20Airport%20B%26B." target="_blank" rel="noopener"
+        aria-label="Escr&iacute;banos por WhatsApp al +506 8703 9005" title="WhatsApp">
+        <svg class="icono_whatsapp" aria-hidden="true" focusable="false"><use href="#i_whatsapp" /></svg>
+    </a>
 </body>
 
 </html>

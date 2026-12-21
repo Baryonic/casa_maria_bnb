@@ -14,10 +14,13 @@
     <meta name="author" content="Francesc Miquel">
     <!--esta pagina no necesita ser indexada por los buscadores-->
     <meta name="robots" content="noindex, follow">
-    <!--enlace al archivo de estilo en la carpeta /css -->
+    <meta name="theme-color" content="#2e6a4f">
+    <!--hoja de estilo y favicon, comunes a todas las paginas-->
     <link rel="stylesheet" href="../css/style.css">
-    <!--enlace al icono de la ventana del navegador-->
     <link rel="icon" type="image/png" href="../favicon.png">
+    <!--la misma pagina en el otro idioma (espanol / ingles)-->
+    <link rel="alternate" hreflang="es" href="aviso_legal.html">
+    <link rel="alternate" hreflang="en" href="../en/views/aviso_legal.html">
     <!--titulo de la pagina-->
     <title>Aviso Legal - Casa Mar&iacute;a Airport B&B</title>
     <!--script comun que mantiene el menu fijo en la parte de arriba-->
@@ -25,50 +28,78 @@
 </head>
 
 <body class="legal">
+    <!--iconos dibujados a mano, se reutilizan con <use href="#..."> en la pagina-->
+    <svg class="iconos_sprite" aria-hidden="true" focusable="false">
+        <!--WhatsApp: bocadillo con un telefono dentro-->
+        <symbol id="i_whatsapp" viewBox="0 0 24 24">
+            <path d="M3.2 20.8l1.44-4.55A8.5 8.5 0 1 1 9.09 19.99z" />
+            <path fill="currentColor" stroke="none"
+                d="M9.2 8.2c.3-.3.8-.3 1 .1l.8 1.4c.2.3.1.7-.1.9l-.5.5c.5 1.1 1.4 2 2.5 2.5l.5-.5c.3-.3.6-.3.9-.1l1.4.8c.4.2.4.7.1 1l-.7.7c-.6.6-1.6.8-2.4.4-1.9-.9-3.4-2.4-4.3-4.3-.4-.8-.3-2.3.8-3.4z" />
+        </symbol>
+        <symbol id="i_correo" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="M3.5 6l8.5 7 8.5-7" />
+        </symbol>
+        <symbol id="i_lugar" viewBox="0 0 24 24">
+            <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+            <circle cx="12" cy="9.5" r="2.5" />
+        </symbol>
+    </svg>
+
     <header>
         <!-- Menu de navegacion principal nav y lista desordenada -->
-        <nav class="menu_nav_class">
+        <nav class="menu_nav_class" aria-label="Men&uacute; principal">
             <ul class="menu_ul_class">
                 <!-- Enlace al inicio -->
-                <li class="menu_home">
+                <li class="menu_inicio">
                     <a href="../index.html" class="menu_a">
                         <p class="menu_p">Inicio</p>
                     </a>
                 </li>
                 <!-- Enlace a la pagina de galeria -->
                 <li class="menu_galeria">
-                    <a href="./galeria.html" class="menu_a">
+                    <a href="galeria.html" class="menu_a">
                         <p class="menu_p">Galer&iacute;a</p>
                     </a>
                 </li>
-                <!-- Enlace a la pagina de presupuestos -->
-                <li class="menu_presupuestos">
-                    <a href="./presupuesto.html" class="menu_a">
-                        <p class="menu_p">Presupuesto</p>
+                <!-- Enlace a la pagina de precios y contacto -->
+                <li class="menu_precios">
+                    <a href="precios.html" class="menu_a">
+                        <p class="menu_p">Precios</p>
                     </a>
                 </li>
                 <!-- Enlace a la pagina de contacto -->
                 <li class="menu_contacto">
-                    <a href="./contacto.html" class="menu_a">
+                    <a href="contacto.html" class="menu_a">
                         <p class="menu_p">Contacto</p>
                     </a>
+                </li>
+                <!-- Cambio de idioma: lleva a esta misma pagina en ingles -->
+                <li class="menu_idioma">
+                    <span class="menu_idioma_actual">ES</span>
+                    <span class="menu_idioma_barra" aria-hidden="true">|</span>
+                    <a href="../en/views/aviso_legal.html" class="menu_a" hreflang="en" lang="en"
+                        aria-label="English version">EN</a>
                 </li>
             </ul>
         </nav>
     </header>
 
-    <div>
+    <main>
+    <!--titulo de la pagina, centrado-->
+    <div class="titulo_pagina">
         <h1>Aviso Legal</h1>
     </div>
 
-    <!--seccion con el texto del aviso legal-->
-    <section id="aviso_legal_seccion">
+    <!--seccion con el texto del aviso legal, en una columna centrada de lectura comoda-->
+    <section id="aviso_legal_seccion" class="pagina pagina_texto">
 
         <h2>1. Titular del sitio web</h2>
         <p>
             El presente sitio web es propiedad de Casa María Airport B&amp;B, con domicilio en Calle La Empacadora,
             300 metros norte del Super Santiago, Río Segundo, 20109 Alajuela, Costa Rica.
             Correo electrónico de contacto: <a href="mailto:azulaire@gmail.com">azulaire@gmail.com</a>.
+            WhatsApp: <a href="https://wa.me/50687039005?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20Casa%20Mar%C3%ADa%20Airport%20B%26B." target="_blank" rel="noopener">+506 8703 9005</a>.
         </p>
 
         <h2>2. Aceptación de las condiciones</h2>
@@ -143,8 +174,9 @@
             cualquier otro fuero.
         </p>
 
-        <p class="aviso_legal_fecha">Última actualización: 1 de agosto de 2026.</p>
+        <p class="aviso_legal_fecha">Última actualización: 21 de diciembre de 2026.</p>
     </section>
+    </main>
 
     <!--seccion footer-->
     <footer id="footer_id">
@@ -154,12 +186,12 @@
             <div class="sociales">
                 <a href="https://www.facebook.com/Casamariabb/">
                     <img class="social_img_class_00" src="../images/facebooklogo.webp" alt="facebook logo not loaded"
-                        width="256" height="256">
+                        width="256" height="256" loading="lazy">
                 </a>
                 <a
                     href="https://www.booking.com/hotel/cr/casa-maria-aeropuerto.es.html?aid=818286&label=affnetcj-15734352_pub-2470763_site-9042334_pname-Sovrn+Inc_clkid-ms52d50te603mefq01ydx_cjevent-a17a2cfa8abc11f1829600b70a18b8fc&utm_source=affnetcj&utm_medium=bannerindex&utm_campaign=es&utm_term=index-15734352">
                     <img class="social_img_class_00" src="../images/bookinglogo.png" alt="booking logo not loaded"
-                        width="256" height="256">
+                        width="96" height="96" loading="lazy">
                 </a>
             </div>
             <!--contenedor de la direccion de la empresa-->
@@ -171,11 +203,17 @@
             <!--contenedor del aviso legal-->
             <div class="aviso_legal">
                 <p>
-                    Lea nuestro <a href="./aviso_legal.html" target="_blank">Aviso Legal</a>
+                    Lea nuestro <a href="aviso_legal.html" target="_blank">Aviso Legal</a>
                 </p>
             </div>
         </div>
     </footer>
+
+    <!--boton flotante de WhatsApp, siempre a mano abajo a la derecha-->
+    <a class="whatsapp_flotante" href="https://wa.me/50687039005?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20Casa%20Mar%C3%ADa%20Airport%20B%26B." target="_blank" rel="noopener"
+        aria-label="Escr&iacute;banos por WhatsApp al +506 8703 9005" title="WhatsApp">
+        <svg class="icono_whatsapp" aria-hidden="true" focusable="false"><use href="#i_whatsapp" /></svg>
+    </a>
 </body>
 
 </html>
