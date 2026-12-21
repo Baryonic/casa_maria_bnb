@@ -292,7 +292,6 @@ h1, h2, h3 {margin-left: 1em;}
    ------------------------------------------------------------------ */
 
 #presentacion,
-#noticias,
 .titulo_pagina,
 #presupuesto_seccion {
     max-width: 1100px;
@@ -303,8 +302,6 @@ h1, h2, h3 {margin-left: 1em;}
 /* el bloque ya deja su propio margen, el texto no necesita la sangria general */
 #presentacion h1,
 #presentacion p,
-#noticias h2,
-#noticias p,
 .titulo_pagina h1,
 #presupuesto_seccion p {
     margin-left: 0;
@@ -405,10 +402,9 @@ button:focus-visible,
     cursor: zoom-in;
 }
 
-/* botones de anterior / siguiente, compartidos por el hero, el visor y las noticias */
+/* botones de anterior / siguiente, compartidos por el hero y el visor */
 .hero_btn,
-.visor_btn,
-.noticias_btn {
+.visor_btn {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -426,14 +422,12 @@ button:focus-visible,
 }
 
 .hero_btn:hover,
-.visor_btn:hover,
-.noticias_btn:hover {
+.visor_btn:hover {
     background: #fff;
 }
 
 .hero_btn:disabled,
-.visor_btn:disabled,
-.noticias_btn:disabled {
+.visor_btn:disabled {
     opacity: .3;
     cursor: default;
 }
@@ -673,99 +667,6 @@ button:focus-visible,
 
 
 /* ------------------------------------------------------------------
-   NOTICIAS: una noticia por pantalla, se pasa con las flechas
-   ------------------------------------------------------------------ */
-
-/* el ancho y el centrado los pone ya la seccion #noticias */
-.noticias_visor {
-    margin: 0 auto;
-}
-
-.noticias_ayuda {
-    color: var(--color_suave);
-}
-
-/* las flechas se colocan sobre los lados de la noticia */
-.noticias_marco {
-    position: relative;
-}
-
-/* misma idea que el hero: una pista horizontal con anclaje por lamina */
-.noticias_pista {
-    display: flex;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-}
-
-.noticias_pista::-webkit-scrollbar {
-    display: none;
-}
-
-/* todas las noticias miden lo mismo, asi la caja no da saltos al pasarlas */
-.noticia {
-    flex: 0 0 100%;
-    scroll-snap-align: center;
-    scroll-snap-stop: always;
-    padding: 1.75rem 4rem;
-    background: #fff;
-    border: 1px solid var(--color_borde);
-    border-radius: 12px;
-    box-shadow: var(--sombra);
-}
-
-/* dentro de la tarjeta el texto no lleva la sangria general de la pagina */
-.noticia h3,
-.noticia p {
-    margin-left: 0;
-}
-
-.noticia_titulo {
-    margin: 0;
-    font-size: clamp(1.1rem, 2.5vw, 1.45rem);
-}
-
-.noticia_fecha {
-    margin: .15rem 0 1rem;
-    color: var(--color_suave);
-    font-size: .9rem;
-}
-
-.noticia_resumen {
-    margin: 0;
-    font-weight: 600;
-}
-
-.noticia_contenido {
-    margin: .75rem 0 0;
-}
-
-/* el fondo de la tarjeta tambien es blanco, un borde marca donde esta el boton */
-.noticias_btn {
-    border: 1px solid var(--color_borde);
-    box-shadow: var(--sombra);
-}
-
-.noticias_btn_prev {
-    left: .5rem;
-}
-
-.noticias_btn_next {
-    right: .5rem;
-}
-
-.noticias_contador {
-    margin: .75rem 0 0;
-    text-align: center;
-    color: var(--color_suave);
-    font-size: .9rem;
-}
-
-
-/* ------------------------------------------------------------------
    Pantallas pequeñas
    ------------------------------------------------------------------ */
 
@@ -776,15 +677,9 @@ button:focus-visible,
     }
 
     .hero_btn,
-    .visor_btn,
-    .noticias_btn {
+    .visor_btn {
         width: 38px;
         height: 38px;
-    }
-
-    /* la noticia deja sitio a las flechas sin que tapen el texto */
-    .noticia {
-        padding: 1.25rem 3rem;
     }
 
     /* en el movil la caja grande y sus cajitas aprietan los margenes */
@@ -801,19 +696,10 @@ button:focus-visible,
     }
 
     #presentacion,
-    #noticias,
     .titulo_pagina,
     #presupuesto_seccion {
         margin: 1.5rem auto;
         padding: 0 .75rem;
-    }
-
-    .noticias_btn_prev {
-        left: .15rem;
-    }
-
-    .noticias_btn_next {
-        right: .15rem;
     }
 
     .hero_btn_prev,
@@ -851,7 +737,6 @@ button:focus-visible,
     .hero_punto,
     .hero_btn,
     .visor_btn,
-    .noticias_btn,
     .menu_nav_class {
         transition: none;
     }
@@ -860,4 +745,13 @@ button:focus-visible,
     .mosaico_pieza:focus-visible img {
         transform: none;
     }
+}
+
+/* aviso de version beta en la pagina de presupuesto */
+.aviso_beta {
+    margin: 1rem 0 0;
+    padding: .75rem 1rem;
+    background: #fff8e1;
+    border: 1px solid #f0c36d;
+    border-radius: 8px;
 }
