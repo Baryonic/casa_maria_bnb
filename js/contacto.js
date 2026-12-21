@@ -13,7 +13,7 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 }).addTo(mapa);
 
 // marcador del alojamiento
-L.marker(CASA_MARIA).addTo(mapa).bindPopup('Casa María B&amp;B').openPopup();
+L.marker(CASA_MARIA).addTo(mapa).bindPopup('Casa María Airport B&amp;B').openPopup();
 
 // parrafo donde se muestra la distancia y el tiempo de la ruta
 const info = document.getElementById('ruta_info');

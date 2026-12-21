@@ -94,7 +94,7 @@
 
             const imagen = document.createElement('img');
             imagen.dataset.src = ruta;
-            imagen.alt = 'Casa María B&B, fotografía ' + (i + 1) + ' de ' + fotos.length;
+            imagen.alt = 'Casa María Airport B&B, fotografía ' + (i + 1) + ' de ' + fotos.length;
             lamina.appendChild(imagen);
 
             visorPista.appendChild(lamina);
@@ -277,7 +277,7 @@
 
             const imagen = document.createElement('img');
             imagen.src = ruta;
-            imagen.alt = 'Casa María B&B, fotografía ' + numero;
+            imagen.alt = 'Casa María Airport B&B, fotografía ' + numero;
             // carga diferida nativa: el navegador solo pide la foto al acercarse a la pantalla
             imagen.loading = 'lazy';
             imagen.decoding = 'async';
