@@ -2274,3 +2274,22 @@ button:focus-visible,
         font-size: 1.1rem;
     }
 }
+
+/* coliving: datos concretos bajo la frase de la propietaria */
+.coliving_datos {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+/* anfitriona: sus palabras y su firma */
+.anfitriona_cita {
+    margin: 0 0 .5rem;
+    font-style: italic;
+}
+.anfitriona_firma {
+    margin: 0;
+    font-weight: 700;
+    color: var(--color_acento);
+}
