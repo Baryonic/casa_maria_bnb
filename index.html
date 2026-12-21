@@ -85,6 +85,15 @@
             <path d="M5.5 10v10h13V10" />
             <path d="M12 20v-4c0-2.5 2-4.5 4.5-4.5 0 2.5-2 4.5-4.5 4.5" />
         </symbol>
+        <!--cama (habitacion sin foto) y reloj (horario de entrada)-->
+        <symbol id="i_cama" viewBox="0 0 24 24">
+            <path d="M3 6v13M3 15h18v4M21 15v-2.5A2.5 2.5 0 0 0 18.5 10H11v5" />
+            <circle cx="7" cy="12" r="1.8" />
+        </symbol>
+        <symbol id="i_reloj" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3.5 2" />
+        </symbol>
     </svg>
     <!--iconos dibujados a mano, se reutilizan con <use href="#..."> en la pagina-->
     <svg class="iconos_sprite" aria-hidden="true" focusable="false">
@@ -107,6 +116,13 @@
     <header>
         <!-- Menu de navegacion principal nav y lista desordenada -->
         <nav class="menu_nav_class" aria-label="Men&uacute; principal">
+            <!--logo de Casa Maria (enviado por la propietaria): lleva a la portada de este idioma-->
+            <a class="menu_logo" href="index.html">
+                <picture>
+                    <source type="image/webp" srcset="images/logo_casamaria-96.webp">
+                    <img src="images/logo_casamaria-96.png" width="413" height="96" alt="Casa Mar&iacute;a Airport B&amp;B">
+                </picture>
+            </a>
             <ul class="menu_ul_class">
                 <!-- Enlace al inicio -->
                 <li class="menu_inicio">
@@ -178,7 +194,7 @@
                 </li>
                 <li class="insignia">
                     <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_traslado" /></svg>
-                    <span>Traslado al aeropuerto (con costo)</span>
+                    <span>Llevada al aeropuerto ($12)</span>
                 </li>
                 <li class="insignia">
                     <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_parqueo" /></svg>
@@ -205,7 +221,7 @@
                 </li>
                 <li>
                     <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_desayuno" /></svg>
-                    <span>Desayuno a pedido</span>
+                    <span>Desayuno: $11 por persona, de 7 a 9&nbsp;am</span>
                 </li>
                 <li>
                     <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_jardin" /></svg>
@@ -233,7 +249,7 @@
                             <li>Aire acondicionado</li>
                             <li>WiFi gratis</li>
                             <li>Habitaciones sin humo</li>
-                            <li>Traslado aeropuerto</li>
+                            <li>Llevada al aeropuerto ($12)</li>
                             <li>Ducha</li>
                             <li>Parking privado</li>
                             <li>Parking en un garaje</li>
@@ -315,14 +331,14 @@
                     <div class="comodidades_div">
                         <h4>Servicios</h4>
                         <ul>
-                            <li>Servicio de traslado <span class="pago">De pago</span></li>
+                            <li>Servicio de llevada al aeropuerto <span class="pago">$12 por viaje</span></li>
                             <li>Servicio de entrega de comestibles <span class="pago">De pago</span></li>
                             <li>Servicio de limpieza diario</li>
                             <li>Registro de entrada / salida privado</li>
                             <li>Guardaequipaje</li>
                             <li>Alquiler de coches</li>
                             <li>Registro de entrada y salida exprés</li>
-                            <li>Traslado aeropuerto <span class="pago">De pago</span></li>
+                            <li>Llevada al aeropuerto <span class="pago">$12 por viaje</span></li>
                         </ul>
                     </div>
 
@@ -431,6 +447,72 @@
                 </li>
             </ul>
             <p class="inicio_enlace_mas"><a href="views/galeria.html">Ver galer&iacute;a completa</a></p>
+        </section>
+
+        <!--4b. HABITACIONES: las tres habitaciones con su precio "desde", enlazan a la pagina de precios.
+            Datos de la propietaria (documento "fotos y tarifas", 2026-12-21). Si cambia un precio, cambiarlo
+            tambien en views/precios.html y en la version en ingles.-->
+        <section class="inicio_bloque" id="habitaciones" aria-labelledby="habitaciones_titulo">
+            <h2 id="habitaciones_titulo" class="inicio_titulo">Nuestras habitaciones</h2>
+            <ul class="habitaciones_tira">
+                <li>
+                    <a href="views/precios.html#habitaciones">
+                        <!--foto asignada por Fear, pendiente de confirmar-->
+                        <picture class="habitaciones_tira_foto">
+                            <source type="image/webp"
+                                srcset="images/habitacion_doble_terraza-640.webp 640w, images/habitacion_doble_terraza.webp 1430w"
+                                sizes="(min-width: 700px) 340px, 150px">
+                            <img src="images/habitacion_doble_terraza.jpg" width="1430" height="953" loading="lazy"
+                                decoding="async" alt="">
+                        </picture>
+                        <div class="habitaciones_tira_texto">
+                            <h3>Habitaci&oacute;n doble con terraza</h3>
+                            <span class="habitaciones_desde">desde $75 por noche</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="views/precios.html#habitaciones">
+                        <!--foto asignada por Fear, pendiente de confirmar-->
+                        <picture class="habitaciones_tira_foto">
+                            <source type="image/webp"
+                                srcset="images/habitacion_triple_confort-640.webp 640w, images/habitacion_triple_confort.webp 1430w"
+                                sizes="(min-width: 700px) 340px, 150px">
+                            <img src="images/habitacion_triple_confort.jpg" width="1430" height="953" loading="lazy"
+                                decoding="async" alt="">
+                        </picture>
+                        <div class="habitaciones_tira_texto">
+                            <h3>Habitaci&oacute;n triple confort</h3>
+                            <span class="habitaciones_desde">desde $75 por noche</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="views/precios.html#habitaciones">
+                        <!--sin foto todavia: dibujo neutro-->
+                        <div class="habitacion_sin_foto">
+                            <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_cama" /></svg>
+                            <span>Foto pr&oacute;ximamente</span>
+                        </div>
+                        <div class="habitaciones_tira_texto">
+                            <h3>Habitaci&oacute;n peque&ntilde;a</h3>
+                            <span class="habitaciones_desde">desde $70 por noche</span>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+            <!--horario de entrada y del desayuno (datos de la propietaria)-->
+            <ul class="datos_estancia" aria-label="Horarios">
+                <li>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_reloj" /></svg>
+                    <span><strong>Entrada (check-in):</strong> de 3&nbsp;pm a 10&nbsp;pm</span>
+                </li>
+                <li>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_desayuno" /></svg>
+                    <span><strong>Desayuno:</strong> de 7 a 9&nbsp;am, $11 por persona (no incluido)</span>
+                </li>
+            </ul>
+            <p class="inicio_enlace_mas"><a href="views/precios.html">Ver habitaciones y precios</a></p>
         </section>
 
         <!--5. BIENVENIDA: presentacion breve del alojamiento-->
@@ -608,6 +690,14 @@
     <footer id="footer_id">
         <!--contenedor principal del footer-->
         <div class="footer_container">
+            <!--logo de Casa Maria, tambien lleva a la portada-->
+            <a class="pie_logo" href="index.html">
+                <picture>
+                    <source type="image/webp" srcset="images/logo_casamaria-128.webp">
+                    <img src="images/logo_casamaria-128.png" width="551" height="128" loading="lazy"
+                        alt="Casa Mar&iacute;a Airport B&amp;B">
+                </picture>
+            </a>
             <!--contenedor de las 2 imagenes de redes sociales-->
             <div class="sociales">
                 <a href="https://www.facebook.com/Casamariabb/">
