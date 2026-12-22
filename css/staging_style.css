@@ -2,46 +2,44 @@
    Casa María B&B - tercer estilo: "staging-style"
    ==================================================================
    Es "counter smells" tal cual (css/counter_smells.css vale para los dos) y aqui
-   solo va lo que cambia: el boton del hero de la galeria es de cristal liquido.
+   solo va lo que cambia: en el hero de la galeria, el boton, las flechas y los
+   puntos son de cristal liquido.
 
-   La refraccion la dibuja js/vidrio.js en un <canvas> dentro del boton; aqui va lo
-   que se ve ENCIMA del cristal (borde, brillo), igual que en el panel de Universe.
+   La refraccion la dibuja js/vidrio.js: mete en cada boton un <span class="vidrio">
+   con un <canvas>. Aqui va su tamaño y lo que se ve ENCIMA del cristal (borde,
+   brillo), igual que en el panel de Universe.
    Solo lo cargan las dos paginas de galeria (es / en). */
 
-/* sin el estilo puesto, el lienzo no se ve ni ocupa */
-.vidrio_lienzo {
+/* con los otros estilos, el cristal no se ve ni ocupa */
+.vidrio {
     display: none;
 }
 
 html[data-estilo="staging-style"] {
 
-    & .hero_overlay .cta {
-        position: relative;
-        isolation: isolate;
-        border-radius: 7px;
-        background: none;
-        color: #fff;
-        text-shadow: 0 1px 2px rgba(0, 0, 0, .85), 0 0 6px rgba(0, 0, 0, .6), 0 0 14px rgba(0, 0, 0, .7);
-        box-shadow: 0 22px 60px rgba(0, 0, 0, .5);
-    }
+    /* --- la pieza de cristal ------------------------------------------ */
 
-    & .vidrio_lienzo {
+    & .vidrio {
         display: block;
         position: absolute;
         inset: 0;
         z-index: -1;
-        width: 100%;
-        height: 100%;
-        border-radius: inherit;
+        border-radius: 7px;
         pointer-events: none;
     }
 
-    /* encima del cristal: borde, brillo del canto (--vidrio_brillo, lo calcula el js) y reflejo suave */
-    & .hero_overlay .cta::after {
+    & .vidrio canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+    }
+
+    /* encima: borde, brillo del canto (--vidrio_brillo, lo calcula el js) y reflejo suave */
+    & .vidrio::after {
         content: "";
         position: absolute;
         inset: 0;
-        z-index: -1;
         border: 1px solid rgba(255, 255, 255, .14);
         border-radius: inherit;
         background-image: var(--vidrio_brillo, none), linear-gradient(160deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, 0) 40%);
@@ -49,16 +47,71 @@ html[data-estilo="staging-style"] {
         background-repeat: no-repeat;
         box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05);
         transition: background-color .2s;
-        pointer-events: none;
     }
 
-    & .hero_overlay .cta:hover::after {
+    & :is(.cta, .hero_btn, .hero_punto):hover:not(:disabled) .vidrio::after {
         background-color: rgba(255, 255, 255, .14);
     }
 
     /* sin WebGL: cristal esmerilado con css */
-    & .hero_overlay .cta.vidrio_css {
+    & .vidrio_css .vidrio {
         -webkit-backdrop-filter: blur(14px) saturate(1.5);
         backdrop-filter: blur(14px) saturate(1.5);
+    }
+
+    & .vidrio_css .vidrio canvas {
+        display: none;
+    }
+
+    /* --- boton "Ver Galeria" y flechas -------------------------------- */
+
+    & .hero_overlay .cta,
+    & .hero_btn {
+        isolation: isolate;
+        border-radius: 7px;
+        background: none;
+        color: #fff;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, .85), 0 0 6px rgba(0, 0, 0, .6), 0 0 14px rgba(0, 0, 0, .7);
+    }
+
+    & .hero_overlay .cta {
+        position: relative;
+        box-shadow: 0 22px 60px rgba(0, 0, 0, .5);
+    }
+
+    & .hero_btn {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+    }
+
+    /* --- puntos: cuentas de cristal, la de la foto actual mas larga y clara --- */
+
+    & .hero_punto {
+        isolation: isolate;
+    }
+
+    & .hero_punto::before {
+        content: none;
+    }
+
+    & .hero_punto .vidrio {
+        inset: 17px;
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, .4), 0 0 6px rgba(0, 0, 0, .45);
+    }
+
+    /* un velo blanco: sin el, los puntos se pierden en las fotos oscuras */
+    & .hero_punto .vidrio::after {
+        background-color: rgba(255, 255, 255, .38);
+    }
+
+    & .hero_punto:hover .vidrio::after {
+        background-color: rgba(255, 255, 255, .6);
+    }
+
+    & .hero_punto.activo .vidrio {
+        inset: 17px 9px;
+    }
+
+    & .hero_punto.activo .vidrio::after {
+        background-color: rgba(255, 255, 255, .85);
     }
 }
