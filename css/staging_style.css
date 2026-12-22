@@ -1,0 +1,64 @@
+/* ==================================================================
+   Casa María B&B - tercer estilo: "staging-style"
+   ==================================================================
+   Es "counter smells" tal cual (css/counter_smells.css vale para los dos) y aqui
+   solo va lo que cambia: el boton del hero de la galeria es de cristal liquido.
+
+   La refraccion la dibuja js/vidrio.js en un <canvas> dentro del boton; aqui va lo
+   que se ve ENCIMA del cristal (borde, brillo), igual que en el panel de Universe.
+   Solo lo cargan las dos paginas de galeria (es / en). */
+
+/* sin el estilo puesto, el lienzo no se ve ni ocupa */
+.vidrio_lienzo {
+    display: none;
+}
+
+html[data-estilo="staging-style"] {
+
+    & .hero_overlay .cta {
+        position: relative;
+        isolation: isolate;
+        border-radius: 7px;
+        background: none;
+        color: #fff;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, .85), 0 0 6px rgba(0, 0, 0, .6), 0 0 14px rgba(0, 0, 0, .7);
+        box-shadow: 0 22px 60px rgba(0, 0, 0, .5);
+    }
+
+    & .vidrio_lienzo {
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        pointer-events: none;
+    }
+
+    /* encima del cristal: borde, brillo del canto (--vidrio_brillo, lo calcula el js) y reflejo suave */
+    & .hero_overlay .cta::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border: 1px solid rgba(255, 255, 255, .14);
+        border-radius: inherit;
+        background-image: var(--vidrio_brillo, none), linear-gradient(160deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, 0) 40%);
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05);
+        transition: background-color .2s;
+        pointer-events: none;
+    }
+
+    & .hero_overlay .cta:hover::after {
+        background-color: rgba(255, 255, 255, .14);
+    }
+
+    /* sin WebGL: cristal esmerilado con css */
+    & .hero_overlay .cta.vidrio_css {
+        -webkit-backdrop-filter: blur(14px) saturate(1.5);
+        backdrop-filter: blur(14px) saturate(1.5);
+    }
+}

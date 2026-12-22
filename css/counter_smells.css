@@ -13,7 +13,8 @@
    fonts/, el visitante no se conecta a Google.
 
    Se carga despues de style.css y todo cuelga de html[data-estilo="counter-smells"]
-   (lo pone js/estilos.js): no afecta al otro estilo.
+   (lo pone js/estilos.js): no afecta a "soft-green". "staging-style" parte de esta
+   misma hoja y solo cambia el boton de la galeria (css/staging_style.css).
 
    Contrastes WCAG calculados (minimo 4.5:1):
    texto/blanco 16.3:1,
@@ -39,7 +40,7 @@
     font-display: swap;
 }
 
-html[data-estilo="counter-smells"] {
+html:is([data-estilo="counter-smells"], [data-estilo="staging-style"]) {
     --color_fondo: #ffffff;
     --color_texto: #2a1d17;         /* madera oscura */
     --color_suave: #5f514a;
@@ -998,7 +999,7 @@ html[data-estilo="counter-smells"] {
    ------------------------------------------------------------------ */
 
 @media (max-width: 900px) {
-    html[data-estilo="counter-smells"] {
+    html:is([data-estilo="counter-smells"], [data-estilo="staging-style"]) {
         & #servicios,
         & #presentacion,
         & .inicio_coliving,
@@ -1035,7 +1036,7 @@ html[data-estilo="counter-smells"] {
 }
 
 @media (max-width: 700px) {
-    html[data-estilo="counter-smells"] {
+    html:is([data-estilo="counter-smells"], [data-estilo="staging-style"]) {
         --lado: 1.1rem;
 
         /* el menu va en dos lineas: logo arriba, enlaces debajo */
@@ -1212,7 +1213,7 @@ html[data-estilo="counter-smells"] {
 
 /* la tabla en el movil es una lista: servicio, y debajo su precio */
 @media (max-width: 560px) {
-    html[data-estilo="counter-smells"] {
+    html:is([data-estilo="counter-smells"], [data-estilo="staging-style"]) {
         & .tabla_precios caption {
             padding: 0 0 .5rem;
             background: none;
