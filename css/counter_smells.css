@@ -1,0 +1,1210 @@
+/* ==================================================================
+   Casa María B&B - segundo estilo: "counter smells"
+   ==================================================================
+   Evita las señales que delatan una web hecha con IA (informe 2026-12-22):
+   tarjetas redondeadas iguales, iconos dentro de circulos, bordes de color en un
+   lado, la misma sombra en todo, todo centrado, degradados, letra por defecto,
+   botones pildora, flechas en los enlaces. Y evita tambien el "arreglo" de moda,
+   que ya es otra señal: fondo crema + letra serif + terracota.
+
+   En su lugar, cosas de la casa: el verde y los rojos y amarillos de los cuadros
+   de heliconias, paredes blancas y madera oscura. Letra Sansita (titulos, aire de
+   rotulo pintado) y Asap (texto), las dos de Omnibus-Type, Buenos Aires; van en
+   fonts/, el visitante no se conecta a Google.
+
+   Se carga despues de style.css y todo cuelga de html[data-estilo="counter-smells"]
+   (lo pone js/estilos.js): no afecta al otro estilo.
+
+   Contrastes WCAG calculados (minimo 4.5:1):
+   texto/blanco 16.3:1,
+   suave/blanco 7.6:1,
+   suave/gris 6.5:1,
+   rojo/blanco 7.3:1,
+   rojo oscuro/blanco 10.5:1,
+   blanco/verde 7.6:1,
+   amarillo claro/verde 5.9:1,
+   texto/amarillo 9.5:1 */
+
+@font-face {
+    font-family: "Asap";
+    src: url("../fonts/asap-latin.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Sansita";
+    src: url("../fonts/sansita-latin.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+}
+
+html[data-estilo="counter-smells"] {
+    --color_fondo: #ffffff;
+    --color_texto: #2a1d17;         /* madera oscura */
+    --color_suave: #5f514a;
+    --color_acento: #a81f2b;        /* rojo heliconia: enlaces y botones */
+    --color_acento_oscuro: #7d141e;
+    --color_salvia: #006048;
+    --color_salvia_claro: #eceeed;
+    --color_borde: #cfc8c4;
+    --color_pie: #ffffff;
+    --color_beta_fondo: #fff3cf;
+    --color_beta_borde: #f2b530;
+    --color_cebra: #ffffff;
+    --sombra: none;
+
+    --verde: #006048;               /* verde de los cuadros */
+    --amarillo: #f6bd3a;            /* amarillo ave del paraiso */
+    --radio: 5px;                   /* un solo radio en toda la web */
+    --lado: max(1.5rem, calc((100% - 1160px) / 2));
+    --titulo: "Sansita", "Trebuchet MS", sans-serif;
+
+    /* --- base ------------------------------------------------------- */
+
+    & body {
+        font-family: "Asap", "Segoe UI", Roboto, Arial, sans-serif;
+        line-height: 1.55;
+    }
+
+    & h1,
+    & h2 {
+        font-family: var(--titulo);
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: 0;
+        text-wrap: balance;
+    }
+
+    & .boton,
+    & .alrededores_reserva a {
+        border-radius: var(--radio);
+    }
+
+    & .inicio_enlace_mas {
+        text-align: left;
+    }
+
+    & .inicio_enlace_mas a {
+        padding: 0;
+    }
+
+    & .inicio_enlace_mas a::after {
+        content: none;
+    }
+
+    & .estilos_flotante {
+        border-radius: var(--radio);
+        box-shadow: none;
+    }
+
+    & .whatsapp_flotante {
+        box-shadow: none;
+    }
+
+    /* --- menu -------------------------------------------------------- */
+
+    & .menu_nav_class {
+        padding-inline: var(--lado);
+        border-bottom: 0;
+    }
+
+    & header.menu_desplazado .menu_nav_class {
+        border-bottom: 1px solid var(--color_borde);
+    }
+
+    & .menu_p {
+        font-weight: 500;
+        letter-spacing: 0;
+    }
+
+    & .menu_a[aria-current="page"] .menu_p {
+        color: var(--color_texto);
+        box-shadow: inset 0 -3px 0 var(--color_acento);
+    }
+
+    /* --- 1. portada: el nombre sobre verde, la foto entera al lado ---- */
+
+    & .inicio_hero {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        align-items: stretch;
+        min-height: 0;
+        background: var(--verde);
+    }
+
+    & .inicio_hero::after {
+        content: none;
+    }
+
+    & .inicio_hero picture {
+        position: static;
+        grid-column: 2;
+        grid-row: 1;
+        height: auto;
+    }
+
+    & .inicio_hero_img {
+        position: static;
+        height: 100%;
+        max-height: 640px;
+        min-height: 440px;
+    }
+
+    & .inicio_hero_texto {
+        grid-column: 1;
+        grid-row: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        width: auto;
+        max-width: none;
+        margin: 0;
+        padding: 3rem 2rem 2.75rem max(1.5rem, calc((100vw - 1160px) / 2));
+        text-align: left;
+    }
+
+    & .inicio_hero h1 {
+        font-size: clamp(2.7rem, 5.4vw, 4.6rem);
+        line-height: .98;
+        text-shadow: none;
+    }
+
+    & .inicio_hero_lema {
+        margin: 1.1rem 0 2rem;
+        max-width: 24rem;
+        font-size: 1.2rem;
+        line-height: 1.4;
+        text-shadow: none;
+    }
+
+    /* un solo boton de verdad; correo y WhatsApp son enlaces con su icono */
+    & .inicio_hero_botones {
+        justify-content: flex-start;
+        gap: .25rem 1.75rem;
+    }
+
+    & .inicio_hero_botones .boton {
+        flex: none;
+    }
+
+    & .inicio_hero_botones .boton_claro {
+        flex: 0 0 auto;
+        margin: 0 40% .5rem 0;
+        background: var(--amarillo);
+        border-color: var(--amarillo);
+        color: var(--color_texto);
+    }
+
+    & .inicio_hero_botones .boton_claro:hover {
+        background: #fff;
+        border-color: #fff;
+    }
+
+    & .inicio_hero_botones .boton_verde,
+    & .inicio_hero_botones .boton_whatsapp {
+        padding: .5rem 0;
+        border: 0;
+        background: none;
+        color: #fff;
+        font-weight: 500;
+        text-decoration: underline;
+        text-underline-offset: .25em;
+    }
+
+    & .inicio_hero_botones .boton_verde:hover,
+    & .inicio_hero_botones .boton_whatsapp:hover {
+        color: #ffe09a;
+    }
+
+    & .inicio_hero a:focus-visible,
+    & #anfitriona a:focus-visible {
+        outline-color: var(--amarillo);
+    }
+
+    /* --- 2. lo del aeropuerto: tres frases, sin iconos ---------------- */
+
+    & .inicio_aeropuerto {
+        background: var(--amarillo);
+        border-bottom: 0;
+    }
+
+    & .insignias {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .25rem 3rem;
+        max-width: none;
+        padding: .9rem var(--lado);
+    }
+
+    & .insignia .icono {
+        display: none;
+    }
+
+    /* --- bloques: titulo a la izquierda ------------------------------- */
+
+    & .inicio_bloque {
+        max-width: none;
+        margin: 0;
+        padding: 4.5rem var(--lado);
+    }
+
+    & .inicio_titulo {
+        margin-bottom: 1.75rem;
+        font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+        line-height: 1.08;
+        text-align: left;
+    }
+
+    /* --- 3. servicios: una lista que se lee, no seis iconos ----------- */
+
+    & #servicios {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        column-gap: 3rem;
+        padding-bottom: 2.5rem;
+    }
+
+    & .servicios_iconos {
+        grid-template-columns: 1fr 1fr;
+        gap: .7rem 2.5rem;
+        align-content: start;
+    }
+
+    & .servicios_iconos li {
+        display: block;
+        text-align: left;
+        font-weight: 400;
+        font-size: 1.2rem;
+        line-height: 1.35;
+    }
+
+    & .servicios_iconos .icono {
+        display: none;
+    }
+
+    & .servicios_todos {
+        grid-column: 2;
+        text-align: left;
+    }
+
+    & .servicios_todos[open] {
+        grid-column: 1 / -1;
+    }
+
+    & .servicios_todos > summary {
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        text-decoration: underline;
+        text-underline-offset: .18em;
+        font-weight: 600;
+    }
+
+    & .servicios_todos > summary:hover {
+        background: none;
+        color: var(--color_acento_oscuro);
+    }
+
+    & #comodidades {
+        display: block;
+        columns: 3 260px;
+        column-gap: 3rem;
+        max-width: none;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+    }
+
+    & .comodidades_div {
+        padding: 0;
+        background: none;
+        border: 0;
+        border-radius: 0;
+    }
+
+    & .comodidades_div ul {
+        display: block;
+        margin-bottom: 1.5rem;
+        break-inside: avoid;
+    }
+
+    & .comodidades_div li {
+        padding: .15rem 0;
+    }
+
+    & .comodidades_div li::before {
+        content: none;
+    }
+
+    & .comodidades_div h4,
+    & .comodidades_div .comodidades_cabecera {
+        margin: 0 0 .3rem;
+        font-size: 1.1rem;
+        letter-spacing: 0;
+        break-after: avoid;
+    }
+
+    & .pago {
+        padding: 0;
+        background: none;
+        font-size: 1em;
+        letter-spacing: 0;
+    }
+
+    & .pago::before { content: "("; }
+    & .pago::after { content: ")"; }
+
+    /* --- 4. fotos: dos grandes y cuatro pequeñas ---------------------- */
+
+    & #fotos {
+        padding-top: 2.5rem;
+    }
+
+    & .tira_fotos {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: .6rem;
+    }
+
+    & .tira_fotos li:nth-child(1) {
+        grid-column: 1 / 3;
+        grid-row: 1 / 3;
+    }
+
+    & .tira_fotos li:nth-child(6) {
+        grid-column: 2 / 4;
+        grid-row: 3 / 5;
+    }
+
+    & .tira_fotos a {
+        height: 100%;
+        border-radius: 0;
+    }
+
+    & .tira_fotos img {
+        height: 100%;
+    }
+
+    & .tira_fotos picture {
+        display: block;
+        height: 100%;
+    }
+
+    & .tira_fotos a:hover img,
+    & .tira_fotos a:focus-visible img,
+    & .mosaico_pieza:hover img,
+    & .mosaico_pieza:focus-visible img {
+        transform: none;
+    }
+
+    /* --- 5. habitaciones: la doble (4 de las 6) en grande -------------- */
+
+    & #habitaciones.inicio_bloque {
+        padding-top: 2rem;
+    }
+
+    & .habitaciones_tira {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: 2rem 2.5rem;
+    }
+
+    & .habitaciones_tira li:first-child {
+        grid-row: 1 / 3;
+    }
+
+    & .habitaciones_tira a {
+        height: auto;
+        border: 0;
+        border-radius: 0;
+        overflow: visible;
+    }
+
+    & .habitaciones_tira_texto {
+        padding: .8rem 0 0;
+    }
+
+    & .inicio_bloque .habitaciones_tira h3,
+    & .pagina .habitacion h3 {
+        font-family: var(--titulo);
+        font-size: 1.5rem;
+    }
+
+    & .inicio_bloque .habitaciones_desde {
+        color: var(--color_texto);
+        font-weight: 400;
+        font-size: 1.15rem;
+    }
+
+    /* sin foto todavia: se dice con palabras, sin dibujo */
+    & .habitacion_sin_foto {
+        justify-content: flex-end;
+        align-items: flex-start;
+        aspect-ratio: auto;
+        height: auto;
+        padding: 1rem 1.1rem;
+        background: var(--color_salvia_claro);
+        border: 0;
+        font-weight: 400;
+    }
+
+    & .habitacion_sin_foto .icono {
+        display: none;
+    }
+
+    & .datos_estancia {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: .35rem;
+        max-width: none;
+        padding: 0;
+        background: none;
+        border: 0;
+        border-radius: 0;
+    }
+
+    & .datos_estancia .icono {
+        display: none;
+    }
+
+    & .inicio_bloque .datos_estancia {
+        margin: 2.5rem 0 0;
+    }
+
+    /* --- bienvenida: titulo a un lado, texto al otro ------------------ */
+
+    & #presentacion {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        column-gap: 3rem;
+        padding-top: 2rem;
+    }
+
+    & #presentacion .inicio_titulo {
+        grid-row: 1 / 3;
+    }
+
+    & #presentacion p {
+        grid-column: 2;
+        max-width: 38rem;
+        margin: 0 0 1rem;
+        font-size: 1.2rem;
+        text-align: left;
+    }
+
+    /* --- coliving: banda amarilla, el precio en grande ---------------- */
+
+    & .inicio_coliving {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        grid-template-rows: auto auto 1fr;
+        column-gap: 3rem;
+        padding-block: 3.5rem;
+        background: var(--amarillo);
+        border: 0;
+        border-radius: 0;
+        text-align: left;
+    }
+
+    & .inicio_coliving .inicio_titulo,
+    & .inicio_coliving p {
+        grid-column: 1;
+        margin: 0 0 1rem;
+    }
+
+    & .inicio_coliving p:last-child {
+        margin: .5rem 0 0;
+    }
+
+    & .coliving_datos {
+        grid-column: 2;
+        grid-row: 1 / 4;
+        margin: 0;
+        font-size: 1.2rem;
+        line-height: 1.5;
+    }
+
+    & .coliving_datos strong {
+        display: block;
+        margin-bottom: .6rem;
+        font-family: var(--titulo);
+        font-size: clamp(2.6rem, 6vw, 4.4rem);
+        line-height: 1;
+    }
+
+    & .coliving_datos li {
+        margin-bottom: .35rem;
+    }
+
+    & .coliving_minimo {
+        display: block;
+    }
+
+    & .coliving_minimo::first-letter {
+        text-transform: uppercase;
+    }
+
+    /* el punto medio y la raya de la firma */
+    & .punto {
+        display: none;
+    }
+
+    & .inicio_coliving .boton {
+        background: var(--color_texto);
+        border-color: var(--color_texto);
+    }
+
+    & .inicio_coliving .boton:hover {
+        background: var(--verde);
+        border-color: var(--verde);
+    }
+
+    /* --- 6. opiniones: una grande y dos al lado, sin tarjetas ---------- */
+
+    & .opiniones_cabecera .inicio_titulo {
+        margin-bottom: 1.75rem;
+    }
+
+    & .opiniones_cabecera {
+        text-align: left;
+    }
+
+    & .opiniones_lista {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 2rem 3rem;
+    }
+
+    & .opinion {
+        padding: 0;
+        background: none;
+        border: 0;
+        border-radius: 0;
+    }
+
+    & .opinion:nth-child(2) {
+        grid-column: 1;
+        grid-row: 1 / 3;
+    }
+
+    & .opinion:nth-child(1),
+    & .opinion:nth-child(3) {
+        grid-column: 2;
+    }
+
+    & .opinion:nth-child(2) blockquote p {
+        font-size: 1.55rem;
+        line-height: 1.35;
+    }
+
+    & .opinion blockquote {
+        margin-bottom: .4rem;
+    }
+
+    & .opinion blockquote::before {
+        content: none;
+    }
+
+    & .opinion blockquote p {
+        font-style: normal;
+    }
+
+    & .opinion blockquote p::before { content: open-quote; }
+    & .opinion blockquote p::after { content: close-quote; }
+
+    & .opinion figcaption {
+        font-weight: 400;
+    }
+
+    & .opiniones_nota {
+        margin-top: 2rem;
+        text-align: left;
+    }
+
+    /* --- 7. Dora: su foto grande sobre el verde de la casa ------------- */
+
+    & #anfitriona {
+        background: var(--verde);
+        color: #fff;
+    }
+
+    & .anfitriona_caja {
+        align-items: flex-start;
+        gap: 3rem;
+        max-width: none;
+        padding: 0;
+        background: none;
+        border: 0;
+        border-radius: 0;
+    }
+
+    & .anfitriona_foto_real {
+        width: 320px;
+        height: 320px;
+        border: 0;
+        border-radius: 0;
+    }
+
+    & .anfitriona_cita {
+        max-width: 40rem;
+        font-style: normal;
+        font-size: 1.2rem;
+    }
+
+    & .anfitriona_firma {
+        color: #fff;
+        font-family: var(--titulo);
+        font-size: 1.5rem;
+    }
+
+    /* --- 8. alrededores: listas sueltas en dos columnas ---------------- */
+
+    & .alrededores_cabecera {
+        text-align: left;
+    }
+
+    & .alrededores_cabecera .inicio_titulo {
+        margin-bottom: 1rem;
+    }
+
+    & .alrededores_reserva a {
+        min-height: 48px;
+        padding: 0;
+        background: none;
+        color: var(--color_acento);
+        text-decoration: underline;
+    }
+
+    & .alrededores_tarjetas {
+        display: block;
+        columns: 2 340px;
+        column-gap: 4rem;
+    }
+
+    & .alrededores_tarjetas .alrededores_div {
+        margin-bottom: 2.25rem;
+        padding: 0;
+        background: none;
+        border: 0;
+        border-radius: 0;
+        break-inside: avoid;
+    }
+
+    & .alrededores_div h3 {
+        font-size: 1.2rem;
+        letter-spacing: 0;
+    }
+
+    & .alrededores_lista li {
+        padding: .25rem 0;
+        border-bottom: 0;
+    }
+
+    & .alrededores_lista .lugar {
+        flex: 0 1 auto;
+    }
+
+    /* el tipo de sitio detras del nombre, en minuscula normal */
+    & .alrededores_lista .tipo {
+        order: 2;
+        flex: 0 1 auto;
+        font-size: 1rem;
+        text-transform: none;
+        letter-spacing: 0;
+    }
+
+    & .alrededores_lista .distancia {
+        order: 3;
+        margin-left: auto;
+        color: var(--color_texto);
+        font-size: 1rem;
+    }
+
+    & #alrededores .alrededores_nota {
+        margin-top: 0;
+        text-align: left;
+    }
+
+    /* --- 9. mapa ------------------------------------------------------- */
+
+    & #ubicacion {
+        padding-top: 0;
+    }
+
+    & .ubicacion_caja {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        align-items: start;
+        gap: 2.5rem;
+    }
+
+    & .ubicacion_mapa {
+        height: 400px;
+    }
+
+    & .ubicacion_mapa,
+    & .contacto_mapa {
+        border: 0;
+        border-radius: 0;
+    }
+
+    /* --- pie ------------------------------------------------------------ */
+
+    & #footer_id {
+        margin-top: 0;
+        padding-inline: var(--lado);
+        border-top: 3px solid var(--color_texto);
+    }
+
+    & .footer_container {
+        max-width: none;
+    }
+
+    & .pie_logo {
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+    }
+
+    & .direccion p,
+    & .aviso_legal p {
+        margin-left: 0;
+    }
+
+    /* --- paginas interiores --------------------------------------------- */
+
+    & .titulo_pagina,
+    & .pagina {
+        max-width: none;
+        margin: 0;
+        padding: 0 var(--lado);
+    }
+
+    & .titulo_pagina {
+        padding-block: 3.5rem 2.5rem;
+    }
+
+    & .pagina {
+        padding-bottom: 4rem;
+    }
+
+    & .titulo_pagina h1 {
+        font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+        text-align: left;
+    }
+
+    & .titulo_pagina .titulo_pagina_lema {
+        margin: 0;
+        font-size: 1.2rem;
+        text-align: left;
+    }
+
+    & .pagina h2 {
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+    }
+
+    & .pagina_texto {
+        max-width: none;
+    }
+
+    & .pagina_texto > * {
+        max-width: 44rem;
+    }
+
+    & .pagina .habitaciones_titulo,
+    & .pagina .habitaciones_nota {
+        text-align: left;
+    }
+
+    /* cada habitacion en su fila: foto a la izquierda, datos a la derecha */
+    & .pagina .habitaciones {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.75rem;
+        margin-bottom: 2.75rem;
+    }
+
+    & .habitacion {
+        display: grid;
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: 2.5rem;
+        align-items: start;
+        height: auto;
+        border: 0;
+        border-radius: 0;
+    }
+
+    & .habitacion .habitacion_sin_foto {
+        align-self: stretch;
+        min-height: 9rem;
+    }
+
+    & .habitacion_texto {
+        padding: 0;
+    }
+
+    & .pagina .habitacion h3 {
+        font-size: 1.9rem;
+    }
+
+    & .habitacion_precio {
+        color: var(--color_texto);
+    }
+
+    & .tabla_precios {
+        max-width: none;
+        border: 0;
+        border-radius: 0;
+    }
+
+    & .tabla_precios caption {
+        font-family: var(--titulo);
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+        line-height: 1.1;
+    }
+
+    & .tabla_precios thead th {
+        padding-block: .4rem;
+        background: none;
+        color: var(--color_suave);
+        font-size: 1rem;
+        font-weight: 400;
+        letter-spacing: 0;
+        border-bottom: 2px solid var(--color_texto);
+    }
+
+    & .tabla_precios th,
+    & .tabla_precios td {
+        padding-inline: 0;
+    }
+
+    & .tabla_precios td {
+        width: 40%;
+    }
+
+    & .contacto_bloque {
+        max-width: none;
+        margin-top: 3.5rem;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+    }
+
+    & .contacto_botones .boton {
+        flex: 0 1 auto;
+    }
+
+    & .contacto_bloque h2,
+    & .contacto_rejilla .contacto_bloque {
+        margin-top: 0;
+    }
+
+    & .tabla_precios tbody th {
+        padding-right: 2.5rem;
+    }
+
+    & .contacto_bloque .contacto_lista {
+        padding-left: 0;
+    }
+
+    & .tabla_precios .precio_gratis {
+        color: var(--verde);
+    }
+
+    & .contacto_lista li {
+        border-top: 0;
+        padding: .4rem 0;
+    }
+
+    & .contacto_lista .icono,
+    & .contacto_lista .icono_whatsapp,
+    & .ubicacion_linea .icono,
+    & .ubicacion_linea .icono_whatsapp {
+        display: none;
+    }
+
+    & .contacto_rejilla {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: 2.5rem;
+    }
+
+    & .contacto_mapa {
+        height: 520px;
+    }
+
+    /* --- galeria --------------------------------------------------------- */
+
+    & .mosaico_seccion {
+        max-width: none;
+        padding: 3rem var(--lado) 4rem;
+    }
+
+    & .mosaico_seccion h2 {
+        margin-left: 0;
+        font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+    }
+
+    & .mosaico_ayuda {
+        margin-left: 0;
+    }
+
+    & .mosaico {
+        columns: 3 300px;
+        column-gap: .6rem;
+    }
+
+    & .mosaico_pieza {
+        margin-bottom: .6rem;
+        border-radius: 0;
+    }
+
+    & .hero_overlay {
+        padding: 1rem var(--lado) 3.25rem;
+        background: var(--verde);
+        text-align: left;
+    }
+
+    & .hero_overlay h1,
+    & .hero_overlay p {
+        text-shadow: none;
+    }
+
+    & .hero_overlay .cta {
+        border-radius: var(--radio);
+        background: var(--amarillo);
+        color: var(--color_texto);
+    }
+
+    & .visor_slide img {
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+
+/* ------------------------------------------------------------------
+   Pantallas medianas y pequeñas
+   ------------------------------------------------------------------ */
+
+@media (max-width: 900px) {
+    html[data-estilo="counter-smells"] {
+        & #servicios,
+        & #presentacion,
+        & .inicio_coliving,
+        & .opiniones_lista,
+        & .ubicacion_caja,
+        & .contacto_rejilla {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        & .servicios_todos,
+        & #presentacion p,
+        & .coliving_datos,
+        & .opinion:nth-child(n) {
+            grid-column: 1;
+            grid-row: auto;
+        }
+
+        & #presentacion .inicio_titulo {
+            grid-row: auto;
+        }
+
+        & .inicio_coliving {
+            grid-template-rows: none;
+        }
+
+        & .coliving_datos {
+            margin-top: .5rem;
+        }
+
+        & .opinion:nth-child(2) {
+            order: -1;
+        }
+    }
+}
+
+@media (max-width: 700px) {
+    html[data-estilo="counter-smells"] {
+        --lado: 1.1rem;
+
+        /* el menu va en dos lineas: logo arriba, enlaces debajo */
+        & .menu_nav_class {
+            padding: 0;
+        }
+
+        & .menu_logo {
+            justify-content: flex-start;
+            padding-left: var(--lado);
+            border-bottom: 0;
+        }
+
+        & .menu_nav_class .menu_ul_class {
+            justify-content: flex-start;
+            padding-left: calc(var(--lado) - .4rem);
+        }
+
+        /* los cuatro enlaces y el idioma en una sola linea */
+        & .menu_a {
+            padding: 0 .4rem;
+        }
+
+        & .menu_idioma {
+            gap: 0;
+        }
+
+        & .menu_idioma_actual {
+            padding: 0 .3rem;
+        }
+
+        & .menu_idioma .menu_a {
+            min-width: 40px;
+        }
+
+        /* la foto entera arriba y el nombre debajo, sobre el verde */
+        & .inicio_hero {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        & .inicio_hero picture,
+        & .inicio_hero_texto {
+            grid-column: 1;
+            grid-row: auto;
+        }
+
+        & .inicio_hero_img {
+            height: auto;
+            min-height: 0;
+            aspect-ratio: 3 / 2;
+        }
+
+        & .inicio_hero_texto {
+            padding: 1.75rem var(--lado) 2rem;
+        }
+
+        & .inicio_hero h1 {
+            font-size: clamp(2.6rem, 13vw, 3.6rem);
+        }
+
+        & .inicio_hero_lema {
+            margin-bottom: 1.4rem;
+        }
+
+        & .inicio_hero_botones .boton_claro {
+            flex-basis: 100%;
+            margin-right: 0;
+        }
+
+        & .insignias {
+            display: block;
+        }
+
+        & .insignia {
+            padding: .15rem 0;
+        }
+
+        & .inicio_bloque {
+            padding-block: 2.75rem;
+        }
+
+        & .servicios_iconos {
+            grid-template-columns: minmax(0, 1fr);
+            gap: .4rem;
+        }
+
+        & .tira_fotos {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: .4rem;
+        }
+
+        & .tira_fotos li:nth-child(1),
+        & .tira_fotos li:nth-child(6) {
+            grid-column: 1 / 3;
+            grid-row: auto;
+        }
+
+        & .habitaciones_tira {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1.75rem;
+        }
+
+        & .habitaciones_tira li:first-child {
+            grid-row: auto;
+        }
+
+        & .habitaciones_tira a {
+            flex-direction: column;
+        }
+
+        & .habitaciones_tira .habitacion_sin_foto {
+            flex: none;
+            min-height: 0;
+            border: 0;
+            font-size: 1rem;
+        }
+
+        & .habitaciones_tira img {
+            height: auto;
+            aspect-ratio: 3 / 2;
+        }
+
+        & .anfitriona_caja {
+            gap: 1.5rem;
+            text-align: left;
+        }
+
+        & .anfitriona_texto .inicio_titulo {
+            text-align: left;
+        }
+
+        & .anfitriona_foto_real {
+            width: 200px;
+            height: 200px;
+        }
+
+        & .ubicacion_mapa,
+        & .contacto_mapa {
+            height: 300px;
+        }
+
+        & .titulo_pagina {
+            padding-block: 2rem 1.5rem;
+        }
+
+        /* galeria: las flechas sobre la foto, no sobre el texto */
+        & .galeria .hero {
+            height: 500px;
+        }
+
+        & .hero_btn {
+            top: 130px;
+        }
+
+        & .mosaico {
+            columns: 2 140px;
+            column-gap: .4rem;
+        }
+
+        & .mosaico_pieza {
+            margin-bottom: .4rem;
+        }
+
+        & .habitacion {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1rem;
+        }
+
+        & .habitacion .habitacion_sin_foto {
+            min-height: 0;
+        }
+    }
+}
+
+/* la tabla en el movil es una lista: servicio, y debajo su precio */
+@media (max-width: 560px) {
+    html[data-estilo="counter-smells"] {
+        & .tabla_precios caption {
+            padding: 0 0 .5rem;
+            background: none;
+            color: var(--color_texto);
+        }
+
+        & .tabla_precios td {
+            width: 100%;
+        }
+    }
+}
