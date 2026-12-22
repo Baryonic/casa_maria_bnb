@@ -16,7 +16,9 @@
 
     const ESTILOS = [
         { id: 'soft-green', nombre: 'soft-green', barra: '#2e6a4f' },
-        { id: 'counter-smells', nombre: 'counter smells', barra: '#ffffff' }
+        { id: 'counter-smells', nombre: 'counter smells', barra: '#ffffff' },
+        // counter smells + boton de cristal en la galeria (css/staging_style.css, js/vidrio.js)
+        { id: 'staging-style', nombre: 'staging-style', barra: '#ffffff' }
     ];
     const CLAVE = 'casa_maria_estilo';
     const raiz = document.documentElement;
