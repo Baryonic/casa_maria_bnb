@@ -10,6 +10,11 @@
     const PRIMERA_MOSAICO = 8;   // foto01 - foto07 ya estan en el hero
     const ULTIMA_MOSAICO = 51;   // subir este numero al añadir fotos nuevas a /images
     // (cada foto nueva necesita tambien fotoNN.webp y fotoNN-480.webp a su lado)
+    // version grande (fotoNN-2x.webp, el doble de ancha) para el visor y el hero: la tienen todas menos estas,
+    // que al ampliarlas perdian la textura real (toallas, mimbre, colcha, setos)
+    const SIN_GRANDE = [16, 19, 20, 28, 29, 41, 44, 48, 51];
+    // fotos en vertical (512 x 768); el resto son apaisadas (1024 de ancho)
+    const VERTICALES = [4, 5, 17, 19, 20, 32, 36, 41, 43, 45, 46, 48, 51];
 
     // textos que ve el usuario, en el idioma de la pagina (<html lang="...">)
     const TEXTOS = {
@@ -82,12 +87,29 @@
     let visorAbierto = false;
     let elementoPrevio = null; // boton desde el que se abrio, para devolver el foco al cerrar
 
+    // da al visor la foto normal y la grande en WebP: el navegador elige segun la pantalla
+    // (si no admite WebP usa el JPG del <img>)
+    function ponerWebp(fuente, ruta) {
+        const numero = Number((ruta.match(/foto(\d+)\.jpg$/) || [])[1]);
+        if (!numero) return;
+        const vertical = VERTICALES.includes(numero);
+        const ancho = vertical ? 512 : 1024;
+        let lista = rutaFoto(numero, '.webp') + ' ' + ancho + 'w';
+        // en un movil en vertical la normal ya llena la pantalla: la grande solo gastaria datos
+        const movil = window.matchMedia('(max-width: 700px)').matches;
+        if (!movil && !SIN_GRANDE.includes(numero)) lista += ', ' + rutaFoto(numero, '-2x.webp') + ' ' + (ancho * 2) + 'w';
+        // la foto cabe entera: la limita el ancho o el alto de la pantalla
+        fuente.sizes = vertical ? 'min(100vw, 67vh)' : 'min(100vw, 150vh)';
+        fuente.srcset = lista;
+    }
+
     // solo se pide al servidor la foto actual y las dos de cada lado
     function cargarCercanas() {
         const laminas = visorPista.children;
         for (let i = 0; i < laminas.length; i++) {
             const imagen = laminas[i].querySelector('img');
             if (!imagen.getAttribute('src') && Math.abs(i - visorIndice) <= 2) {
+                ponerWebp(laminas[i].querySelector('source'), imagen.dataset.src);
                 imagen.src = imagen.dataset.src;
             }
         }
@@ -117,7 +139,12 @@
             const imagen = document.createElement('img');
             imagen.dataset.src = ruta;
             imagen.alt = T.foto + (i + 1) + T.de + fotos.length;
-            lamina.appendChild(imagen);
+            const marco = document.createElement('picture');
+            const fuente = document.createElement('source');
+            fuente.type = 'image/webp';
+            marco.appendChild(fuente);
+            marco.appendChild(imagen);
+            lamina.appendChild(marco);
 
             visorPista.appendChild(lamina);
         });
@@ -291,7 +318,7 @@
     if (mosaico) {
         // cada pieza es un boton para que funcione con raton, teclado y lectores de pantalla
         // dentro lleva <picture>: WebP pequeño (480 px) o grande segun la pantalla, y el JPG
-        // de reserva para los navegadores sin WebP. El visor usa el JPG grande.
+        // de reserva para los navegadores sin WebP. El visor usa ademas la version grande.
         function crearPieza(numero) {
             const ruta = rutaFoto(numero);
             const pieza = document.createElement('button');

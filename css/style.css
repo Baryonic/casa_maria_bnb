@@ -677,6 +677,11 @@ button:focus-visible,
     scroll-snap-stop: always;
 }
 
+/* el <picture> no cuenta para la maquetacion: la foto se mide contra la lamina */
+.visor_slide picture {
+    display: contents;
+}
+
 .visor_slide img {
     max-width: 100%;
     max-height: 100%;
