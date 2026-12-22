@@ -1,9 +1,13 @@
-// Boton de cristal liquido del hero de la galeria (solo con el estilo "staging-style").
+// Cristal liquido en el hero de la galeria (solo con el estilo "staging-style"): el boton
+// "Ver Galeria", las flechas y los puntos.
 //
 // Es el mismo cristal que el panel de Universe (Liquid Crystal UI): el canto curvo
 // desvia la luz segun la ley de Snell y el centro va esmerilado. Alli el fondo es un
 // lienzo WebGL; aqui son las fotos del hero, que se copian a una textura cada vez que
 // se mueven. Solo se dibuja cuando algo cambia (scroll, tamaño, foto cargada, estilo).
+//
+// Un solo contexto WebGL dibuja todas las piezas (los navegadores limitan cuantos puede
+// haber) y cada una se copia a su propio <canvas>.
 //
 // Sin WebGL queda un cristal esmerilado con css (clase vidrio_css).
 
@@ -23,13 +27,12 @@
         radio: 7            // radius (el mismo que border-radius en css/staging_style.css)
     };
     const ESTILO = 'staging-style';
-    const ALCANCE = 240;    // px: lo mas lejos que mira el canto (228 con estos valores) + esmerilado
+    const ANCHO_ESCENA = 1600;   // px: tope de la copia de las fotos (los archivos tienen 1024)
 
     const raiz = document.documentElement;
-    const boton = document.querySelector('.hero_overlay .cta');
     const hero = document.querySelector('.galeria .hero');
     const pista = hero && hero.querySelector('.hero_pista');
-    if (!boton || !pista) return;
+    if (!pista) return;
 
 
     /* ------------------------------------------------------------------
@@ -184,17 +187,27 @@ void main() {
 
     let gl = null;
     let u = null;
-    let lienzo = null;
-    let escena = null;       // copia en 2d del trozo de hero que hay alrededor del boton
-    let medida = '';
-    let arrancado = false;
+    let horno = null;        // lienzo WebGL, fuera de la pagina, donde se dibuja cada pieza
+    let escena = null;       // copia en 2d del hero entero, tal como se ve
+    let piezas = null;       // una por boton: { cristal, ctx, medida }
+
+    // mete en cada boton el <span> del cristal con su lienzo (el css da tamaño y sitio)
+    function montar() {
+        const botones = hero.querySelectorAll('.hero_overlay .cta, .hero_btn, .hero_punto');
+        return Array.prototype.map.call(botones, function (boton) {
+            const cristal = document.createElement('span');
+            cristal.className = 'vidrio';
+            cristal.setAttribute('aria-hidden', 'true');
+            const lienzo = document.createElement('canvas');
+            cristal.appendChild(lienzo);
+            boton.prepend(cristal);
+            return { cristal: cristal, ctx: lienzo.getContext('2d'), medida: '' };
+        });
+    }
 
     function preparar() {
-        lienzo = document.createElement('canvas');
-        lienzo.className = 'vidrio_lienzo';
-        lienzo.setAttribute('aria-hidden', 'true');
-        // se conserva lo dibujado: solo se redibuja cuando algo cambia
-        gl = lienzo.getContext('webgl', { alpha: false, antialias: false, preserveDrawingBuffer: true });
+        horno = document.createElement('canvas');
+        gl = horno.getContext('webgl', { alpha: false, antialias: false });
         if (!gl) return false;
 
         const programa = gl.createProgram();
@@ -226,34 +239,32 @@ void main() {
         });
 
         escena = document.createElement('canvas').getContext('2d', { alpha: false });
-        lienzo.addEventListener('webglcontextlost', rendirse);
-        boton.prepend(lienzo);
+        horno.addEventListener('webglcontextlost', rendirse);
         return true;
     }
 
     // sin WebGL (o si el navegador lo retira): cristal esmerilado con css
     function rendirse() {
         gl = null;
-        if (lienzo) lienzo.remove();
-        boton.classList.add('vidrio_css');
+        hero.classList.add('vidrio_css');
     }
 
-    // copia las fotos que caen en la zona, colocadas como las deja object-fit: cover
-    function copiarFotos(zona, escala, caja) {
-        const w = Math.max(1, Math.round(zona.w * escala));
-        const h = Math.max(1, Math.round(zona.h * escala));
+    // copia las fotos que se ven, colocadas como las deja object-fit: cover
+    function copiarFotos(caja, escala) {
+        const w = Math.max(1, Math.round(caja.width * escala));
+        const h = Math.max(1, Math.round(caja.height * escala));
         if (escena.canvas.width !== w) escena.canvas.width = w;
         if (escena.canvas.height !== h) escena.canvas.height = h;
         escena.setTransform(1, 0, 0, 1, 0, 0);
         escena.fillStyle = getComputedStyle(hero).backgroundColor;
         escena.fillRect(0, 0, w, h);
-        escena.setTransform(w / zona.w, 0, 0, h / zona.h, -zona.x * w / zona.w, -zona.y * h / zona.h);
+        escena.setTransform(w / caja.width, 0, 0, h / caja.height, 0, 0);
         pista.querySelectorAll('.hero_slide').forEach(function (hueco) {
             const foto = hueco.querySelector('img');
             const c = hueco.getBoundingClientRect();
             const x = c.left - caja.left;
             const y = c.top - caja.top;
-            if (x >= zona.x + zona.w || x + c.width <= zona.x) return;
+            if (x >= caja.width || x + c.width <= 0) return;
             if (!foto || !foto.complete || !foto.naturalWidth) return;
             const k = Math.max(c.width / foto.naturalWidth, c.height / foto.naturalHeight);
             const fw = foto.naturalWidth * k;
@@ -269,52 +280,58 @@ void main() {
         });
     }
 
-    function dibujar() {
-        if (raiz.getAttribute('data-estilo') !== ESTILO) return;
-        if (!arrancado) {
-            arrancado = true;
-            if (!preparar()) rendirse();
-        }
-
-        const caja = hero.getBoundingClientRect();
-        const b = boton.getBoundingClientRect();
-        if (b.width < 2 || b.height < 2) return;
+    function dibujarPieza(pieza, b, caja, escala) {
         const radio = Math.min(CRISTAL.radio, b.width / 2, b.height / 2);
-        const canto = Math.max(1, Math.min(CRISTAL.canto, radio));
+        // en los puntos el canto se queda en un cuarto de la altura: si no, todo el punto seria
+        // canto y se veria como ruido (al boton y a las flechas no les afecta)
+        const canto = Math.max(1, Math.min(CRISTAL.canto, radio, b.height / 4));
 
-        const nueva = Math.round(b.width) + 'x' + Math.round(b.height);
-        if (nueva !== medida) {
-            medida = nueva;
-            boton.style.setProperty('--vidrio_brillo',
+        const medida = Math.round(b.width) + 'x' + Math.round(b.height);
+        if (medida !== pieza.medida) {
+            pieza.medida = medida;
+            pieza.cristal.style.setProperty('--vidrio_brillo',
                 'url(' + imagenBrillo(Math.round(b.width), Math.round(b.height), radio, canto) + ')');
         }
         if (!gl) return;
 
-        const escala = Math.min(window.devicePixelRatio || 1, 3);
-        const w = Math.round(b.width * escala);
-        const h = Math.round(b.height * escala);
+        const w = Math.max(1, Math.round(b.width * escala));
+        const h = Math.max(1, Math.round(b.height * escala));
+        const lienzo = pieza.ctx.canvas;
         if (lienzo.width !== w) lienzo.width = w;
         if (lienzo.height !== h) lienzo.height = h;
+        // el horno solo crece: cada pieza usa su esquina de abajo a la izquierda
+        if (horno.width < w) horno.width = w;
+        if (horno.height < h) horno.height = h;
         gl.viewport(0, 0, w, h);
-
-        const bx = b.left - caja.left;
-        const by = b.top - caja.top;
-        const x0 = Math.max(0, bx - ALCANCE);
-        const y0 = Math.max(0, by - ALCANCE);
-        const zona = {
-            x: x0,
-            y: y0,
-            w: Math.min(caja.width, bx + b.width + ALCANCE) - x0,
-            h: Math.min(caja.height, by + b.height + ALCANCE) - y0
-        };
-        copiarFotos(zona, Math.min(escala, 2), caja);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, escena.canvas);
-        gl.uniform4f(u.uBoton, bx, by, b.width, b.height);
-        gl.uniform4f(u.uZona, zona.x, zona.y, zona.w, zona.h);
+        gl.uniform4f(u.uBoton, b.left - caja.left, b.top - caja.top, b.width, b.height);
         gl.uniform4f(u.uForma, radio, canto, CRISTAL.grosor, CRISTAL.esmerilado);
-        gl.uniform2f(u.uOptica, CRISTAL.indice, CRISTAL.saturacion);
-        gl.uniform1f(u.uEscala, escala);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
+        pieza.ctx.drawImage(horno, 0, horno.height - h, w, h, 0, 0, w, h);
+    }
+
+    function dibujar() {
+        if (raiz.getAttribute('data-estilo') !== ESTILO) return;
+        if (!piezas) {
+            piezas = montar();
+            if (!preparar()) rendirse();
+            if (vigia) piezas.forEach(function (p) { vigia.observe(p.cristal); });
+        }
+
+        const caja = hero.getBoundingClientRect();
+        if (caja.width < 2 || caja.height < 2) return;
+        const escala = Math.min(window.devicePixelRatio || 1, 3);
+        if (gl) {
+            copiarFotos(caja, Math.min(escala, 2, Math.max(1, ANCHO_ESCENA / caja.width)));
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, escena.canvas);
+            gl.uniform4f(u.uZona, 0, 0, caja.width, caja.height);
+            gl.uniform2f(u.uOptica, CRISTAL.indice, CRISTAL.saturacion);
+            gl.uniform1f(u.uEscala, escala);
+        }
+        // primero se miden todas y luego se dibujan, para no recalcular la pagina en cada una
+        const cajas = piezas.map(function (p) { return p.cristal.getBoundingClientRect(); });
+        piezas.forEach(function (p, i) {
+            if (cajas[i].width >= 2 && cajas[i].height >= 2) dibujarPieza(p, cajas[i], caja, escala);
+        });
     }
 
     // como mucho un dibujo por fotograma
@@ -328,14 +345,12 @@ void main() {
         });
     }
 
+    // avisa cuando cambia de tamaño el hero o una pieza (el punto activo es mas ancho)
+    const vigia = window.ResizeObserver ? new ResizeObserver(pedir) : null;
+    if (vigia) vigia.observe(hero);
     pista.addEventListener('scroll', pedir, { passive: true });
     pista.addEventListener('load', pedir, true);   // cada foto del hero, al terminar de cargar
     window.addEventListener('resize', pedir);
     new MutationObserver(pedir).observe(raiz, { attributes: true, attributeFilter: ['data-estilo'] });
-    if (window.ResizeObserver) {
-        const vigia = new ResizeObserver(pedir);
-        vigia.observe(boton);
-        vigia.observe(hero);
-    }
     pedir();
 })();
