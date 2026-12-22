@@ -19,6 +19,9 @@
     <meta name="theme-color" content="#2e6a4f">
     <!--hoja de estilo y favicon, comunes a todas las paginas-->
     <link rel="stylesheet" href="css/style.css">
+    <!--segundo estilo y selector de estilos (fase de pruebas); el script va sin defer para que no parpadee-->
+    <link rel="stylesheet" href="css/counter_smells.css">
+    <script src="js/estilos.js"></script>
     <link rel="icon" type="image/png" href="favicon.png">
     <!--la misma pagina en el otro idioma (espanol / ingles)-->
     <link rel="alternate" hreflang="es" href="index.html">
@@ -530,7 +533,7 @@
             <h2 id="coliving_titulo" class="inicio_titulo">Coliving</h2>
             <p>Consulte nuestros magn&iacute;ficos planes de Coliving para estad&iacute;as largas.</p>
             <ul class="coliving_datos">
-                <li><strong>$550 al mes</strong> &middot; estad&iacute;a m&iacute;nima de 1 mes</li>
+                <li><strong>$550 al mes</strong> <span class="punto">&middot;</span> <span class="coliving_minimo">estad&iacute;a m&iacute;nima de 1 mes</span></li>
                 <li>Incluye electricidad e internet</li>
                 <li>Servicios opcionales: parqueo, limpieza de habitaci&oacute;n y lavander&iacute;a</li>
             </ul>
@@ -581,13 +584,13 @@
             <div class="anfitriona_caja">
                 <!--foto de Dora, elegida por ella (WhatsApp 2026-12-21)-->
                 <picture class="anfitriona_foto anfitriona_foto_real">
-                    <source type="image/webp" srcset="images/anfitriona_dora-240.webp 240w, images/anfitriona_dora.webp 480w" sizes="140px">
+                    <source type="image/webp" srcset="images/anfitriona_dora-240.webp 240w, images/anfitriona_dora.webp 480w" sizes="(min-width: 701px) 320px, 200px">
                     <img src="images/anfitriona_dora.jpg" width="480" height="480" loading="lazy" decoding="async" alt="Dora, la anfitriona de Casa María">
                 </picture>
                 <div class="anfitriona_texto">
                     <h2 id="anfitriona_titulo" class="inicio_titulo">Su anfitriona</h2>
                     <p class="anfitriona_cita">Cultivamos el arte de hospedar no solo como un servicio, sino como una invitación a compartir nuestra Casa Común. En nuestro espacio de Bed &amp; Breakfast y Coliving, creemos que la verdadera hospitalidad nace del cuidado genuino, la convivencia y el encuentro entre personas de distintos caminos. Más que ofrecerte una habitación, abrimos nuestras puertas y nuestra mesa para crear una comunidad cálida y consciente, donde cada viajero deja de ser un extraño para tejerse en una casa más grande, una casa común.</p>
-                    <p class="anfitriona_firma">&mdash; Dora</p>
+                    <p class="anfitriona_firma"><span class="punto">&mdash;</span> Dora</p>
                 </div>
             </div>
         </section>
