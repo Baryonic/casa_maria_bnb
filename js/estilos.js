@@ -9,7 +9,7 @@
 // - Para enviar un enlace con un estilo ya puesto: index.html?estilo=counter-smells
 //
 // En la web de verdad (casamariaairport.com) no hay boton ni eleccion: siempre el estilo
-// de EN_PRODUCCION. El boton solo sale en las pruebas (GitHub Pages, este ordenador...).
+// de POR_DEFECTO. El boton solo sale en las pruebas (GitHub Pages, este ordenador...).
 // Asi el archivo es el mismo en las dos ramas y no hay nada que cambiar al publicar.
 //
 // Para añadir otro estilo: una linea mas en ESTILOS y su hoja de css.
@@ -25,7 +25,7 @@
         { id: 'staging-style', nombre: 'staging-style', barra: '#ffffff' }
     ];
     const CLAVE = 'casa_maria_estilo';
-    const EN_PRODUCCION = 'soft-green';   // cuando staging-style este terminado: 'staging-style'
+    const POR_DEFECTO = 'staging-style';   // el de la web de verdad y el primero que sale en las pruebas
     const produccion = /(^|\.)casamariaairport\.com$/.test(window.location.hostname);
     const raiz = document.documentElement;
     const ingles = raiz.lang === 'en';
@@ -53,14 +53,15 @@
     }
 
     if (produccion) {
-        aplicar(posicion(EN_PRODUCCION));
+        aplicar(posicion(POR_DEFECTO));
         return;
     }
 
-    // manda el enlace (?estilo=...), despues lo guardado y si no el primero
+    // manda el enlace (?estilo=...), despues lo guardado y si no POR_DEFECTO
     const pedido = posicion(new URLSearchParams(window.location.search).get('estilo'));
     if (pedido >= 0) guardar(ESTILOS[pedido].id);
-    aplicar(Math.max(pedido >= 0 ? pedido : posicion(leer()), 0));
+    const guardado = posicion(leer());
+    aplicar(pedido >= 0 ? pedido : (guardado >= 0 ? guardado : posicion(POR_DEFECTO)));
 
     document.addEventListener('DOMContentLoaded', function () {
         const boton = document.createElement('button');
