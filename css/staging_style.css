@@ -10,7 +10,8 @@
    La refraccion la dibuja js/vidrio.js: mete en cada boton un <span class="vidrio">
    con un <canvas>. Aqui va su tamaño y lo que se ve ENCIMA del cristal (borde,
    brillo), igual que en el panel de Universe.
-   Lo cargan la portada y la galeria (es / en), siempre DESPUES de counter_smells.css. */
+   El menu, en todas las paginas, es del mismo cristal con un velo blanco del 80 %.
+   Lo cargan todas las paginas, siempre DESPUES de counter_smells.css. */
 
 /* letra de mano clara para las palabras de la anfitriona; solo se descarga donde se usa */
 @font-face {
@@ -71,6 +72,52 @@ html[data-estilo="staging-style"] {
 
     & .vidrio_css .vidrio canvas {
         display: none;
+    }
+
+    /* --- menu: cristal al 80 % ----------------------------------------
+       Pasa por encima de toda la pagina, no solo de una foto, y el lienzo de js/vidrio.js
+       no puede copiar la pagina: aqui el esmerilado lo hace el navegador (backdrop-filter),
+       con la misma saturacion y el mismo reflejo que las demas piezas.
+       --opaco es la opacidad del velo: 0 transparente, 1 blanco del todo. */
+
+    --opaco: .8;
+    --alto_menu: 66px;              /* lo mide js/comun.js; esto es para que no salte al cargar */
+
+    & .menu_nav_class {
+        position: relative;
+        background: none;
+    }
+
+    & header.menu_desplazado .menu_nav_class {
+        border-bottom: 0;
+    }
+
+    & .menu_nav_class::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+            linear-gradient(160deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, 0) 40%),
+            rgba(255, 255, 255, var(--opaco));
+        -webkit-backdrop-filter: blur(11px) saturate(2.05);
+        backdrop-filter: blur(11px) saturate(2.05);
+        box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .75), 0 1px 0 rgba(0, 0, 0, .12), 0 8px 24px rgba(0, 0, 0, .12);
+    }
+
+    /* la foto de la portada y de la galeria empieza debajo del menu: si no, arriba del
+       todo no habria nada que ver a traves del cristal */
+    & .inicio_hero,
+    & .galeria .hero {
+        margin-top: calc(-1 * var(--alto_menu));
+    }
+
+    & .galeria .hero {
+        height: calc(min(78vh, 620px) + var(--alto_menu));
+    }
+
+    & .hero_btn {
+        top: calc(50% + var(--alto_menu) / 2);
     }
 
     /* --- boton "Ver Galeria" y flechas -------------------------------- */
@@ -142,7 +189,7 @@ html[data-estilo="staging-style"] {
     & .inicio_hero {
         display: flex;
         align-items: stretch;
-        min-height: clamp(520px, 43vw, 700px);
+        min-height: calc(clamp(520px, 43vw, 700px) + var(--alto_menu));
         background: #4a4f4c;        /* mientras llega la foto, y si no llega */
     }
 
@@ -173,7 +220,7 @@ html[data-estilo="staging-style"] {
         justify-content: flex-start;
         width: 100%;
         max-width: none;
-        padding: 2.25rem var(--lado) 2rem;
+        padding: calc(var(--alto_menu) + 2.25rem) var(--lado) 2rem;
     }
 
     & .inicio_hero_botones {
@@ -249,5 +296,26 @@ html[data-estilo="staging-style"] {
         margin-top: 1rem;
         font-size: 2.1rem;
         line-height: 1.2;
+    }
+}
+
+@media (max-width: 700px) {
+    html[data-estilo="staging-style"] {
+        --alto_menu: 109px;         /* el menu va en dos lineas */
+
+        & .galeria .hero {
+            height: calc(500px + var(--alto_menu));
+        }
+
+        & .hero_btn {
+            top: calc(130px + var(--alto_menu));
+        }
+    }
+}
+
+/* quien pide menos transparencias en su sistema ve el menu blanco */
+@media (prefers-reduced-transparency: reduce) {
+    html[data-estilo="staging-style"] {
+        --opaco: 1;
     }
 }
