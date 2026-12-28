@@ -5,7 +5,7 @@
    solo va lo que cambia: en el hero de la galeria, el boton, las flechas y los
    puntos son de cristal liquido; en la portada, la foto ocupa todo el hero, el
    nombre va suelto encima, "Reserva directo" es del mismo cristal que las flechas
-   y la franja del aeropuerto es verde claro.
+   y la franja del aeropuerto y el bloque de coliving son verde claro.
 
    La refraccion la dibuja js/vidrio.js: mete en cada boton un <span class="vidrio">
    con un <canvas>. Aqui va su tamaño y lo que se ve ENCIMA del cristal (borde,
@@ -218,8 +218,9 @@ html[data-estilo="staging-style"] {
         background-color: rgba(255, 255, 255, .85);
     }
 
-    /* la franja de debajo: el verde de la hoja clara del logo, muy aclarado */
-    & .inicio_aeropuerto {
+    /* la franja de debajo y el bloque de coliving: el verde de la hoja clara del logo, muy aclarado */
+    & .inicio_aeropuerto,
+    & .inicio_coliving {
         background: #dcecd8;
     }
 }
