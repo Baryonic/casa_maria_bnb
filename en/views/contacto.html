@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="../../css/style.css">
     <!--segundo estilo y selector de estilos (fase de pruebas); el script va sin defer para que no parpadee-->
     <link rel="stylesheet" href="../../css/counter_smells.css">
+    <link rel="stylesheet" href="../../css/staging_style.css">
     <script src="../../js/estilos.js"></script>
     <link rel="icon" type="image/png" href="../../favicon.png">
     <!--la misma pagina en el otro idioma (espanol / ingles)-->
@@ -44,6 +45,8 @@
     <script src="../../js/contacto.js" defer></script>
     <!--keeps the menu fixed at the top of the screen-->
     <script src="../../js/comun.js" defer></script>
+    <!--form that opens WhatsApp with the booking message already written-->
+    <script src="../../js/reserva.js" defer></script>
 </head>
 
 <body class="contacto">
@@ -71,8 +74,8 @@
             <!--logo de Casa Maria (enviado por la propietaria): lleva a la portada de este idioma-->
             <a class="menu_logo" href="../index.html">
                 <picture>
-                    <source type="image/webp" srcset="../../images/logo_casamaria-96.webp">
-                    <img src="../../images/logo_casamaria-96.png" width="413" height="96" alt="Casa Mar&iacute;a Airport B&amp;B">
+                    <source type="image/webp" srcset="../../images/logo_casamaria_cristal-96.webp">
+                    <img src="../../images/logo_casamaria_cristal-96.png" width="413" height="96" alt="Casa Mar&iacute;a Airport B&amp;B">
                 </picture>
             </a>
             <ul class="menu_ul_class">
@@ -122,6 +125,8 @@
                 <div class="contacto_bloque">
                     <h2>Contact details</h2>
                     <div class="contacto_botones">
+                        <a class="boton boton_verde" data-reserva href="https://wa.me/50687039005?text=Hello%2C%20I%27d%20like%20to%20book%20at%20Casa%20Mar%C3%ADa%20Airport%20B%26B."
+                            target="_blank" rel="noopener">Book direct</a>
                         <a class="boton boton_whatsapp" href="https://wa.me/50687039005?text=Hello%2C%20I%27d%20like%20information%20about%20Casa%20Mar%C3%ADa%20Airport%20B%26B." target="_blank" rel="noopener">
                             <svg class="icono_whatsapp" aria-hidden="true" focusable="false"><use href="#i_whatsapp" /></svg>
                             Message us on WhatsApp</a>
@@ -147,10 +152,6 @@
                                 Super Santiago, R&iacute;o Segundo, 20109 Alajuela, Costa Rica.</span>
                         </li>
                     </ul>
-                    <p class="inicio_enlace_mas">
-                        <a href="https://www.booking.com/hotel/cr/casa-maria-aeropuerto.html" target="_blank"
-                            rel="noopener">Check availability on Booking.com</a>
-                    </p>
                 </div>
                 <div class="contacto_mapa_col">
                     <div id="map" class="contacto_mapa" role="region"
@@ -174,7 +175,7 @@
                         alt="Casa Mar&iacute;a Airport B&amp;B">
                 </picture>
             </a>
-            <!--contenedor de las 2 imagenes de redes sociales-->
+            <!--contenedor de las 3 imagenes: Facebook, Booking y Google-->
             <div class="sociales">
                 <a href="https://www.facebook.com/Casamariabb/">
                     <img class="social_img_class_00" src="../../images/facebooklogo.webp" alt="Casa Mar&iacute;a on Facebook"
@@ -183,6 +184,10 @@
                 <a
                     href="https://www.booking.com/hotel/cr/casa-maria-aeropuerto.html">
                     <img class="social_img_class_00" src="../../images/bookinglogo.png" alt="Casa Mar&iacute;a on Booking.com"
+                        width="96" height="96" loading="lazy">
+                </a>
+                <a href="https://www.google.com/travel/hotels/entity/ChkI5YWd74jPmakHGg0vZy8xMWNzNmx4d2ZzEAE?hl=en">
+                    <img class="social_img_class_00" src="../../images/googlelogo.png" alt="Casa Mar&iacute;a on Google Hotels"
                         width="96" height="96" loading="lazy">
                 </a>
             </div>

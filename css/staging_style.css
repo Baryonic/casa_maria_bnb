@@ -3,12 +3,23 @@
    ==================================================================
    Es "counter smells" tal cual (css/counter_smells.css vale para los dos) y aqui
    solo va lo que cambia: en el hero de la galeria, el boton, las flechas y los
-   puntos son de cristal liquido.
+   puntos son de cristal liquido; en la portada, la foto ocupa todo el hero, el
+   nombre va suelto encima, "Reserva directo" es del mismo cristal que las flechas
+   y la franja del aeropuerto y el bloque de coliving son verde claro.
 
    La refraccion la dibuja js/vidrio.js: mete en cada boton un <span class="vidrio">
    con un <canvas>. Aqui va su tamaño y lo que se ve ENCIMA del cristal (borde,
    brillo), igual que en el panel de Universe.
-   Solo lo cargan las dos paginas de galeria (es / en). */
+   El menu, en todas las paginas, es del mismo cristal con un velo blanco del 80 %.
+   Lo cargan todas las paginas, siempre DESPUES de counter_smells.css. */
+
+/* letra de mano clara para las palabras de la anfitriona; solo se descarga donde se usa */
+@font-face {
+    font-family: "Handlee";
+    src: url("../fonts/handlee-latin.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
 
 /* con los otros estilos, el cristal no se ve ni ocupa */
 .vidrio {
@@ -49,7 +60,7 @@ html[data-estilo="staging-style"] {
         transition: background-color .2s;
     }
 
-    & :is(.cta, .hero_btn, .hero_punto):hover:not(:disabled) .vidrio::after {
+    & :is(.cta, .hero_btn, .hero_punto, .boton_claro):hover:not(:disabled) .vidrio::after {
         background-color: rgba(255, 255, 255, .14);
     }
 
@@ -61,6 +72,76 @@ html[data-estilo="staging-style"] {
 
     & .vidrio_css .vidrio canvas {
         display: none;
+    }
+
+    /* --- menu: cristal al 80 % ----------------------------------------
+       Pasa por encima de toda la pagina, no solo de una foto, y el lienzo de js/vidrio.js
+       no puede copiar la pagina: aqui el esmerilado lo hace el navegador (backdrop-filter),
+       con la misma saturacion y el mismo reflejo que las demas piezas.
+       --opaco es la opacidad del velo: 0 transparente, 1 blanco del todo. */
+
+    --color_acento: #0b3d2c;        /* donde el estilo ponia rojo */
+    --color_acento_oscuro: #006048;
+    --verde_claro: #dcecd8;         /* la hoja clara del logo, muy aclarada: fondos y botones */
+    --verde_hoja: #98c890;          /* la hoja clara del logo tal cual: marcas finas */
+    --opaco: .8;
+    --alto_menu: 66px;              /* lo mide js/comun.js; esto es para que no salte al cargar */
+
+    & .menu_nav_class {
+        position: relative;
+        background: none;
+    }
+
+    & header.menu_desplazado .menu_nav_class {
+        border-bottom: 0;
+    }
+
+    & .menu_nav_class::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+            linear-gradient(160deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, 0) 40%),
+            rgba(255, 255, 255, var(--opaco));
+        -webkit-backdrop-filter: blur(11px) saturate(2.05);
+        backdrop-filter: blur(11px) saturate(2.05);
+        box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .75), 0 1px 0 rgba(0, 0, 0, .12), 0 8px 24px rgba(0, 0, 0, .12);
+    }
+
+    /* donde se esta (pagina e idioma): raya verde claro y letra oscura, sin rojo.
+       La letra no va en verde claro porque sobre blanco no se leeria */
+    & .menu_a[aria-current="page"] .menu_p,
+    & .menu_idioma_actual {
+        color: var(--color_texto);
+        background: linear-gradient(var(--verde_hoja), var(--verde_hoja)) 0 100% / 100% 3px no-repeat content-box;
+        background-origin: content-box;     /* la raya mide lo que las letras, sin el margen de los lados */
+        box-shadow: none;
+    }
+
+    & .menu_a:hover .menu_p,
+    & .menu_a:focus-visible .menu_p,
+    & .menu_idioma .menu_a:hover {
+        color: var(--verde);
+    }
+
+    & .menu_nav_class a:focus-visible {
+        outline-color: var(--verde);
+    }
+
+    /* la foto de la portada y de la galeria empieza debajo del menu: si no, arriba del
+       todo no habria nada que ver a traves del cristal */
+    & .inicio_hero,
+    & .galeria .hero {
+        margin-top: calc(-1 * var(--alto_menu));
+    }
+
+    & .galeria .hero {
+        height: calc(min(78vh, 620px) + var(--alto_menu));
+    }
+
+    & .hero_btn {
+        top: calc(50% + var(--alto_menu) / 2);
     }
 
     /* --- boton "Ver Galeria" y flechas -------------------------------- */
@@ -125,5 +206,196 @@ html[data-estilo="staging-style"] {
 
     & .hero_punto.activo .vidrio::after {
         background-color: rgba(255, 255, 255, .85);
+    }
+
+    /* --- portada: una sola foto a todo lo ancho ----------------------- */
+
+    & .inicio_hero {
+        display: flex;
+        align-items: stretch;
+        min-height: calc(clamp(520px, 43vw, 700px) + var(--alto_menu));
+        background: #4a4f4c;        /* mientras llega la foto, y si no llega */
+    }
+
+    & .inicio_hero picture,
+    & .inicio_hero_img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        min-height: 0;
+        max-height: none;
+        aspect-ratio: auto;
+    }
+
+    & .inicio_hero_img {
+        object-position: 50% 20%;   /* deja ver mas techo: es el fondo liso del nombre */
+    }
+
+    /* sombra solo detras de los botones: los manteles claros se comian los dos enlaces */
+    & .inicio_hero::after {
+        content: "";
+        background: radial-gradient(ellipse 42rem 15rem at calc(var(--lado) + 17rem) 100%,
+            rgba(18, 16, 14, .75) 0%, rgba(18, 16, 14, .6) 45%, rgba(18, 16, 14, 0) 100%);
+    }
+
+    /* el nombre arriba, sobre el techo gris, y los botones abajo, sobre el suelo:
+       los cuadros, las mesas y las plantas quedan libres en medio */
+    & .inicio_hero_texto {
+        justify-content: flex-start;
+        width: 100%;
+        max-width: none;
+        padding: calc(var(--alto_menu) + 2.25rem) var(--lado) 2rem;
+    }
+
+    & .inicio_hero_botones {
+        align-items: center;
+        gap: .75rem 1.75rem;
+        margin-top: auto;
+    }
+
+    /* letras sueltas sobre la foto: la misma sombra que en el hero de la galeria */
+    & .inicio_hero h1,
+    & .inicio_hero_lema,
+    & .inicio_hero_botones .boton_verde,
+    & .inicio_hero_botones .boton_whatsapp {
+        text-shadow: 0 1px 2px rgba(0, 0, 0, .85), 0 0 6px rgba(0, 0, 0, .6), 0 0 18px rgba(0, 0, 0, .7);
+    }
+
+    & .inicio_hero_lema {
+        max-width: none;
+        margin: .6rem 0 2rem;
+        font-weight: 600;
+    }
+
+    & .inicio_hero_botones .boton_verde .icono,
+    & .inicio_hero_botones .boton_whatsapp .icono_whatsapp {
+        filter: drop-shadow(0 0 3px rgba(0, 0, 0, .9));
+    }
+
+    /* el mismo cristal translucido que las flechas de la galeria */
+    & .inicio_hero_botones .boton_claro,
+    & .inicio_hero_botones .boton_claro:hover {
+        position: relative;
+        isolation: isolate;
+        margin: 0;
+        border-color: transparent;
+        border-radius: 7px;
+        background: none;
+        color: #0b3d2c;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+    }
+
+    & .inicio_hero_botones .boton_claro .vidrio {
+        inset: -2px;                /* tapa tambien el borde transparente del boton */
+    }
+
+    & .inicio_hero_botones .boton_claro .vidrio::after {
+        background-color: rgba(255, 255, 255, .68);
+    }
+
+    & .inicio_hero_botones .boton_claro:hover .vidrio::after {
+        background-color: rgba(255, 255, 255, .85);
+    }
+
+    /* la franja de debajo y el bloque de coliving: el verde de la hoja clara del logo, muy aclarado */
+    & .inicio_aeropuerto,
+    & .inicio_coliving {
+        background: var(--verde_claro);
+    }
+
+    /* --- botones: verde claro con letra verde oscura (9.9:1) ------------ */
+
+    & main > :not(.inicio_hero) .boton_verde,
+    & .contacto_botones .boton_whatsapp {
+        background: var(--verde_claro);
+        border-color: var(--verde_claro);
+        color: #0b3d2c;
+    }
+
+    & main > :not(.inicio_hero) .boton_verde:hover,
+    & .contacto_botones .boton_whatsapp:hover {
+        background: var(--verde_hoja);
+        border-color: var(--verde_hoja);
+    }
+
+    /* enlaces de texto: el verde de la hoja del logo, oscurecido lo justo para leerse
+       sobre blanco (4.6:1). No los que son una foto, ni los del mapa */
+    & .servicios_todos > summary,
+    & :is(main, .aviso_legal) a:not(.boton, :has(img), .leaflet-container *) {
+        background: none;
+        color: #39842c;
+    }
+
+    & .servicios_todos > summary:hover,
+    & :is(main, .aviso_legal) a:not(.boton, :has(img), .leaflet-container *):hover {
+        color: #2f6d24;
+    }
+
+    /* --- su anfitriona: sus palabras y su firma, como escritas a mano ---- */
+
+    & .anfitriona_cita,
+    & .anfitriona_firma {
+        font-family: "Handlee", "Asap", "Segoe UI", sans-serif;
+        font-weight: 400;           /* solo tiene un grosor: la negrita saldria falsa */
+    }
+
+    & .anfitriona_cita {
+        font-size: 1.35rem;         /* de trazo mas pequeño y fino que Asap */
+        line-height: 1.5;
+    }
+
+    & .anfitriona_firma {
+        margin-top: 1rem;
+        font-size: 2.1rem;
+        line-height: 1.2;
+    }
+}
+
+/* --- portada, habitaciones: la doble en grande y las otras dos al lado ---
+   La altura la marcan las dos de la derecha y la foto grande llena la suya: los dos lados
+   acaban a la vez, sin hueco debajo de la doble. Con esta columna la foto grande queda
+   casi en su proporcion (3:2) en el ordenador, asi que apenas se recorta. */
+@media (min-width: 701px) {
+    html[data-estilo="staging-style"] {
+        & .habitaciones_tira {
+            grid-template-columns: minmax(0, 1fr) clamp(13rem, 27%, 19rem);
+        }
+
+        & .habitaciones_tira li:first-child a {
+            height: 100%;
+        }
+
+        & .habitaciones_tira li:first-child .habitaciones_tira_foto {
+            position: relative;
+            flex: 1;
+        }
+
+        & .habitaciones_tira li:first-child img {
+            position: absolute;
+            inset: 0;
+            height: 100%;
+            aspect-ratio: auto;
+        }
+    }
+}
+
+@media (max-width: 700px) {
+    html[data-estilo="staging-style"] {
+        --alto_menu: 109px;         /* el menu va en dos lineas */
+
+        & .galeria .hero {
+            height: calc(500px + var(--alto_menu));
+        }
+
+        & .hero_btn {
+            top: calc(130px + var(--alto_menu));
+        }
+    }
+}
+
+/* quien pide menos transparencias en su sistema ve el menu blanco */
+@media (prefers-reduced-transparency: reduce) {
+    html[data-estilo="staging-style"] {
+        --opaco: 1;
     }
 }

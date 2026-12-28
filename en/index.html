@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="../css/style.css">
     <!--segundo estilo y selector de estilos (fase de pruebas); el script va sin defer para que no parpadee-->
     <link rel="stylesheet" href="../css/counter_smells.css">
+    <link rel="stylesheet" href="../css/staging_style.css">
     <script src="../js/estilos.js"></script>
     <link rel="icon" type="image/png" href="../favicon.png">
     <!--la misma pagina en el otro idioma (espanol / ingles)-->
@@ -37,12 +38,16 @@
     <meta property="og:image" content="https://casamariaairport.com/images/foto01.jpg">
     <meta property="og:locale" content="en_US">
     <!--la foto del hero se pide cuanto antes, es lo primero que se ve-->
-    <link rel="preload" as="image" type="image/webp" href="../images/foto10.webp"
-        imagesrcset="../images/foto10-640.webp 640w, ../images/foto10.webp 1024w, ../images/foto10-2x.webp 2048w" imagesizes="100vw" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" href="../images/foto08.webp"
+        imagesrcset="../images/foto08.webp 1024w, ../images/foto08-2x.webp 2048w" imagesizes="(max-width: 700px) 900px, 100vw" fetchpriority="high">
     <!--titulo de la pagina-->
     <title>Casa Mar&iacute;a Airport B&amp;B | Alajuela, Costa Rica</title>
     <!--script comun que mantiene el menu fijo en la parte de arriba-->
     <script src="../js/comun.js" defer></script>
+    <!--form that opens WhatsApp with the booking message already written-->
+    <script src="../js/reserva.js" defer></script>
+    <!--liquid glass of the booking button (only with the staging-style)-->
+    <script src="../js/vidrio.js" defer></script>
     <!--datos del mapa compartidos con la pagina de contacto-->
     <script src="../js/mapa.js" defer></script>
     <!--script de la portada: carga el mapa solo cuando se acerca a la pantalla-->
@@ -164,8 +169,8 @@
             <!--logo de Casa Maria (enviado por la propietaria): lleva a la portada de este idioma-->
             <a class="menu_logo" href="index.html">
                 <picture>
-                    <source type="image/webp" srcset="../images/logo_casamaria-96.webp">
-                    <img src="../images/logo_casamaria-96.png" width="413" height="96" alt="Casa Mar&iacute;a Airport B&amp;B">
+                    <source type="image/webp" srcset="../images/logo_casamaria_cristal-96.webp">
+                    <img src="../images/logo_casamaria_cristal-96.png" width="413" height="96" alt="Casa Mar&iacute;a Airport B&amp;B">
                 </picture>
             </a>
             <ul class="menu_ul_class">
@@ -208,18 +213,18 @@
         <!--1. HERO: foto a todo lo ancho, titulo y los tres botones principales-->
         <section class="inicio_hero" aria-labelledby="inicio_titulo">
             <picture>
-                <source type="image/webp" srcset="../images/foto10-640.webp 640w, ../images/foto10.webp 1024w, ../images/foto10-2x.webp 2048w"
-                    sizes="100vw">
-                <img class="inicio_hero_img" src="../images/foto10.jpg" width="1024" height="683" fetchpriority="high"
+                <source type="image/webp" srcset="../images/foto08.webp 1024w, ../images/foto08-2x.webp 2048w"
+                    sizes="(max-width: 700px) 900px, 100vw">
+                <img class="inicio_hero_img" src="../images/foto08.jpg" width="1024" height="683" fetchpriority="high"
                     loading="eager"
-                    alt="Common area at Casa Mar&iacute;a with an indoor garden, armchairs and a dining area, all lit up">
+                    alt="Open-air dining area at Casa Mar&iacute;a: tables, a large painting of a tree with calla lilies and the indoor garden">
             </picture>
             <div class="inicio_hero_texto">
                 <h1 id="inicio_titulo">Casa Mar&iacute;a Airport B&amp;B</h1>
                 <p class="inicio_hero_lema">Less than 2 km (1.2 miles) from Juan Santamar&iacute;a International Airport</p>
                 <div class="inicio_hero_botones">
-                    <a class="boton boton_claro" href="https://www.booking.com/hotel/cr/casa-maria-aeropuerto.html"
-                        target="_blank" rel="noopener">Check availability</a>
+                    <a class="boton boton_claro" data-reserva href="https://wa.me/50687039005?text=Hello%2C%20I%27d%20like%20to%20book%20at%20Casa%20Mar%C3%ADa%20Airport%20B%26B."
+                        target="_blank" rel="noopener">Book direct</a>
                     <a class="boton boton_verde" href="mailto:azulaire@gmail.com">
                         <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_correo" /></svg>
                         Email us</a>
@@ -428,8 +433,8 @@
                     <a href="views/galeria.html">
                         <picture>
                             <source type="image/webp"
-                                srcset="../images/foto21-480.webp 480w, ../images/foto21.webp 1024w"
-                                sizes="(min-width: 900px) 340px, (min-width: 560px) 45vw, 50vw">
+                                srcset="../images/foto21-480.webp 480w, ../images/foto21.webp 1024w, ../images/foto21-2x.webp 2048w"
+                                sizes="(min-width: 700px) 770px, 100vw">
                             <img src="../images/foto21.jpg" width="1024" height="683" loading="lazy" decoding="async"
                                 alt="Walkway beside the garden with plants and chairs">
                         </picture>
@@ -450,10 +455,10 @@
                     <a href="views/galeria.html">
                         <picture>
                             <source type="image/webp"
-                                srcset="../images/foto08-480.webp 480w, ../images/foto08.webp 1024w"
+                                srcset="../images/foto10-480.webp 480w, ../images/foto10.webp 1024w"
                                 sizes="(min-width: 900px) 340px, (min-width: 560px) 45vw, 50vw">
-                            <img src="../images/foto08.jpg" width="1024" height="683" loading="lazy" decoding="async"
-                                alt="Covered dining area with tables next to the plants">
+                            <img src="../images/foto10.jpg" width="1024" height="683" loading="lazy" decoding="async"
+                                alt="Common area at Casa Mar&iacute;a with an indoor garden, armchairs and a dining area, all lit up">
                         </picture>
                     </a>
                 </li>
@@ -483,8 +488,8 @@
                     <a href="views/galeria.html">
                         <picture>
                             <source type="image/webp"
-                                srcset="../images/foto22-480.webp 480w, ../images/foto22.webp 1024w"
-                                sizes="(min-width: 900px) 340px, (min-width: 560px) 45vw, 50vw">
+                                srcset="../images/foto22-480.webp 480w, ../images/foto22.webp 1024w, ../images/foto22-2x.webp 2048w"
+                                sizes="(min-width: 700px) 770px, 100vw">
                             <img src="../images/foto22.jpg" width="1024" height="683" loading="lazy" decoding="async"
                                 alt="Room with two beds, an armchair and air conditioning">
                         </picture>
@@ -506,7 +511,7 @@
                         <picture class="habitaciones_tira_foto">
                             <source type="image/webp"
                                 srcset="../images/habitacion_doble_terraza-640.webp 640w, ../images/habitacion_doble_terraza.webp 1430w"
-                                sizes="(min-width: 700px) 340px, 150px">
+                                sizes="(min-width: 700px) 820px, 100vw">
                             <img src="../images/habitacion_doble_terraza.jpg" width="1430" height="953" loading="lazy"
                                 decoding="async" alt="">
                         </picture>
@@ -522,7 +527,7 @@
                         <picture class="habitaciones_tira_foto">
                             <source type="image/webp"
                                 srcset="../images/habitacion_triple_confort-640.webp 640w, ../images/habitacion_triple_confort.webp 1430w"
-                                sizes="(min-width: 700px) 340px, 150px">
+                                sizes="(min-width: 700px) 650px, 100vw">
                             <img src="../images/habitacion_triple_confort.jpg" width="1430" height="953" loading="lazy"
                                 decoding="async" alt="">
                         </picture>
@@ -534,11 +539,14 @@
                 </li>
                 <li>
                     <a href="views/precios.html#habitaciones">
-                        <!--no photo yet: neutral drawing-->
-                        <div class="habitacion_sin_foto">
-                            <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_cama" /></svg>
-                            <span>Photo coming soon</span>
-                        </div>
+                        <!--photo confirmed (2026-12-28)-->
+                        <picture class="habitaciones_tira_foto">
+                            <source type="image/webp"
+                                srcset="../images/foto49-480.webp 480w, ../images/foto49.webp 1024w, ../images/foto49-2x.webp 2048w"
+                                sizes="(min-width: 700px) 650px, 100vw">
+                            <img src="../images/foto49.jpg" width="1024" height="683" loading="lazy"
+                                decoding="async" alt="">
+                        </picture>
                         <div class="habitaciones_tira_texto">
                             <h3>Small room</h3>
                             <span class="habitaciones_desde">Ask for the price</span>
@@ -645,8 +653,8 @@
                 <p>Guests loved walking around the neighborhood!</p>
                 <p>Great location - <a href="views/contacto.html">See the map</a></p>
                 <p class="alrededores_reserva">
-                    <a href="https://www.booking.com/hotel/cr/casa-maria-aeropuerto.html" target="_blank"
-                        rel="noopener">Check availability</a>
+                    <a data-reserva href="https://wa.me/50687039005?text=Hello%2C%20I%27d%20like%20to%20book%20at%20Casa%20Mar%C3%ADa%20Airport%20B%26B." target="_blank"
+                        rel="noopener">Book direct</a>
                 </p>
             </div>
 
@@ -750,7 +758,7 @@
                         alt="Casa Mar&iacute;a Airport B&amp;B">
                 </picture>
             </a>
-            <!--contenedor de las 2 imagenes de redes sociales-->
+            <!--contenedor de las 3 imagenes: Facebook, Booking y Google-->
             <div class="sociales">
                 <a href="https://www.facebook.com/Casamariabb/">
                     <img class="social_img_class_00" src="../images/facebooklogo.webp" alt="Casa Mar&iacute;a on Facebook"
@@ -759,6 +767,10 @@
                 <a
                     href="https://www.booking.com/hotel/cr/casa-maria-aeropuerto.html">
                     <img class="social_img_class_00" src="../images/bookinglogo.png" alt="Casa Mar&iacute;a on Booking.com"
+                        width="96" height="96" loading="lazy">
+                </a>
+                <a href="https://www.google.com/travel/hotels/entity/ChkI5YWd74jPmakHGg0vZy8xMWNzNmx4d2ZzEAE?hl=en">
+                    <img class="social_img_class_00" src="../images/googlelogo.png" alt="Casa Mar&iacute;a on Google Hotels"
                         width="96" height="96" loading="lazy">
                 </a>
             </div>
