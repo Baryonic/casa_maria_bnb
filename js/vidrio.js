@@ -1,5 +1,5 @@
-// Cristal liquido en el hero de la galeria (solo con el estilo "staging-style"): el boton
-// "Ver Galeria", las flechas y los puntos.
+// Cristal liquido sobre la foto del hero (solo con el estilo "staging-style"): en la galeria,
+// el boton "Ver Galeria", las flechas y los puntos; en la portada, el boton "Reserva directo".
 //
 // Es el mismo cristal que el panel de Universe (Liquid Crystal UI): el canto curvo
 // desvia la luz segun la ley de Snell y el centro va esmerilado. Alli el fondo es un
@@ -30,9 +30,12 @@
     const ANCHO_ESCENA = 1600;   // px: tope de la copia de las fotos (los archivos tienen 1024)
 
     const raiz = document.documentElement;
-    const hero = document.querySelector('.galeria .hero');
-    const pista = hero && hero.querySelector('.hero_pista');
-    if (!pista) return;
+    const hero = document.querySelector('.galeria .hero, .inicio_hero');
+    if (!hero) return;
+    // lo que se desliza: la tira de fotos de la galeria. En la portada hay una sola foto, quieta
+    const pista = hero.querySelector('.hero_pista') || hero;
+    const HUECOS = '.hero_slide, .inicio_hero picture';
+    const BOTONES = '.hero_overlay .cta, .hero_btn, .hero_punto, .inicio_hero_botones .boton_claro';
 
 
     /* ------------------------------------------------------------------
@@ -193,7 +196,7 @@ void main() {
 
     // mete en cada boton el <span> del cristal con su lienzo (el css da tamaño y sitio)
     function montar() {
-        const botones = hero.querySelectorAll('.hero_overlay .cta, .hero_btn, .hero_punto');
+        const botones = hero.querySelectorAll(BOTONES);
         return Array.prototype.map.call(botones, function (boton) {
             const cristal = document.createElement('span');
             cristal.className = 'vidrio';
@@ -259,7 +262,7 @@ void main() {
         escena.fillStyle = getComputedStyle(hero).backgroundColor;
         escena.fillRect(0, 0, w, h);
         escena.setTransform(w / caja.width, 0, 0, h / caja.height, 0, 0);
-        pista.querySelectorAll('.hero_slide').forEach(function (hueco) {
+        hero.querySelectorAll(HUECOS).forEach(function (hueco) {
             const foto = hueco.querySelector('img');
             const c = hueco.getBoundingClientRect();
             const x = c.left - caja.left;
@@ -269,13 +272,15 @@ void main() {
             const k = Math.max(c.width / foto.naturalWidth, c.height / foto.naturalHeight);
             const fw = foto.naturalWidth * k;
             const fh = foto.naturalHeight * k;
+            // object-position en tanto por ciento (50% 50% si no se ha puesto otra cosa)
+            const sitio = getComputedStyle(foto).objectPosition.split(' ').map(parseFloat);
             // se dibuja la foto entera y se recorta el hueco: con srcset, naturalWidth no son los
             // pixeles reales del archivo y un recorte de origen caeria en otra parte de la foto
             escena.save();
             escena.beginPath();
             escena.rect(x, y, c.width, c.height);
             escena.clip();
-            escena.drawImage(foto, x + (c.width - fw) / 2, y + (c.height - fh) / 2, fw, fh);
+            escena.drawImage(foto, x + (c.width - fw) * sitio[0] / 100, y + (c.height - fh) * sitio[1] / 100, fw, fh);
             escena.restore();
         });
     }
