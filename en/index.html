@@ -43,6 +43,8 @@
     <title>Casa Mar&iacute;a Airport B&amp;B | Alajuela, Costa Rica</title>
     <!--script comun que mantiene el menu fijo en la parte de arriba-->
     <script src="../js/comun.js" defer></script>
+    <!--form that opens WhatsApp with the booking message already written-->
+    <script src="../js/reserva.js" defer></script>
     <!--datos del mapa compartidos con la pagina de contacto-->
     <script src="../js/mapa.js" defer></script>
     <!--script de la portada: carga el mapa solo cuando se acerca a la pantalla-->
@@ -219,8 +221,8 @@
                 <h1 id="inicio_titulo">Casa Mar&iacute;a Airport B&amp;B</h1>
                 <p class="inicio_hero_lema">Less than 2 km (1.2 miles) from Juan Santamar&iacute;a International Airport</p>
                 <div class="inicio_hero_botones">
-                    <a class="boton boton_claro" href="https://www.booking.com/hotel/cr/casa-maria-aeropuerto.html"
-                        target="_blank" rel="noopener">Check availability</a>
+                    <a class="boton boton_claro" data-reserva href="https://wa.me/50687039005?text=Hello%2C%20I%27d%20like%20to%20book%20at%20Casa%20Mar%C3%ADa%20Airport%20B%26B."
+                        target="_blank" rel="noopener">Book direct</a>
                     <a class="boton boton_verde" href="mailto:azulaire@gmail.com">
                         <svg class="icono" aria-hidden="true" focusable="false"><use href="#i_correo" /></svg>
                         Email us</a>
@@ -646,8 +648,8 @@
                 <p>Guests loved walking around the neighborhood!</p>
                 <p>Great location - <a href="views/contacto.html">See the map</a></p>
                 <p class="alrededores_reserva">
-                    <a href="https://www.booking.com/hotel/cr/casa-maria-aeropuerto.html" target="_blank"
-                        rel="noopener">Check availability</a>
+                    <a data-reserva href="https://wa.me/50687039005?text=Hello%2C%20I%27d%20like%20to%20book%20at%20Casa%20Mar%C3%ADa%20Airport%20B%26B." target="_blank"
+                        rel="noopener">Book direct</a>
                 </p>
             </div>
 
