@@ -7,7 +7,7 @@
     <!--meta viewport para que el navegador cargue la web desde diferentes dispositivos-->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!--descripcion de la pagina web-->
-    <meta name="description" content="Hostal en Alajuela, Costa Rica">
+    <meta name="description" content="Bed and breakfast en Alajuela, Costa Rica, a menos de 2 km del aeropuerto internacional Juan Santamar&iacute;a">
     <!--palabras clave para el buscador-->
     <meta name="keywords"
         content="Hostal, Hotel, B&B, Alajuela, Costa Rica, Hospedaje, Alojamiento, Casa Mar&iacute;a, Bed and Breakfast, Hostel">
@@ -24,19 +24,62 @@
     <script src="js/estilos.js"></script>
     <link rel="icon" type="image/png" href="favicon.png">
     <!--la misma pagina en el otro idioma (espanol / ingles)-->
-    <link rel="alternate" hreflang="es" href="index.html">
-    <link rel="alternate" hreflang="en" href="en/index.html">
+    <link rel="alternate" hreflang="es" href="https://casamariaairport.com/">
+    <link rel="alternate" hreflang="en" href="https://casamariaairport.com/en/">
+    <link rel="alternate" hreflang="x-default" href="https://casamariaairport.com/en/">
+    <link rel="canonical" href="https://casamariaairport.com/">
+    <!--vista previa al compartir el enlace (WhatsApp, Facebook)-->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Casa Mar&iacute;a Airport B&amp;B">
+    <meta property="og:title" content="Casa Mar&iacute;a Airport B&amp;B | Alajuela, Costa Rica">
+    <meta property="og:description" content="Bed and breakfast en Alajuela, Costa Rica, a menos de 2 km del aeropuerto internacional Juan Santamar&iacute;a">
+    <meta property="og:url" content="https://casamariaairport.com/">
+    <meta property="og:image" content="https://casamariaairport.com/images/foto01.jpg">
+    <meta property="og:locale" content="es_CR">
     <!--la foto del hero se pide cuanto antes, es lo primero que se ve-->
     <link rel="preload" as="image" type="image/webp" href="images/foto10.webp"
         imagesrcset="images/foto10-640.webp 640w, images/foto10.webp 1024w, images/foto10-2x.webp 2048w" imagesizes="100vw" fetchpriority="high">
     <!--titulo de la pagina-->
-    <title>Casa Mar&iacute;a Airport B&B</title>
+    <title>Casa Mar&iacute;a Airport B&amp;B | Alajuela, Costa Rica</title>
     <!--script comun que mantiene el menu fijo en la parte de arriba-->
     <script src="js/comun.js" defer></script>
     <!--datos del mapa compartidos con la pagina de contacto-->
     <script src="js/mapa.js" defer></script>
     <!--script de la portada: carga el mapa solo cuando se acerca a la pantalla-->
     <script src="js/inicio.js" defer></script>
+    <!--datos del alojamiento para los buscadores (schema.org)-->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BedAndBreakfast",
+      "@id": "https://casamariaairport.com/#casa-maria",
+      "name": "Casa María Airport B&B",
+      "url": "https://casamariaairport.com/",
+      "image": "https://casamariaairport.com/images/foto01.jpg",
+      "telephone": "+506 8703 9005",
+      "email": "azulaire@gmail.com",
+      "priceRange": "$70-$85",
+      "currenciesAccepted": "USD",
+      "checkinTime": "15:00",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Calle La Empacadora, 300 m norte del Super Santiago, Río Segundo",
+        "addressLocality": "Alajuela",
+        "postalCode": "20109",
+        "addressCountry": "CR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 10.0053894,
+        "longitude": -84.187647
+      },
+      "numberOfRooms": 6,
+      "sameAs": [
+        "https://www.facebook.com/Casamariabb/",
+        "https://www.booking.com/hotel/cr/casa-maria-aeropuerto.html"
+      ]
+    }
+    </script>
 </head>
 
 <body class="home">
@@ -714,7 +757,7 @@
                         width="256" height="256" loading="lazy">
                 </a>
                 <a
-                    href="https://www.booking.com/hotel/cr/casa-maria-aeropuerto.es.html?aid=818286&label=affnetcj-15734352_pub-2470763_site-9042334_pname-Sovrn+Inc_clkid-ms52d50te603mefq01ydx_cjevent-a17a2cfa8abc11f1829600b70a18b8fc&utm_source=affnetcj&utm_medium=bannerindex&utm_campaign=es&utm_term=index-15734352">
+                    href="https://www.booking.com/hotel/cr/casa-maria-aeropuerto.es.html">
                     <img class="social_img_class_00" src="images/bookinglogo.png" alt="Casa María en Booking.com"
                         width="96" height="96" loading="lazy">
                 </a>
