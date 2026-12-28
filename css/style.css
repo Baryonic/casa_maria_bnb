@@ -2070,6 +2070,12 @@ button:focus-visible,
     white-space: nowrap;
 }
 
+/* en lugar del precio, un enlace de WhatsApp; alto de sobra para el dedo */
+.habitacion_consultar {
+    padding: .5rem 0;
+    font-weight: 700;
+}
+
 /* "por noche" mas pequeño que la cifra: la linea cabe entera en la tarjeta */
 .habitacion_precio small {
     font-size: .75em;
