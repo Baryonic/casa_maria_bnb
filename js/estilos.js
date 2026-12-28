@@ -8,6 +8,10 @@
 // - El estilo elegido se guarda en este navegador y vale para todas las paginas.
 // - Para enviar un enlace con un estilo ya puesto: index.html?estilo=counter-smells
 //
+// En la web de verdad (casamariaairport.com) no hay boton ni eleccion: siempre el estilo
+// de EN_PRODUCCION. El boton solo sale en las pruebas (GitHub Pages, este ordenador...).
+// Asi el archivo es el mismo en las dos ramas y no hay nada que cambiar al publicar.
+//
 // Para añadir otro estilo: una linea mas en ESTILOS y su hoja de css.
 // Cuando haya uno elegido: borrar este archivo, sus <script> y los css que sobren.
 
@@ -21,6 +25,8 @@
         { id: 'staging-style', nombre: 'staging-style', barra: '#ffffff' }
     ];
     const CLAVE = 'casa_maria_estilo';
+    const EN_PRODUCCION = 'soft-green';   // cuando staging-style este terminado: 'staging-style'
+    const produccion = /(^|\.)casamariaairport\.com$/.test(window.location.hostname);
     const raiz = document.documentElement;
     const ingles = raiz.lang === 'en';
 
@@ -44,6 +50,11 @@
         raiz.setAttribute('data-estilo', ESTILOS[i].id);
         const barra = document.querySelector('meta[name="theme-color"]');
         if (barra) barra.setAttribute('content', ESTILOS[i].barra);
+    }
+
+    if (produccion) {
+        aplicar(posicion(EN_PRODUCCION));
+        return;
     }
 
     // manda el enlace (?estilo=...), despues lo guardado y si no el primero
