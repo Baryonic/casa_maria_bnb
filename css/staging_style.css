@@ -12,6 +12,14 @@
    brillo), igual que en el panel de Universe.
    Lo cargan la portada y la galeria (es / en), siempre DESPUES de counter_smells.css. */
 
+/* letra de mano clara para las palabras de la anfitriona; solo se descarga donde se usa */
+@font-face {
+    font-family: "Handlee";
+    src: url("../fonts/handlee-latin.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
 /* con los otros estilos, el cristal no se ve ni ocupa */
 .vidrio {
     display: none;
@@ -222,5 +230,24 @@ html[data-estilo="staging-style"] {
     & .inicio_aeropuerto,
     & .inicio_coliving {
         background: #dcecd8;
+    }
+
+    /* --- su anfitriona: sus palabras y su firma, como escritas a mano ---- */
+
+    & .anfitriona_cita,
+    & .anfitriona_firma {
+        font-family: "Handlee", "Asap", "Segoe UI", sans-serif;
+        font-weight: 400;           /* solo tiene un grosor: la negrita saldria falsa */
+    }
+
+    & .anfitriona_cita {
+        font-size: 1.35rem;         /* de trazo mas pequeño y fino que Asap */
+        line-height: 1.5;
+    }
+
+    & .anfitriona_firma {
+        margin-top: 1rem;
+        font-size: 2.1rem;
+        line-height: 1.2;
     }
 }
