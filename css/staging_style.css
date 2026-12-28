@@ -3,12 +3,14 @@
    ==================================================================
    Es "counter smells" tal cual (css/counter_smells.css vale para los dos) y aqui
    solo va lo que cambia: en el hero de la galeria, el boton, las flechas y los
-   puntos son de cristal liquido.
+   puntos son de cristal liquido; en la portada, la foto ocupa todo el hero, el
+   nombre va suelto encima, "Reserva directo" es del mismo cristal que las flechas
+   y la franja del aeropuerto es verde claro.
 
    La refraccion la dibuja js/vidrio.js: mete en cada boton un <span class="vidrio">
    con un <canvas>. Aqui va su tamaño y lo que se ve ENCIMA del cristal (borde,
    brillo), igual que en el panel de Universe.
-   Solo lo cargan las dos paginas de galeria (es / en). */
+   Lo cargan la portada y la galeria (es / en), siempre DESPUES de counter_smells.css. */
 
 /* con los otros estilos, el cristal no se ve ni ocupa */
 .vidrio {
@@ -49,7 +51,7 @@ html[data-estilo="staging-style"] {
         transition: background-color .2s;
     }
 
-    & :is(.cta, .hero_btn, .hero_punto):hover:not(:disabled) .vidrio::after {
+    & :is(.cta, .hero_btn, .hero_punto, .boton_claro):hover:not(:disabled) .vidrio::after {
         background-color: rgba(255, 255, 255, .14);
     }
 
@@ -125,5 +127,99 @@ html[data-estilo="staging-style"] {
 
     & .hero_punto.activo .vidrio::after {
         background-color: rgba(255, 255, 255, .85);
+    }
+
+    /* --- portada: una sola foto a todo lo ancho ----------------------- */
+
+    & .inicio_hero {
+        display: flex;
+        align-items: stretch;
+        min-height: clamp(520px, 43vw, 700px);
+        background: #4a4f4c;        /* mientras llega la foto, y si no llega */
+    }
+
+    & .inicio_hero picture,
+    & .inicio_hero_img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        min-height: 0;
+        max-height: none;
+        aspect-ratio: auto;
+    }
+
+    & .inicio_hero_img {
+        object-position: 50% 20%;   /* deja ver mas techo: es el fondo liso del nombre */
+    }
+
+    /* sombra solo detras de los botones: los manteles claros se comian los dos enlaces */
+    & .inicio_hero::after {
+        content: "";
+        background: radial-gradient(ellipse 42rem 15rem at calc(var(--lado) + 17rem) 100%,
+            rgba(18, 16, 14, .75) 0%, rgba(18, 16, 14, .6) 45%, rgba(18, 16, 14, 0) 100%);
+    }
+
+    /* el nombre arriba, sobre el techo gris, y los botones abajo, sobre el suelo:
+       los cuadros, las mesas y las plantas quedan libres en medio */
+    & .inicio_hero_texto {
+        justify-content: flex-start;
+        width: 100%;
+        max-width: none;
+        padding: 2.25rem var(--lado) 2rem;
+    }
+
+    & .inicio_hero_botones {
+        align-items: center;
+        gap: .75rem 1.75rem;
+        margin-top: auto;
+    }
+
+    /* letras sueltas sobre la foto: la misma sombra que en el hero de la galeria */
+    & .inicio_hero h1,
+    & .inicio_hero_lema,
+    & .inicio_hero_botones .boton_verde,
+    & .inicio_hero_botones .boton_whatsapp {
+        text-shadow: 0 1px 2px rgba(0, 0, 0, .85), 0 0 6px rgba(0, 0, 0, .6), 0 0 18px rgba(0, 0, 0, .7);
+    }
+
+    & .inicio_hero_lema {
+        max-width: none;
+        margin: .6rem 0 2rem;
+        font-weight: 600;
+    }
+
+    & .inicio_hero_botones .boton_verde .icono,
+    & .inicio_hero_botones .boton_whatsapp .icono_whatsapp {
+        filter: drop-shadow(0 0 3px rgba(0, 0, 0, .9));
+    }
+
+    /* el mismo cristal translucido que las flechas de la galeria */
+    & .inicio_hero_botones .boton_claro,
+    & .inicio_hero_botones .boton_claro:hover {
+        position: relative;
+        isolation: isolate;
+        margin: 0;
+        border-color: transparent;
+        border-radius: 7px;
+        background: none;
+        color: #0b3d2c;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+    }
+
+    & .inicio_hero_botones .boton_claro .vidrio {
+        inset: -2px;                /* tapa tambien el borde transparente del boton */
+    }
+
+    & .inicio_hero_botones .boton_claro .vidrio::after {
+        background-color: rgba(255, 255, 255, .68);
+    }
+
+    & .inicio_hero_botones .boton_claro:hover .vidrio::after {
+        background-color: rgba(255, 255, 255, .85);
+    }
+
+    /* la franja de debajo: el verde de la hoja clara del logo, muy aclarado */
+    & .inicio_aeropuerto {
+        background: #dcecd8;
     }
 }
