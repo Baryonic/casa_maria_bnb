@@ -82,6 +82,12 @@ html:is([data-estilo="counter-smells"], [data-estilo="staging-style"]) {
         border-radius: var(--radio);
     }
 
+    & .reserva,
+    & .reserva_campos input,
+    & .reserva_campos select {
+        border-radius: var(--radio);
+    }
+
     & .inicio_enlace_mas {
         text-align: left;
     }
