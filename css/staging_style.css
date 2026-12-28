@@ -80,6 +80,8 @@ html[data-estilo="staging-style"] {
        con la misma saturacion y el mismo reflejo que las demas piezas.
        --opaco es la opacidad del velo: 0 transparente, 1 blanco del todo. */
 
+    --color_acento: #0b3d2c;        /* donde el estilo ponia rojo */
+    --color_acento_oscuro: #006048;
     --verde_claro: #dcecd8;         /* la hoja clara del logo, muy aclarada: fondos y botones */
     --verde_hoja: #98c890;          /* la hoja clara del logo tal cual: marcas finas */
     --opaco: .8;
@@ -301,17 +303,46 @@ html[data-estilo="staging-style"] {
         background: var(--verde_claro);
     }
 
-    /* --- botones que eran rojos: verde claro con letra verde oscura ------ */
+    /* --- botones y enlaces: verde claro con letra verde oscura ----------
+       El verde claro va detras y no en la letra: sobre blanco daria un contraste
+       de 1.2:1 y no se leeria. Asi queda en 9.9:1. */
 
-    & main > :not(.inicio_hero) .boton_verde {
+    & main > :not(.inicio_hero) .boton_verde,
+    & .contacto_botones .boton_whatsapp {
         background: var(--verde_claro);
         border-color: var(--verde_claro);
         color: #0b3d2c;
     }
 
-    & main > :not(.inicio_hero) .boton_verde:hover {
+    & main > :not(.inicio_hero) .boton_verde:hover,
+    & .contacto_botones .boton_whatsapp:hover {
         background: var(--verde_hoja);
         border-color: var(--verde_hoja);
+    }
+
+    /* enlaces de texto; no los que son una foto, ni los del mapa */
+    & .servicios_todos > summary,
+    & :is(main, .aviso_legal) a:not(.boton, :has(img), .leaflet-container *) {
+        --fondo: var(--verde_claro);
+        margin-inline: -.2em;       /* las letras siguen alineadas con lo de arriba */
+        padding-inline: .2em;
+        border-radius: 3px;
+        background: linear-gradient(var(--fondo), var(--fondo)) center / 100% 1.6em no-repeat;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+        color: #0b3d2c;
+        text-decoration-thickness: 1px;
+    }
+
+    & .servicios_todos > summary:hover,
+    & :is(main, .aviso_legal) a:not(.boton, :has(img), .leaflet-container *):hover {
+        --fondo: var(--verde_hoja);
+    }
+
+    /* la ficha de la habitacion recorta lo que sobresale: aqui el margen va por dentro */
+    & main .habitacion_precios a.habitacion_consultar:not(.boton) {
+        margin-inline: 0;
+        padding-inline: .4em;
     }
 
     /* --- su anfitriona: sus palabras y su firma, como escritas a mano ---- */
