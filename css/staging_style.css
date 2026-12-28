@@ -303,9 +303,7 @@ html[data-estilo="staging-style"] {
         background: var(--verde_claro);
     }
 
-    /* --- botones y enlaces: verde claro con letra verde oscura ----------
-       El verde claro va detras y no en la letra: sobre blanco daria un contraste
-       de 1.2:1 y no se leeria. Asi queda en 9.9:1. */
+    /* --- botones: verde claro con letra verde oscura (9.9:1) ------------ */
 
     & main > :not(.inicio_hero) .boton_verde,
     & .contacto_botones .boton_whatsapp {
@@ -320,29 +318,17 @@ html[data-estilo="staging-style"] {
         border-color: var(--verde_hoja);
     }
 
-    /* enlaces de texto; no los que son una foto, ni los del mapa */
+    /* enlaces de texto: el verde de la hoja del logo, oscurecido lo justo para leerse
+       sobre blanco (4.6:1). No los que son una foto, ni los del mapa */
     & .servicios_todos > summary,
     & :is(main, .aviso_legal) a:not(.boton, :has(img), .leaflet-container *) {
-        --fondo: var(--verde_claro);
-        margin-inline: -.2em;       /* las letras siguen alineadas con lo de arriba */
-        padding-inline: .2em;
-        border-radius: 3px;
-        background: linear-gradient(var(--fondo), var(--fondo)) center / 100% 1.6em no-repeat;
-        -webkit-box-decoration-break: clone;
-        box-decoration-break: clone;
-        color: #0b3d2c;
-        text-decoration-thickness: 1px;
+        background: none;
+        color: #39842c;
     }
 
     & .servicios_todos > summary:hover,
     & :is(main, .aviso_legal) a:not(.boton, :has(img), .leaflet-container *):hover {
-        --fondo: var(--verde_hoja);
-    }
-
-    /* la ficha de la habitacion recorta lo que sobresale: aqui el margen va por dentro */
-    & main .habitacion_precios a.habitacion_consultar:not(.boton) {
-        margin-inline: 0;
-        padding-inline: .4em;
+        color: #2f6d24;
     }
 
     /* --- su anfitriona: sus palabras y su firma, como escritas a mano ---- */
