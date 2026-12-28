@@ -1,0 +1,40 @@
+# main = PRUEBAS: https://baryonic.github.io/casa_maria_bnb/ (fuera de Google)
+# production = la web de verdad: https://casamariaairport.com (se sube aparte, por SSH)
+#
+# Los archivos del repositorio llevan "index, follow", que es lo que necesita la web de verdad. Aqui, y solo en
+# la copia que publica GitHub, se cambia por "noindex, nofollow". Si alguna pagina se queda sin el, no se publica.
+name: Pruebas en GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Copia fuera de Google
+        run: |
+          mkdir _site
+          git archive HEAD | tar -x -C _site
+          rm -rf _site/.github _site/.htaccess _site/.gitattributes _site/sitemap.xml
+          find _site -name '*.html' -exec sed -i -E 's/<meta name="robots" content="[^"]*">/<meta name="robots" content="noindex, nofollow">/' {} +
+          mal=$(find _site -name '*.html' -exec grep -L '<meta name="robots" content="noindex, nofollow">' {} +)
+          if [ -n "$mal" ]; then echo "sin noindex: $mal"; exit 1; fi
+          echo "$(find _site -name '*.html' | wc -l) paginas con noindex, nofollow"
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: d
+        uses: actions/deploy-pages@v5
