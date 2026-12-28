@@ -1,0 +1,27 @@
+# Servidor de produccion (Apache). GitHub Pages lo ignora.
+
+# Todo por https y sin www, en un solo salto
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+# La direccion de pruebas no debe salir en Google
+SetEnvIfNoCase Host "opalstacked\.com$" PRUEBAS
+<IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex, nofollow" env=PRUEBAS
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    # fotos y letras: un mes; css y js: se comprueba en cada visita si han cambiado
+    <FilesMatch "\.(webp|jpe?g|png|woff2)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+    <FilesMatch "\.(css|js|html|xml|txt)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
+
+# nada de listados ni de archivos ocultos
+Options -Indexes
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
