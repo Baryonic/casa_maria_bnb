@@ -20,6 +20,11 @@ SetEnvIfNoCase Host "opalstacked\.com$" PRUEBAS
     </FilesMatch>
 </IfModule>
 
+# el texto viaja comprimido
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
 # nada de listados ni de archivos ocultos
 Options -Indexes
 <FilesMatch "^\.">
