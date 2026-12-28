@@ -80,6 +80,8 @@ html[data-estilo="staging-style"] {
        con la misma saturacion y el mismo reflejo que las demas piezas.
        --opaco es la opacidad del velo: 0 transparente, 1 blanco del todo. */
 
+    --verde_claro: #dcecd8;         /* la hoja clara del logo, muy aclarada: fondos y botones */
+    --verde_hoja: #98c890;          /* la hoja clara del logo tal cual: marcas finas */
     --opaco: .8;
     --alto_menu: 66px;              /* lo mide js/comun.js; esto es para que no salte al cargar */
 
@@ -103,6 +105,26 @@ html[data-estilo="staging-style"] {
         -webkit-backdrop-filter: blur(11px) saturate(2.05);
         backdrop-filter: blur(11px) saturate(2.05);
         box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .75), 0 1px 0 rgba(0, 0, 0, .12), 0 8px 24px rgba(0, 0, 0, .12);
+    }
+
+    /* donde se esta (pagina e idioma): raya verde claro y letra oscura, sin rojo.
+       La letra no va en verde claro porque sobre blanco no se leeria */
+    & .menu_a[aria-current="page"] .menu_p,
+    & .menu_idioma_actual {
+        color: var(--color_texto);
+        background: linear-gradient(var(--verde_hoja), var(--verde_hoja)) 0 100% / 100% 3px no-repeat content-box;
+        background-origin: content-box;     /* la raya mide lo que las letras, sin el margen de los lados */
+        box-shadow: none;
+    }
+
+    & .menu_a:hover .menu_p,
+    & .menu_a:focus-visible .menu_p,
+    & .menu_idioma .menu_a:hover {
+        color: var(--verde);
+    }
+
+    & .menu_nav_class a:focus-visible {
+        outline-color: var(--verde);
     }
 
     /* la foto de la portada y de la galeria empieza debajo del menu: si no, arriba del
@@ -276,7 +298,20 @@ html[data-estilo="staging-style"] {
     /* la franja de debajo y el bloque de coliving: el verde de la hoja clara del logo, muy aclarado */
     & .inicio_aeropuerto,
     & .inicio_coliving {
-        background: #dcecd8;
+        background: var(--verde_claro);
+    }
+
+    /* --- botones que eran rojos: verde claro con letra verde oscura ------ */
+
+    & main > :not(.inicio_hero) .boton_verde {
+        background: var(--verde_claro);
+        border-color: var(--verde_claro);
+        color: #0b3d2c;
+    }
+
+    & main > :not(.inicio_hero) .boton_verde:hover {
+        background: var(--verde_hoja);
+        border-color: var(--verde_hoja);
     }
 
     /* --- su anfitriona: sus palabras y su firma, como escritas a mano ---- */
