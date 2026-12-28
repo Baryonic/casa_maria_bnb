@@ -79,8 +79,20 @@ html[data-estilo="staging-style"] {
         box-shadow: 0 22px 60px rgba(0, 0, 0, .5);
     }
 
+    /* flechas translucidas: un velo claro y la flecha oscura, como el punto de la foto actual.
+       Con el cristal del todo transparente se perdian en las paredes blancas */
     & .hero_btn {
         box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+        color: #0b3d2c;
+        text-shadow: none;
+    }
+
+    & .hero_btn .vidrio::after {
+        background-color: rgba(255, 255, 255, .68);
+    }
+
+    & .hero_btn:hover:not(:disabled) .vidrio::after {
+        background-color: rgba(255, 255, 255, .85);
     }
 
     /* --- puntos: cuentas de cristal, la de la foto actual mas larga y clara --- */
