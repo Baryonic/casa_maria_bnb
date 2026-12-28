@@ -299,6 +299,34 @@ html[data-estilo="staging-style"] {
     }
 }
 
+/* --- portada, habitaciones: la doble en grande y las otras dos al lado ---
+   La altura la marcan las dos de la derecha y la foto grande llena la suya: los dos lados
+   acaban a la vez, sin hueco debajo de la doble. Con esta columna la foto grande queda
+   casi en su proporcion (3:2) en el ordenador, asi que apenas se recorta. */
+@media (min-width: 701px) {
+    html[data-estilo="staging-style"] {
+        & .habitaciones_tira {
+            grid-template-columns: minmax(0, 1fr) clamp(13rem, 27%, 19rem);
+        }
+
+        & .habitaciones_tira li:first-child a {
+            height: 100%;
+        }
+
+        & .habitaciones_tira li:first-child .habitaciones_tira_foto {
+            position: relative;
+            flex: 1;
+        }
+
+        & .habitaciones_tira li:first-child img {
+            position: absolute;
+            inset: 0;
+            height: 100%;
+            aspect-ratio: auto;
+        }
+    }
+}
+
 @media (max-width: 700px) {
     html[data-estilo="staging-style"] {
         --alto_menu: 109px;         /* el menu va en dos lineas */
