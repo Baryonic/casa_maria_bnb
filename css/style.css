@@ -610,8 +610,10 @@ button:focus-visible,
     cursor: zoom-in;
     break-inside: avoid;
     -webkit-column-break-inside: avoid;
-    /* hueco 3:2 mientras la foto no ha llegado, luego js pone su proporcion real */
+    /* js pone la proporcion real de cada foto antes de pedirla, y su miniatura borrosa de fondo */
     aspect-ratio: 3 / 2;
+    background-size: cover;
+    background-position: center;
 }
 
 .mosaico_pieza img {
@@ -620,7 +622,7 @@ button:focus-visible,
     height: 100%;
     object-fit: cover;
     opacity: 0;
-    transition: opacity .4s ease, transform .3s ease;
+    transition: opacity .2s ease, transform .3s ease;
 }
 
 .mosaico_pieza.cargada img {

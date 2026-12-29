@@ -15,6 +15,56 @@
     const SIN_GRANDE = [16, 19, 20, 28, 29, 41, 44, 48, 51];
     // fotos en vertical (512 x 768); el resto son apaisadas (1024 de ancho)
     const VERTICALES = [4, 5, 17, 19, 20, 32, 36, 41, 43, 45, 46, 48, 51];
+    // apaisadas que no son 3:2 (1024 x 683)
+    const OTRO_ALTO = { 28: 768 };
+    // miniaturas de 16 px (webp) dentro del propio script: se ven borrosas, con sus colores, hasta que llega la foto.
+    // una foto nueva sin miniatura funciona igual, con el fondo liso
+    const MINIATURAS = {
+        8: 'UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoQAAsAA4BaJYwC7ADSNG7Pi5O4gAD4yDQPsHyePVkP9Bb2PuDwaYS1/67YAnl7FZ7kvU50cXH9yhY1+Pm4MNMyaqze391knIfjPUBHmBqYwAAA',
+        9: 'UklGRmoAAABXRUJQVlA4IF4AAABQAgCdASoQAAsAA4BaJZgCdAYvXgfIw/K89qAA+PwPJVYUW9QCHqCm2oPUEo7kNzWZ2j9UCQx6+lo6uFlt3IBC4Felx004p2KymogWhMjtDRvomn8CYj7k4tT/YAAA',
+        10: 'UklGRnAAAABXRUJQVlA4IGQAAAAwAgCdASoQAAsAA4BaJagCdADp+4PzW/qEQAD+8Ivb8dyFr3eYUQPfxv6yXQ71bEnnViFpSS3wF05plyUDX05teQrMHAz39ySpIX2j9GT4CiNlbi/37W5H78OrbcYhVk57cAAA',
+        11: 'UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoQAAsAA4BaJQBOgB9Sx6Qo1eAAAPYjPiZZz8vel8mRn1fnJKXJj3u+Pbyr5gT3RZYIK2w8lEbT4v+jgQ9lFaB8Kv624V7cA00QiOIke1OZfrc4AAA=',
+        12: 'UklGRnYAAABXRUJQVlA4IGoAAAAQAgCdASoQAAsAA4BaJbACdAYvDlI1eGYUAPhjJKGKeFWJl96w8jtAYqKBT/ePmOJQZUv8mV2a5iPIWHnBRaUjHru9lLbzDW919BZHYHq+jlyN4lLF2J9uUaDv63LJnl/JWU250KGKAAAA',
+        13: 'UklGRlQAAABXRUJQVlA4IEgAAAAQAgCdASoQAAsAA4BaJZQAAp14slJEH8L8AP7v5U5tlkcW9/y7keNMTzyn5mo2Z3VbdZCPg2C7j0qkwEnSKzhynJs5saPJ8AA=',
+        14: 'UklGRmYAAABXRUJQVlA4IFoAAADwAQCdASoQAAsAA4BaJZACdAD2KXcPkyAA/myfu9d+J5uzjuaZ9G8cy7bMBbK09xc4V1jdncQ0a5qH97htFw8wtDxerlCjPDPCDCH3jGadEG7VuiawRyKEIgA=',
+        15: 'UklGRnYAAABXRUJQVlA4IGoAAAAwAgCdASoQAAsAA4BaJbACdAECmY9oXjyqAAD+gqS/m1JFtoQBBP0hhCBY+puNDTmv+uX6/FiJ0obb0MC6ZUwEk6nFqnJeQvvkMbzAFKZZL5g55bcRpHxbsd3T+RjstVeuRfK+8/m7xoAA',
+        16: 'UklGRmYAAABXRUJQVlA4IFoAAABQAgCdASoQAAsAA4BaJQBWECYimWsOCKN2VAAA/vavisn5Wvrw9quA8vzU5AzK0m7+eQo6ya4VcWBrBeI5RqcEe5hfePPBoq5bsggaKAdsiIDJtKWs9fioAAA=',
+        17: 'UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoLABAAA4BaJZwAAl3GoAVfAAD+9kaa2e3ZV9Ptv2cNlsqPxhQ3MJ46xnJboERNmDtH7TfgoAA=',
+        18: 'UklGRmoAAABXRUJQVlA4IF4AAAAQAgCdASoQAAsAA4BaJYwAArJnvpPzqmAAAP7Ybk68h3s4EW5TXoUETAraU0W+ozCnysV7mp1mmAwmUsXOO3YLdxkVi23KgLn1o0oWix+5cun0N2WKz9L2GV6AAAAA',
+        19: 'UklGRm4AAABXRUJQVlA4IGIAAAAwAgCdASoLABAAA4BaJbACdH8AE1v9cwBWgAD+cZ5frcYDwxgDfK6W8LXtL9Eh89VgEMshoGTyPhIoU16MPX7kAmWG+f6QIWzFwayuwJNUb0WXlvxhsdvX6fx3PTaptkAAAA==',
+        20: 'UklGRk4AAABXRUJQVlA4IEIAAAAQAgCdASoLABAAA4BaJZwAAu1tS7DJXFAAAP73Ui27fH55+yQV7ofHhzu8f1Gb8ALUQC6V1vz7Z4Hqurj5wCKEAAA=',
+        21: 'UklGRmAAAABXRUJQVlA4IFQAAADQAQCdASoQAAsAA4BaJQBdgBez+LcA4AD+6749R9gPZFZFUyUaAbtDhiItb8ikFYDazqRtV0jZZ5pGCG5h0NdHXYk+Fb4TcVUKmPyFGlP/SORnAAA=',
+        22: 'UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAsAA4BaJQBOgB7GOnPVrKAA/rfwF79pYWNDsBPILWaa63/zrDrVwYKbmYbGRKBR/5XdaE6lAXA/FEB4nAYSceovZj7Gp4pGZAAA',
+        23: 'UklGRkwAAABXRUJQVlA4IEAAAAAwAgCdASoQAAsAA4BaJQBdgCK57YlByGLEAAD+uBMdITU1Wq4UhCgA/AZX7HSLsP7zk5SasaRKGwdn+oVjIAAA',
+        24: 'UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJQBOj+ADM77o9JqjwAD+67Q/R921uIwTI+cGmqVstGDg9O08l5d8mH2KnbSSabAD0/QGwTFHAoTpzSjdJDNLAAA=',
+        25: 'UklGRkQAAABXRUJQVlA4IDgAAAAwAgCdASoQAAsAA4BaJZQC7AEPA9AY80bCAAD+85aK7w7r8VCyFdbXW9Yl/FfM3pxsg5og4s4AAA==',
+        26: 'UklGRnQAAABXRUJQVlA4IGgAAADwAQCdASoQAAsAA4BaJYgCdAC9V5Dc35gA/skkXULsuYjzLieBEmBoSQiNh0ugKUr5Fh1/aLoudIP8XkH0FySJ+1KeG7Uy6U6vXXzaaHn2Q2W5CwIlg+oY7EMM2QFUrpLPNDt9pgAAAA==',
+        27: 'UklGRnIAAABXRUJQVlA4IGYAAAAQAgCdASoQAAsAA4BaJYgCdADhTk3TXpogAP7wgfYcKvUbNaUIXq+AHB/PyGMSTvBPTzu0Xw/e0w99taIK2Ci8wbDJWbeWlsPF9PR3QVvPyd79EwrGJGTP7Dw7KtMf05FSeTuQAAA=',
+        28: 'UklGRk4AAABXRUJQVlA4IEIAAAAwAgCdASoQAAwAA4BaJYwCsAEerQPBLRfeAAD+Sgx6zJ4nbGdyrZA5wzmlGePCyXmONHXYYsqF29NhAYDeyrKgAAA=',
+        29: 'UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoQAAsAA4BaJaACdAEPSV82+UAAAP7hvg44ttnmcGNnSVa5O1jfAOZHjGLbYwM5TGH538NTajk7VuSE+cKvanTZrgPFERWZD9WuK708tcAAAA==',
+        30: 'UklGRmIAAABXRUJQVlA4IFYAAADQAQCdASoQAAsAA4BaJQBOgB9pnBCXkAD+kVTSdlfr/IlLol3zcwjiWgbGfV26M4tYmILN3s2WD0xITImJuFWeNhWNJU/DmsIigYYy3m/YBlnSxMAAAA==',
+        31: 'UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoQAAsAA4BaJYwCdADc+km+wNkQAP7v28ib9bIJm5OhaQPpWJV1U5DhVE8MrNKBdZP7vNvxQsN3mhqMwwAAAA==',
+        32: 'UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoLABAAA4BaJZQCdAEW09wj7wLwAP6zeejYSXP183r8wUc8+OcQESanJ0X+CfuqwBBi5fvsR/g8MKNCleu7hqttYOcuM0hJA3NycEFAAAA=',
+        33: 'UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoQAAsAA4BaJZQCdAEerJAUB76gAPfe30JKJDonLS0Ve6w9XAqjKrLXh0SZntVBCuhjJZkqnS+7JZpGEYvd8qNCZNmKDeGzl2yz/UJukWEXFyIYAAA=',
+        34: 'UklGRk4AAABXRUJQVlA4IEIAAAAwAgCdASoQAAsAA4BaJZwC7AELzu53cIkUwAD+37y8e2J0WTf9ZaAXbh2LEoF+tCiizYRG4rZX7aADS1JQa3+wAAA=',
+        35: 'UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoQAAsAA4BaJQBdgCKKjQPwIisAAP6Ru5kykOMXIn6hNkxX8/mFHZRA/BcH7WBB+MUOPhQXAspcKHwHtozxJEby3li6r2mqmwOmdaRBUNAAAA==',
+        36: 'UklGRlwAAABXRUJQVlA4IFAAAADQAQCdASoLABAAA4BaJQBOgB5u2AOLEAD+C2Wn1U07Tc80r1Y9M+DrUxOFHjieqPRAIlsAOAb+o3+cL8KH+rbJ4/4uHAph6gjHKjK67HzwAA==',
+        37: 'UklGRlwAAABXRUJQVlA4IFAAAADQAQCdASoQAAsAA4BaJYwCdACxhZEkAAD+x3qLpv1EdXpGIn3Jjx2wydtVOtF+2E6DW+Qdk22H+EqmfvOXvirogO43oJ4VsisIt6/VFgAAAA==',
+        38: 'UklGRnAAAABXRUJQVlA4IGQAAADwAQCdASoQAAsAA4BaJbACdAYww/L8mgAA/uh03RvdhcyoMpIzXlv/hQrrnyRrVwFM86Hd93aqDtrU+jWZjKhJFywQi3AivAgZFkZc1S+0Q0EpNmWvuIOhpzyu/m3z34RdDkAA',
+        39: 'UklGRmwAAABXRUJQVlA4IGAAAAAwAgCdASoQAAsAA4BaJQBOgB6J5P00uO5fAAD+tBEiI9KCGs93j8l7eauOnzm8y7eOdthuWgPwmJ0qcC0rgaXWrNi3afUbzU/IqBTwxFSQvccWGqyg94QquTCCHkAAAAA=',
+        40: 'UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAsAA4BaJZQCdAEORNtV0AD+6KO/Fo+rkcUAchGTytjAnGOt2OslbYdH8eC+tw9KSPomraJo5VAAAAA=',
+        41: 'UklGRnYAAABXRUJQVlA4IGoAAAAQAgCdASoLABAAA4BaJYwC7ADhlTKhgcEAAP71ScPbTL2Egj92u1fv/h9xAu30JU+rC8JYNpz9cxX5BKRi/PiTh61uB/vcZSyWMYdZWTsMQ11kGpGDJWVmLUYdTxHzdKkm1sYeXFb7AAAA',
+        42: 'UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQAAsAA4BaJZQCdADp8kYDDAAA/vUCwHBQRo49kzldHv4bRtuRzqfo5l+ws0zwaGk5WKi8CAH/O617uJaCKScvhZ2Dg/t81iAAAA==',
+        43: 'UklGRmYAAABXRUJQVlA4IFoAAADwAQCdASoLABAAA4BaJZACdAEegd9GNAAA/l9osBfiMLQTHT5ZyRbw+FT1DhTsDyYEH+Pm0y/5cJZQNin/fexUmy6lkY6WA2v8Xe+FEB1q/XNE/pg2YB7oAAA=',
+        44: 'UklGRmgAAABXRUJQVlA4IFwAAADwAQCdASoQAAsAA4BaJYgCdAC2O4AyogAA/tqwm3/Js3+NvNpTSX54gYB8u39enACUDdmqhT+pFxXxrEp2GWlaTQ231/6mY7Ora+OQXlkvTlj+X0hNyQMQDgAAAA==',
+        45: 'UklGRnQAAABXRUJQVlA4IGgAAAAQAgCdASoLABAAA4BaJbACdAdwBh9Zw0IAAPlz9rNBRmP9gC3oefZM45BTSk+WPfB9L5dzV8LnCUtaQLtvnDrCCYJcY5UXyRz/j5voU76RHpFG5ok2ZfN7UlDzcc8eQSaDcMKRIAAAAA==',
+        46: 'UklGRmYAAABXRUJQVlA4IFoAAADwAQCdASoLABAAA4BaJYwCdADcn6Un/MAA/teIgf/an1lFj3Zecj4B6OinoylQWdJ4DrP4mD/l3LctFcu0r7wQaUwBUfMbvrfXHtO5sk10z+lK8C6LBReeAAA=',
+        47: 'UklGRm4AAABXRUJQVlA4IGIAAAAQAgCdASoQAAsAA4BaJZACdAEVIBZVEJIAAP5oLAsp8FEo5ppjVfXAQrIruzuaatFANYBuvGqFOb/VOzRWPzkz9yIPKr21OE+weNRyP0orNzcCwvKGBmHuDyb1OxI553AAAA==',
+        48: 'UklGRmwAAABXRUJQVlA4IGAAAAAwAgCdASoLABAAA4BaJbACdAEVcH7lqILWYAD6mmORyWlv9N2yl1XkiAJpawZF4xH1QjfnSx7Mlk0HmuDVuorV9qyN077zXiOTTH8Bh75CE1uwmInCvPftIwYOt7BAsAA=',
+        49: 'UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAsAA4BaJZwAApEQdTxWHAAA/tYiV99mSp84kJpFm7o1pqBn1M4fEtLJLdnzScwrssn7iYDAnD30Lo3BV7uzq9DXOxwA',
+        50: 'UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAsAA4BaJZQCdADp+8ciuXAAAP7x4KFC90xnDTnzROdVWHoXG3Efk0N3NCg0zVmacSTd71ruYosnf37RGZ4DSU3l6fniVAAAAA==',
+        51: 'UklGRkAAAABXRUJQVlA4IDQAAADwAQCdASoLABAAA4BaJaQAAu06AjezrQAA/vcO/SZa+SQskuumW5XLAiSpG7on7r7GAAAA'
+    };
 
     // textos que ve el usuario, en el idioma de la pagina (<html lang="...">)
     const TEXTOS = {
@@ -33,6 +83,11 @@
     };
     const IDIOMA = (document.documentElement.lang || 'es').slice(0, 2).toLowerCase();
     const T = TEXTOS[IDIOMA] || TEXTOS.es;
+
+    // proporcion real de una foto, conocida antes de pedirla
+    function proporcion(numero) {
+        return VERTICALES.includes(numero) ? '512 / 768' : '1024 / ' + (OTRO_ALTO[numero] || 683);
+    }
 
     // el navegador respeta la preferencia del sistema de reducir animaciones
     const SIN_ANIMACION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -326,6 +381,12 @@
             pieza.className = 'mosaico_pieza';
             pieza.dataset.src = ruta;
             pieza.setAttribute('aria-label', T.ampliar + numero);
+            // el hueco tiene desde el principio la forma de la foto: si creciera al llegar,
+            // las columnas se repartirian otra vez y las fotos cambiarian de sitio
+            pieza.style.aspectRatio = proporcion(numero);
+            if (MINIATURAS[numero]) {
+                pieza.style.backgroundImage = 'url(data:image/webp;base64,' + MINIATURAS[numero] + ')';
+            }
 
             const marco = document.createElement('picture');
             const fuente = document.createElement('source');
@@ -333,7 +394,8 @@
             // el ancho real (1024 o 512) da igual aqui: el navegador solo compara
             // 480w con lo que necesita y, si no le basta, pide la grande
             fuente.srcset = rutaFoto(numero, '-480.webp') + ' 480w, ' + rutaFoto(numero, '.webp') + ' 1024w';
-            fuente.sizes = '(min-width: 1180px) 310px, (min-width: 880px) 33vw, 50vw';
+            // en un movil la de 480 ya da mas de dos puntos por pixel: la grande gastaba el triple de datos sin verse mejor
+            fuente.sizes = '(max-width: 480px) 160px, (min-width: 1180px) 310px, (min-width: 880px) 33vw, 50vw';
             marco.appendChild(fuente);
 
             const imagen = document.createElement('img');
@@ -344,11 +406,7 @@
             imagen.decoding = 'async';
             imagen.src = ruta;
 
-            // hasta que llega la foto la pieza reserva un hueco 3:2 para no dar saltos
             imagen.addEventListener('load', function () {
-                if (imagen.naturalWidth && imagen.naturalHeight) {
-                    pieza.style.aspectRatio = imagen.naturalWidth + ' / ' + imagen.naturalHeight;
-                }
                 pieza.classList.add('cargada');
             });
 
@@ -365,6 +423,29 @@
         for (let numero = PRIMERA_MOSAICO; numero <= ULTIMA_MOSAICO; numero++) {
             mosaico.appendChild(crearPieza(numero));
         }
+
+        // cuando la pagina ya esta cargada se piden las demas fotos por adelantado, de arriba abajo y de seis en seis,
+        // para que esten listas al bajar. Con el ahorro de datos activado se quedan en carga diferida
+        function pedirPorAdelantado() {
+            if (navigator.connection && navigator.connection.saveData) return;
+            const cola = Array.prototype.slice.call(mosaico.querySelectorAll('img'))
+                .map(function (imagen) { return { imagen: imagen, alto: imagen.getBoundingClientRect().top }; })
+                .sort(function (a, b) { return a.alto - b.alto; });
+
+            function siguiente() {
+                let imagen;
+                do {
+                    if (!cola.length) return;
+                    imagen = cola.shift().imagen;
+                } while (imagen.complete && imagen.naturalWidth);
+                imagen.addEventListener('load', siguiente, { once: true });
+                imagen.addEventListener('error', siguiente, { once: true });
+                imagen.loading = 'eager';
+            }
+            for (let i = 0; i < 6; i++) siguiente();
+        }
+        if (document.readyState === 'complete') pedirPorAdelantado();
+        else window.addEventListener('load', pedirPorAdelantado, { once: true });
 
         // la lista se lee del propio mosaico al pulsar, asi no cuentan las fotos que no existan
         mosaico.addEventListener('click', function (evento) {
