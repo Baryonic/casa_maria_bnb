@@ -69,20 +69,138 @@
     // textos que ve el usuario, en el idioma de la pagina (<html lang="...">)
     const TEXTOS = {
         es: {
+            // que se ve en cada foto, en orden (foto01 = la primera): lo leen los buscadores y los lectores de pantalla.
+            // una foto nueva sin texto sale con su numero
+            fotos: [
+                'Jardín interior de noche, con flores rojas sobre una mesa de mosaico',
+                'Habitación con dos camas y tres cuadros de ranas',
+                'Habitación con dos camas, aire acondicionado y perchero',
+                'Centro de flores y guías de viaje en la zona común',
+                'Pasillo de las habitaciones al anochecer, con mesa y flores',
+                'Pasillo junto al jardín al anochecer, con las luces encendidas',
+                'Comedor y cocina compartida, con mesas, plantas y lámparas de mimbre',
+                'Comedor al aire libre, con sillón de madera y vista al jardín interior',
+                'Sala de estar y comedor, con la cocina compartida al fondo',
+                'Zona común de noche, con el jardín interior iluminado y sillones',
+                'Jardín interior y sillones bajo el techo de la terraza',
+                'Comedor de noche, con velas en las mesas y botellero de madera',
+                'Habitación con dos camas grandes, ventilador de techo y aire acondicionado',
+                'Patio de parqueo privado frente a las habitaciones, al anochecer',
+                'Vela y maceta sobre una mesa del comedor',
+                'Letrero de Casa María en la entrada, de noche',
+                'Baño privado con ducha, lavamanos y piso de mosaico',
+                'Terraza con jardín interior, sillones y helechos colgantes',
+                'Entrada a la casa, entre setos y palmeras altas',
+                'Habitación con dos camas de colcha estampada y ventilador de techo',
+                'Mesa y sillas junto a las habitaciones, frente al jardín',
+                'Habitación con dos camas, sillón y aire acondicionado',
+                'Baño privado con ducha de cristal y toallas de Casa María',
+                'Lavamanos con espejo redondo en un baño privado',
+                'Ducha y toallas bordadas de Casa María',
+                'Sala de estar con sofás de mimbre, comedor y cuadros',
+                'Rincón con sofá de cuero y flores junto a la puerta',
+                'Toallas blancas bordadas con el nombre Casa María',
+                'Fachada de Casa María desde la calle, con seto y árboles',
+                'Habitación con dos camas y cuadros de monos y de un perezoso',
+                'Habitación con dos camas de colcha gris y lámpara encendida',
+                'Baño privado con lavamanos de sobremesa, secador y ducha',
+                'Pasillo exterior con el cuadro de un mono y mecedoras blancas',
+                'Habitación con una cama, mesita de noche y cuadro de flores',
+                'Habitación con dos camas de colcha verde y cuadros de flores tropicales',
+                'Mesa del comedor con una orquídea y el jardín detrás',
+                'Habitación con una cama, aire acondicionado y baño privado',
+                'Sala de estar vista entre las plantas del jardín',
+                'Sala de estar, comedor y cocina compartida, abiertos al jardín',
+                'Habitación con dos camas, sillón y perchero',
+                'Toalla de Casa María bajo el lavamanos',
+                'Habitación amplia con dos camas, mesa y espejo',
+                'Puerta con vidrios de colores entre las plantas',
+                'Sala de estar con sofás blancos y el cuadro de un quetzal',
+                'Estantería de madera con libros',
+                'Sillas blancas de mimbre en el pasillo de las habitaciones',
+                'Comedor con mesas de madera, orquídeas y un cuadro de calas',
+                'Sillones de mimbre y puertas con vidrios de colores',
+                'Habitación pequeña con una cama y el baño privado al fondo',
+                'Habitación con dos camas, silla, mesa con agua y aire acondicionado',
+                'Ducha con jabón y toallas de Casa María'
+            ],
             foto: 'Casa María Airport B&B, fotografía ',
             de: ' de ',
             verFoto: 'Ver foto ',
-            ampliar: 'Ampliar fotografía '
+            ampliar: 'Ampliar: '
         },
         en: {
+            fotos: [
+                'Indoor garden at night, with red flowers on a mosaic table',
+                'Room with two beds and three paintings of frogs',
+                'Room with two beds, air conditioning and a clothes rack',
+                'Flower arrangement and travel guides in the common area',
+                'Walkway by the rooms at dusk, with a table and flowers',
+                'Walkway beside the garden at dusk, with the lights on',
+                'Dining area and shared kitchen, with tables, plants and wicker lamps',
+                'Open-air dining area, with a wooden armchair and a view of the indoor garden',
+                'Living and dining area, with the shared kitchen at the back',
+                'Common area at night, with the indoor garden lit up and armchairs',
+                'Indoor garden and armchairs under the terrace roof',
+                'Dining area at night, with candles on the tables and a wooden wine rack',
+                'Room with two large beds, ceiling fan and air conditioning',
+                'Private parking area in front of the rooms at dusk',
+                'Candle and flowerpot on a dining table',
+                'Casa María sign at the entrance at night',
+                'Private bathroom with shower, washbasin and patterned floor tiles',
+                'Terrace with indoor garden, armchairs and hanging ferns',
+                'Driveway to the house, between hedges and tall palm trees',
+                'Room with two beds with patterned covers and a ceiling fan',
+                'Table and chairs outside the rooms, facing the garden',
+                'Room with two beds, an armchair and air conditioning',
+                'Private bathroom with glass shower and Casa María towels',
+                'Washbasin with a round mirror in a private bathroom',
+                'Shower and embroidered Casa María towels',
+                'Living area with wicker sofas, dining tables and paintings',
+                'Corner with a leather sofa and flowers by the door',
+                'White towels embroidered with the name Casa María',
+                'Casa María seen from the street, with hedge and trees',
+                'Room with two beds and paintings of monkeys and a sloth',
+                'Room with two beds with grey covers and a lamp on',
+                'Private bathroom with countertop basin, hair dryer and shower',
+                'Outdoor walkway with a painting of a monkey and white rocking chairs',
+                'Room with one bed, a bedside table and a painting of flowers',
+                'Room with two beds with green covers and paintings of tropical flowers',
+                'Dining table with an orchid and the garden behind',
+                'Room with one bed, air conditioning and private bathroom',
+                'Living area seen through the garden plants',
+                'Living area, dining area and shared kitchen, open to the garden',
+                'Room with two beds, an armchair and a clothes rack',
+                'Casa María towel under the washbasin',
+                'Spacious room with two beds, a table and a mirror',
+                'Door with coloured glass among the plants',
+                'Living area with white sofas and a painting of a quetzal',
+                'Wooden shelves with books',
+                'White wicker chairs along the walkway by the rooms',
+                'Dining area with wooden tables, orchids and a painting of calla lilies',
+                'Wicker armchairs and doors with coloured glass',
+                'Small room with one bed and the private bathroom behind',
+                'Room with two beds, a chair, a table with water and air conditioning',
+                'Shower with soap and Casa María towels'
+            ],
             foto: 'Casa María Airport B&B, photo ',
             de: ' of ',
             verFoto: 'Show photo ',
-            ampliar: 'Enlarge photo '
+            ampliar: 'Enlarge: '
         }
     };
     const IDIOMA = (document.documentElement.lang || 'es').slice(0, 2).toLowerCase();
     const T = TEXTOS[IDIOMA] || TEXTOS.es;
+
+    // que se ve en la foto; sin texto en la lista, su numero
+    function descripcion(numero) {
+        return T.fotos[numero - 1] || T.foto + numero;
+    }
+
+    // numero de una foto a partir de su ruta: ../images/foto08.jpg -> 8
+    function numeroDeRuta(ruta) {
+        return Number((ruta.match(/foto(\d+)\.jpg$/) || [])[1]);
+    }
 
     // proporcion real de una foto, conocida antes de pedirla
     function proporcion(numero) {
@@ -145,7 +263,7 @@
     // da al visor la foto normal y la grande en WebP: el navegador elige segun la pantalla
     // (si no admite WebP usa el JPG del <img>)
     function ponerWebp(fuente, ruta) {
-        const numero = Number((ruta.match(/foto(\d+)\.jpg$/) || [])[1]);
+        const numero = numeroDeRuta(ruta);
         if (!numero) return;
         const vertical = VERTICALES.includes(numero);
         const ancho = vertical ? 512 : 1024;
@@ -193,7 +311,7 @@
 
             const imagen = document.createElement('img');
             imagen.dataset.src = ruta;
-            imagen.alt = T.foto + (i + 1) + T.de + fotos.length;
+            imagen.alt = descripcion(numeroDeRuta(ruta)) + ' (' + (i + 1) + T.de + fotos.length + ')';
             const marco = document.createElement('picture');
             const fuente = document.createElement('source');
             fuente.type = 'image/webp';
@@ -380,7 +498,7 @@
             pieza.type = 'button';
             pieza.className = 'mosaico_pieza';
             pieza.dataset.src = ruta;
-            pieza.setAttribute('aria-label', T.ampliar + numero);
+            pieza.setAttribute('aria-label', T.ampliar + descripcion(numero));
             // el hueco tiene desde el principio la forma de la foto: si creciera al llegar,
             // las columnas se repartirian otra vez y las fotos cambiarian de sitio
             pieza.style.aspectRatio = proporcion(numero);
@@ -399,7 +517,7 @@
             marco.appendChild(fuente);
 
             const imagen = document.createElement('img');
-            imagen.alt = T.foto + numero;
+            imagen.alt = descripcion(numero);
             // carga diferida nativa: el navegador solo pide la foto al acercarse a la pantalla
             // (loading va antes que src para que la foto no se pida de inmediato)
             imagen.loading = 'lazy';
