@@ -303,6 +303,11 @@ html[data-estilo="staging-style"] {
         background: var(--verde_claro);
     }
 
+    /* el enlace dentro del bloque de coliving, oscuro: el verde de los enlaces no se lee bien sobre verde claro */
+    & main .coliving_datos a:not(.boton) {
+        color: #0b3d2c;
+    }
+
     /* --- botones: verde claro con letra verde oscura (9.9:1) ------------ */
 
     & main > :not(.inicio_hero) .boton_verde,

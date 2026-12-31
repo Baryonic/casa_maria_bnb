@@ -7,7 +7,7 @@
     <!--meta viewport para que el navegador cargue la web desde diferentes dispositivos-->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!--descripcion de la pagina web-->
-    <meta name="description" content="Bed and breakfast en Alajuela, Costa Rica, a menos de 2 km del aeropuerto internacional Juan Santamar&iacute;a">
+    <meta name="description" content="Bed and breakfast en Alajuela, Costa Rica, a menos de 2 km del aeropuerto Juan Santamaría (SJO). Aire acondicionado, baño privado, parqueo gratis y reserva directa.">
     <!--palabras clave para el buscador-->
     <meta name="keywords"
         content="Hostal, Hotel, B&B, Alajuela, Costa Rica, Hospedaje, Alojamiento, Casa Mar&iacute;a, Bed and Breakfast, Hostel">
@@ -32,8 +32,8 @@
     <!--vista previa al compartir el enlace (WhatsApp, Facebook)-->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Casa Mar&iacute;a Airport B&amp;B">
-    <meta property="og:title" content="Casa Mar&iacute;a Airport B&amp;B | Alajuela, Costa Rica">
-    <meta property="og:description" content="Bed and breakfast en Alajuela, Costa Rica, a menos de 2 km del aeropuerto internacional Juan Santamar&iacute;a">
+    <meta property="og:title" content="Casa María Airport B&amp;B: cerca del aeropuerto SJO, Alajuela">
+    <meta property="og:description" content="Bed and breakfast en Alajuela, Costa Rica, a menos de 2 km del aeropuerto Juan Santamaría (SJO). Aire acondicionado, baño privado, parqueo gratis y reserva directa.">
     <meta property="og:url" content="https://casamariaairport.com/">
     <meta property="og:image" content="https://casamariaairport.com/images/foto01.jpg">
     <meta property="og:locale" content="es_CR">
@@ -41,7 +41,7 @@
     <link rel="preload" as="image" type="image/webp" href="images/foto08.webp"
         imagesrcset="images/foto08.webp 1024w, images/foto08-2x.webp 2048w" imagesizes="(max-width: 700px) 900px, 100vw" fetchpriority="high">
     <!--titulo de la pagina-->
-    <title>Casa Mar&iacute;a Airport B&amp;B | Alajuela, Costa Rica</title>
+    <title>Casa María Airport B&amp;B: cerca del aeropuerto SJO, Alajuela</title>
     <!--script comun que mantiene el menu fijo en la parte de arriba-->
     <script src="js/comun.js" defer></script>
     <!--formulario que abre WhatsApp con el mensaje de reserva ya escrito-->
@@ -78,6 +78,19 @@
         "longitude": -84.187647
       },
       "numberOfRooms": 6,
+      "availableLanguage": ["es", "en"],
+      "amenityFeature": [
+        { "@type": "LocationFeatureSpecification", "name": "Aire acondicionado", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "WiFi gratis", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Parqueo privado gratis", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Baño privado", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Cocina compartida", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Terraza", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Jardín", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Desayuno (se paga aparte)", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Habitaciones sin humo", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Guardaequipaje", "value": true }
+      ],
       "sameAs": [
         "https://www.facebook.com/Casamariabb/",
         "https://www.booking.com/hotel/cr/casa-maria-aeropuerto.html"
@@ -513,7 +526,7 @@
                                 srcset="images/habitacion_doble_terraza-640.webp 640w, images/habitacion_doble_terraza.webp 1430w"
                                 sizes="(min-width: 700px) 820px, 100vw">
                             <img src="images/habitacion_doble_terraza.jpg" width="1430" height="953" loading="lazy"
-                                decoding="async" alt="">
+                                decoding="async" alt="Habitación doble con terraza: dos camas grandes, televisor, ventilador de techo y puerta abierta al patio">
                         </picture>
                         <div class="habitaciones_tira_texto">
                             <h3>Habitaci&oacute;n doble con terraza</h3>
@@ -529,7 +542,7 @@
                                 srcset="images/habitacion_triple_confort-640.webp 640w, images/habitacion_triple_confort.webp 1430w"
                                 sizes="(min-width: 700px) 650px, 100vw">
                             <img src="images/habitacion_triple_confort.jpg" width="1430" height="953" loading="lazy"
-                                decoding="async" alt="">
+                                decoding="async" alt="Habitación triple confort: dos camas con colchas verdes, aire acondicionado y un cuadro">
                         </picture>
                         <div class="habitaciones_tira_texto">
                             <h3>Habitaci&oacute;n triple confort</h3>
@@ -545,7 +558,7 @@
                                 srcset="images/foto49-480.webp 480w, images/foto49.webp 1024w, images/foto49-2x.webp 2048w"
                                 sizes="(min-width: 700px) 650px, 100vw">
                             <img src="images/foto49.jpg" width="1024" height="683" loading="lazy"
-                                decoding="async" alt="">
+                                decoding="async" alt="Habitación pequeña: cama con ropa blanca, sillón verde y baño privado">
                         </picture>
                         <div class="habitaciones_tira_texto">
                             <h3>Habitaci&oacute;n peque&ntilde;a</h3>
@@ -586,6 +599,7 @@
                 <li><strong>$550 al mes</strong> <span class="punto">&middot;</span> <span class="coliving_minimo">estad&iacute;a m&iacute;nima de 1 mes</span></li>
                 <li>Incluye electricidad e internet</li>
                 <li>Servicios opcionales: parqueo, limpieza de habitaci&oacute;n y lavander&iacute;a</li>
+                <li><a href="views/coliving.html">M&aacute;s sobre el coliving</a></li>
             </ul>
             <p><a class="boton boton_whatsapp" href="https://wa.me/50687039005?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20los%20planes%20de%20Coliving%20de%20Casa%20Mar%C3%ADa%20Airport%20B%26B." target="_blank" rel="noopener" aria-label="Consultar los planes de Coliving por WhatsApp">
                 <svg class="icono_whatsapp" aria-hidden="true" focusable="false"><use href="#i_whatsapp" /></svg>
