@@ -1,0 +1,46 @@
+# Casa María Airport B&B
+
+> Pequeño bed and breakfast de 6 habitaciones en Río Segundo de Alajuela, Costa Rica, a menos de 2 km en línea recta del Aeropuerto Internacional Juan Santamaría (SJO). Se reserva directamente con la propietaria, Dora, por WhatsApp. Se habla español e inglés.
+
+Este archivo en inglés: https://casamariaairport.com/llms.txt
+
+En Booking.com y en Google aparece también como "Casa María Aeropuerto B&B".
+
+## Datos principales
+
+- Dirección: Calle La Empacadora, 300 m norte del Super Santiago, Río Segundo, 20109 Alajuela, Costa Rica
+- Coordenadas: 10.0053894, -84.187647
+- WhatsApp y teléfono: +506 8703 9005
+- Correo electrónico: azulaire@gmail.com
+- Entrada (check-in): de 3 pm a 10 pm
+- Todas las habitaciones tienen aire acondicionado, baño privado y WiFi gratis
+- Parqueo privado gratis para los huéspedes
+- Cocina compartida, comedor al aire libre, terraza y jardín
+- Todo en planta baja, dentro de una urbanización cerrada
+- Desayuno: de 7 a 9 am, $11 por persona, no incluido en el precio de la habitación
+- Aeropuerto: llevada al aeropuerto por $12 por viaje (no por persona). No hay recogida en el aeropuerto ni transporte gratis.
+
+## Habitaciones
+
+- Habitación doble con terraza: 2 camas queen, de 1 a 4 personas
+- Habitación triple confort: 1 cama queen y 1 cama sencilla, de 1 a 3 personas
+- Habitación pequeña: 1 cama queen, de 1 a 2 personas
+
+Los precios de las habitaciones no están publicados en la web. Dependen de la habitación y de cuántas personas se alojen: se consultan por WhatsApp.
+
+## Coliving
+
+Estadías por meses, mínimo 1 mes. Incluye electricidad e internet. Parqueo, limpieza de habitación y lavandería son opcionales. El plan y la disponibilidad se consultan por WhatsApp.
+
+## Páginas en español
+
+- [Inicio](https://casamariaairport.com/): la casa, los servicios, las opiniones de huéspedes y los alrededores
+- [Precios y habitaciones](https://casamariaairport.com/views/precios.html): habitaciones, camas y precio de cada servicio
+- [Coliving](https://casamariaairport.com/views/coliving.html): estadías desde un mes
+- [Galería](https://casamariaairport.com/views/galeria.html): fotos de las habitaciones, los baños, el comedor y el jardín
+- [Contacto](https://casamariaairport.com/views/contacto.html): mapa, WhatsApp y correo
+
+## En otros sitios
+
+- [Booking.com](https://www.booking.com/hotel/cr/casa-maria-aeropuerto.es.html): opiniones de huéspedes
+- [Facebook](https://www.facebook.com/Casamariabb/)

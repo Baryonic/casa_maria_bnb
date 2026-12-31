@@ -20,6 +20,9 @@ SetEnvIfNoCase Host "opalstacked\.com$" PRUEBAS
     </FilesMatch>
 </IfModule>
 
+# los .txt (llms.txt, llms-es.txt) llevan tildes: que se lean como UTF-8
+AddCharset UTF-8 .txt
+
 # el texto viaja comprimido
 <IfModule mod_deflate.c>
     AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml text/javascript application/javascript application/json image/svg+xml
