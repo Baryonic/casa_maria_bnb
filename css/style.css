@@ -2494,6 +2494,16 @@ button:focus-visible,
     aspect-ratio: 3 / 2;
     object-fit: cover;
 }
+.coliving_pagina h3 {
+    margin: 0 0 .5rem;
+    font-size: 1.15rem;
+}
+.coliving_pagina h3 + p {
+    margin-top: 0;
+}
+.coliving_pagina > h2 {
+    margin-bottom: 1.25rem;
+}
 .coliving_nota {
     font-size: .95rem;
 }
