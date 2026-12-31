@@ -17,13 +17,13 @@ Also listed as "Casa María Aeropuerto B&B" on Booking.com and Google.
 - Coordinates: 10.0053894, -84.187647
 - WhatsApp and phone: +506 8703 9005
 - Email: azulaire@gmail.com
-- Check-in: 3 pm to 10 pm
+- Check-in: 3 pm to 10 pm, and until midnight for an extra $15
 - Every room has air conditioning, a private bathroom and free WiFi
-- Free private parking for guests
+- Free private parking during the stay. Guests cannot leave a car while they travel.
 - Shared kitchen, open-air dining area, terrace and garden
 - All on the ground floor, in a gated community
-- Breakfast: 7 to 9 am, $11 per person, not included in the room price
-- Airport: paid drop-off to the airport, $12 per trip (not per person). There is no airport pickup and no free shuttle.
+- Breakfast: 7 to 9 am (not earlier), $11 per person, not included in the room price
+- Airport: paid drop-off to the airport at any hour, $12 per trip (not per person). There is no airport pickup and no free shuttle.
 
 ### Rooms
 
@@ -41,6 +41,7 @@ Monthly stays, 1 month minimum. Electricity and internet are included. Parking, 
 
 - [Home](https://casamariaairport.com/en/): the house, services, guest reviews and what is nearby
 - [Prices and rooms](https://casamariaairport.com/en/views/precios.html): rooms, beds and the price of each service
+- [Stay near SJO Airport](https://casamariaairport.com/en/views/aeropuerto.html): early flights, late arrivals, drop-off and common questions
 - [Coliving](https://casamariaairport.com/en/views/coliving.html): stays from one month
 - [Gallery](https://casamariaairport.com/en/views/galeria.html): photos of the rooms, bathrooms, dining area and garden
 - [Contact](https://casamariaairport.com/en/views/contacto.html): map, WhatsApp and email
@@ -60,13 +61,13 @@ En Booking.com y en Google aparece también como "Casa María Aeropuerto B&B".
 - Coordenadas: 10.0053894, -84.187647
 - WhatsApp y teléfono: +506 8703 9005
 - Correo electrónico: azulaire@gmail.com
-- Entrada (check-in): de 3 pm a 10 pm
+- Entrada (check-in): de 3 pm a 10 pm, y hasta medianoche con un recargo de $15
 - Todas las habitaciones tienen aire acondicionado, baño privado y WiFi gratis
-- Parqueo privado gratis para los huéspedes
+- Parqueo privado gratis durante la estadía. No se puede dejar el carro mientras se está de viaje.
 - Cocina compartida, comedor al aire libre, terraza y jardín
 - Todo en planta baja, dentro de una urbanización cerrada
-- Desayuno: de 7 a 9 am, $11 por persona, no incluido en el precio de la habitación
-- Aeropuerto: llevada al aeropuerto por $12 por viaje (no por persona). No hay recogida en el aeropuerto ni transporte gratis.
+- Desayuno: de 7 a 9 am (no antes), $11 por persona, no incluido en el precio de la habitación
+- Aeropuerto: llevada al aeropuerto a cualquier hora, $12 por viaje (no por persona). No hay recogida en el aeropuerto ni transporte gratis.
 
 ### Habitaciones
 
@@ -84,6 +85,7 @@ Estadías por meses, mínimo 1 mes. Incluye electricidad e internet. Parqueo, li
 
 - [Inicio](https://casamariaairport.com/): la casa, los servicios, las opiniones de huéspedes y los alrededores
 - [Precios y habitaciones](https://casamariaairport.com/views/precios.html): habitaciones, camas y precio de cada servicio
+- [Dormir cerca del aeropuerto](https://casamariaairport.com/views/aeropuerto.html): vuelos temprano, llegadas tarde, llevada y preguntas frecuentes
 - [Coliving](https://casamariaairport.com/views/coliving.html): estadías desde un mes
 - [Galería](https://casamariaairport.com/views/galeria.html): fotos de las habitaciones, los baños, el comedor y el jardín
 - [Contacto](https://casamariaairport.com/views/contacto.html): mapa, WhatsApp y correo

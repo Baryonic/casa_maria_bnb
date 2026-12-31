@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!--codificacion de los caracteres-->
+    <meta charset="UTF-8">
+    <!--meta viewport para que el navegador cargue la web desde diferentes dispositivos-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bed and breakfast less than 2 km from San José airport (SJO), Costa Rica, for the night before or after your flight. Check-in until midnight, free parking.">
+    <meta name="keywords"
+        content="Bed and Breakfast, B&B, Guesthouse, Hotel, Alajuela, Costa Rica, SJO airport, Casa Mar&iacute;a, Contact">
+    <meta name="author" content="Francesc Miquel">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#2e6a4f">
+    <!--hoja de estilo y favicon, comunes a todas las paginas-->
+    <link rel="stylesheet" href="../../css/style.css">
+    <!--segundo estilo y selector de estilos (fase de pruebas); el script va sin defer para que no parpadee-->
+    <link rel="stylesheet" href="../../css/counter_smells.css">
+    <link rel="stylesheet" href="../../css/staging_style.css">
+    <script src="../../js/estilos.js"></script>
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <!--la misma pagina en el otro idioma (espanol / ingles)-->
+    <link rel="alternate" hreflang="es" href="https://casamariaairport.com/views/aeropuerto.html">
+    <link rel="alternate" hreflang="en" href="https://casamariaairport.com/en/views/aeropuerto.html">
+    <link rel="alternate" hreflang="x-default" href="https://casamariaairport.com/en/views/aeropuerto.html">
+    <link rel="canonical" href="https://casamariaairport.com/en/views/aeropuerto.html">
+    <!--vista previa al compartir el enlace (WhatsApp, Facebook)-->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Casa Mar&iacute;a Airport B&amp;B">
+    <meta property="og:title" content="Where to stay near SJO Airport, Alajuela | Casa María">
+    <meta property="og:description" content="Bed and breakfast less than 2 km from San José airport (SJO), Costa Rica, for the night before or after your flight. Check-in until midnight, free parking.">
+    <meta property="og:url" content="https://casamariaairport.com/en/views/aeropuerto.html">
+    <meta property="og:image" content="https://casamariaairport.com/images/foto01.jpg">
+    <meta property="og:locale" content="en_US">
+    <title>Where to stay near SJO Airport, Alajuela | Casa María</title>
+
+    <!--keeps the menu fixed at the top of the screen-->
+    <script src="../../js/comun.js" defer></script>
+    <!--form that opens WhatsApp with the booking message already written-->
+    <script src="../../js/reserva.js" defer></script>
+</head>
+
+<body class="aeropuerto">
+    <!--iconos dibujados a mano, se reutilizan con <use href="#..."> en la pagina-->
+    <svg class="iconos_sprite" aria-hidden="true" focusable="false">
+        <!--WhatsApp: bocadillo con un telefono dentro-->
+        <symbol id="i_whatsapp" viewBox="0 0 24 24">
+            <path d="M3.2 20.8l1.44-4.55A8.5 8.5 0 1 1 9.09 19.99z" />
+            <path fill="currentColor" stroke="none"
+                d="M9.2 8.2c.3-.3.8-.3 1 .1l.8 1.4c.2.3.1.7-.1.9l-.5.5c.5 1.1 1.4 2 2.5 2.5l.5-.5c.3-.3.6-.3.9-.1l1.4.8c.4.2.4.7.1 1l-.7.7c-.6.6-1.6.8-2.4.4-1.9-.9-3.4-2.4-4.3-4.3-.4-.8-.3-2.3.8-3.4z" />
+        </symbol>
+        <symbol id="i_correo" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="M3.5 6l8.5 7 8.5-7" />
+        </symbol>
+        <symbol id="i_lugar" viewBox="0 0 24 24">
+            <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+            <circle cx="12" cy="9.5" r="2.5" />
+        </symbol>
+    </svg>
+
+    <header>
+        <!-- Menu de navegacion principal nav y lista desordenada -->
+        <nav class="menu_nav_class" aria-label="Main menu">
+            <!--logo de Casa Maria (enviado por la propietaria): lleva a la portada de este idioma-->
+            <a class="menu_logo" href="../index.html">
+                <picture>
+                    <source type="image/webp" srcset="../../images/logo_casamaria_cristal-96.webp">
+                    <img src="../../images/logo_casamaria_cristal-96.png" width="413" height="96" alt="Casa Mar&iacute;a Airport B&amp;B">
+                </picture>
+            </a>
+            <ul class="menu_ul_class">
+                <!-- Link to the home page -->
+                <li class="menu_inicio">
+                    <a href="../index.html" class="menu_a">
+                        <p class="menu_p">Home</p>
+                    </a>
+                </li>
+                <!-- Link to the gallery -->
+                <li class="menu_galeria">
+                    <a href="galeria.html" class="menu_a">
+                        <p class="menu_p">Gallery</p>
+                    </a>
+                </li>
+                <!-- Link to the prices page -->
+                <li class="menu_precios">
+                    <a href="precios.html" class="menu_a">
+                        <p class="menu_p">Prices</p>
+                    </a>
+                </li>
+                <!-- Link to the contact page -->
+                <li class="menu_contacto">
+                    <a href="contacto.html" class="menu_a">
+                        <p class="menu_p">Contact</p>
+                    </a>
+                </li>
+                <!-- Language switch: same page in Spanish -->
+                <li class="menu_idioma">
+                    <a href="../../views/aeropuerto.html" class="menu_a" hreflang="es" lang="es"
+                        aria-label="Versi&oacute;n en espa&ntilde;ol">ES</a>
+                    <span class="menu_idioma_barra" aria-hidden="true">|</span>
+                    <span class="menu_idioma_actual">EN</span>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!--titulo de la pagina, centrado-->
+        <div class="titulo_pagina">
+            <h1>Where to stay near SJO Airport</h1>
+            <p class="titulo_pagina_lema">A quiet house in Alajuela for the night before or after your flight.</p>
+        </div>
+
+        <!--la misma banda que coliving, con la distancia en grande-->
+        <section class="inicio_bloque inicio_coliving" aria-labelledby="aeropuerto_titulo">
+            <h2 id="aeropuerto_titulo" class="inicio_titulo">The night of your flight</h2>
+            <p>Less than 2 km from Juan Santamaría International Airport, in a gated community.</p>
+            <ul class="coliving_datos">
+                <li><strong>1.8 km</strong> <span class="coliving_minimo">to the airport, in a straight line</span></li>
+                <li>Check-in from 3 pm to 10 pm, and until midnight for an extra $15</li>
+                <li>Drop-off at the airport at the time you need, $12 per trip</li>
+                <li>Air conditioning and a private bathroom in every room</li>
+            </ul>
+            <p><a class="boton boton_whatsapp" data-reserva href="https://wa.me/50687039005?text=Hello%2C%20I%27d%20like%20to%20book%20at%20Casa%20Mar%C3%ADa%20Airport%20B%26B." target="_blank" rel="noopener">Book direct</a></p>
+        </section>
+
+        <!--datos de la propietaria (WhatsApp, 2026-12-31): entrada hasta medianoche con $15, llevada a cualquier hora por $12,
+            sin recogida, sin dejar el carro durante el viaje, sin desayuno antes de las 7. No prometer nada mas-->
+        <section class="pagina coliving_pagina">
+            <div class="coliving_fotos">
+                <picture>
+                    <source type="image/webp" srcset="../../images/foto14-480.webp 480w, ../../images/foto14.webp 1024w"
+                        sizes="(max-width: 700px) 100vw, 400px">
+                    <img src="../../images/foto14.jpg" width="1024" height="683" loading="lazy" decoding="async" alt="Private parking area in front of the rooms at dusk">
+                </picture>
+                <picture>
+                    <source type="image/webp" srcset="../../images/foto30-480.webp 480w, ../../images/foto30.webp 1024w"
+                        sizes="(max-width: 700px) 100vw, 400px">
+                    <img src="../../images/foto30.jpg" width="1024" height="683" loading="lazy" decoding="async" alt="Room with two beds and paintings of monkeys and a sloth">
+                </picture>
+                <picture>
+                    <source type="image/webp" srcset="../../images/foto10-480.webp 480w, ../../images/foto10.webp 1024w"
+                        sizes="(max-width: 700px) 100vw, 400px">
+                    <img src="../../images/foto10.jpg" width="1024" height="683" loading="lazy" decoding="async" alt="Common area at night, with the indoor garden lit up and armchairs">
+                </picture>
+            </div>
+            <div class="coliving_columnas">
+                <div>
+                    <h2>If you leave early</h2>
+                    <p>We take you to the airport at the time you need, also in the early morning. Tell us your flight time when you book. Breakfast is served from 7 to 9 am, so there is no breakfast before that.</p>
+                </div>
+                <div>
+                    <h2>If you arrive late</h2>
+                    <p>Check-in is from 3 pm to 10 pm. If your flight lands later, you can check in until midnight for an extra $15. Let us know on WhatsApp before you travel.</p>
+                </div>
+                <div>
+                    <h2>If there are several of you</h2>
+                    <p>The double room with terrace has 2 queen beds and sleeps 1 to 4 people. The triple sleeps 1 to 3 and the small room 1 or 2. <a href="precios.html">See the rooms</a>.</p>
+                </div>
+            </div>
+            <h2>Common questions</h2>
+            <div class="coliving_columnas">
+                <div>
+                    <h3>Do you pick guests up at the airport?</h3>
+                    <p>We do not offer airport pickup, only the drop-off from Casa María to the airport.</p>
+                </div>
+                <div>
+                    <h3>How much is the drop-off at the airport?</h3>
+                    <p>$12 per trip, not per person, at any hour.</p>
+                </div>
+                <div>
+                    <h3>Can I leave my car while I travel?</h3>
+                    <p>No, we do not have space for that. Private parking is free during your stay.</p>
+                </div>
+                <div>
+                    <h3>Is there breakfast?</h3>
+                    <p>Yes, from 7 to 9 am, for $11 per person. It is not included in the room price.</p>
+                </div>
+                <div>
+                    <h3>Can I arrive after midnight?</h3>
+                    <p>No, midnight is the latest possible check-in, for an extra $15.</p>
+                </div>
+                <div>
+                    <h3>How much is a room?</h3>
+                    <p>It depends on the room and on how many people you are. <a href="https://wa.me/50687039005?text=Hello%2C%20I%27d%20like%20information%20about%20Casa%20Mar%C3%ADa%20Airport%20B%26B." target="_blank" rel="noopener">Ask us on WhatsApp</a> with your dates.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!--seccion footer-->
+    <footer id="footer_id">
+        <!--contenedor principal del footer-->
+        <div class="footer_container">
+            <!--logo de Casa Maria, tambien lleva a la portada-->
+            <a class="pie_logo" href="../index.html">
+                <picture>
+                    <source type="image/webp" srcset="../../images/logo_casamaria-128.webp">
+                    <img src="../../images/logo_casamaria-128.png" width="551" height="128" loading="lazy"
+                        alt="Casa Mar&iacute;a Airport B&amp;B">
+                </picture>
+            </a>
+            <!--contenedor de las 3 imagenes: Facebook, Booking y Google-->
+            <div class="sociales">
+                <a href="https://www.facebook.com/Casamariabb/">
+                    <img class="social_img_class_00" src="../../images/facebooklogo.webp" alt="Casa Mar&iacute;a on Facebook"
+                        width="256" height="256" loading="lazy">
+                </a>
+                <a
+                    href="https://www.booking.com/hotel/cr/casa-maria-aeropuerto.html">
+                    <img class="social_img_class_00" src="../../images/bookinglogo.png" alt="Casa Mar&iacute;a on Booking.com"
+                        width="96" height="96" loading="lazy">
+                </a>
+                <a href="https://www.google.com/travel/hotels/entity/ChkI5YWd74jPmakHGg0vZy8xMWNzNmx4d2ZzEAE?hl=en">
+                    <img class="social_img_class_00" src="../../images/googlelogo.png" alt="Casa Mar&iacute;a on Google Hotels"
+                        width="96" height="96" loading="lazy">
+                </a>
+            </div>
+            <!--contenedor de la direccion de la empresa-->
+            <div class="direccion">
+                <p>
+                    Calle La Empacadora, 300 m north of Super Santiago, Río Segundo, 20109 Alajuela, Costa Rica
+                </p>
+            </div>
+            <!--contenedor del aviso legal-->
+            <div class="aviso_legal">
+                <p>
+                    Read our <a href="aviso_legal.html" target="_blank">Legal Notice</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!--boton flotante de WhatsApp, siempre a mano abajo a la derecha-->
+    <a class="whatsapp_flotante" href="https://wa.me/50687039005?text=Hello%2C%20I%27d%20like%20information%20about%20Casa%20Mar%C3%ADa%20Airport%20B%26B." target="_blank" rel="noopener"
+        aria-label="Message us on WhatsApp at +506 8703 9005" title="WhatsApp">
+        <svg class="icono_whatsapp" aria-hidden="true" focusable="false"><use href="#i_whatsapp" /></svg>
+    </a>
+</body>
+
+</html>
