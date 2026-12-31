@@ -20,7 +20,7 @@ SetEnvIfNoCase Host "opalstacked\.com$" PRUEBAS
     </FilesMatch>
 </IfModule>
 
-# los .txt (llms.txt, llms-es.txt) llevan tildes: que se lean como UTF-8
+# los .txt (llms.txt) llevan tildes: que se lean como UTF-8
 AddCharset UTF-8 .txt
 
 # el texto viaja comprimido
